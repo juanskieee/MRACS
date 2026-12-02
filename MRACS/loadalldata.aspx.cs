@@ -786,30 +786,17 @@ namespace MRACS
                 }
             }
 
-            // Serialize in memory to separate GemBox processing from disk writes.
+            // Added By 13999: Save generated file
             long saveStartMs = exportTimer.ElapsedMilliseconds;
-            long serializeEndMs;
-
-            using (var stream = new MemoryStream())
-            {
-                workbook.Save(stream, SaveOptions.XlsxDefault);
-                serializeEndMs = exportTimer.ElapsedMilliseconds;
-
-                // Write the completed XLSX without allocating a second byte array.
-                using (var output = new FileStream(filePath, FileMode.Create, FileAccess.Write))
-                {
-                    stream.WriteTo(output);
-                }
-            }
+            workbook.Save(filePath);
 
             // Compare these timings with the previous export using the same filters.
             long totalMs = exportTimer.ElapsedMilliseconds;
             System.Diagnostics.Trace.TraceInformation(
                 "MRACS Excel export: {0} rows, {1} columns, {2} cells written; " +
                 "template: {3} ms; SQL startup: {4} ms; SQL read: {5} ms; " +
-                "Excel write: {6} ms; filter/format/cleanup: {7} ms; " +
-                "serialize: {8} ms; disk write: {9} ms; save: {10} ms; " +
-                "total: {11} ms; file: {12} bytes",
+                "Excel write: {6} ms; filter/format/cleanup: {7} ms; save: {8} ms; " +
+                "total: {9} ms; file: {10} bytes",
                 currentRow - DataStartRow,
                 columnCount,
                 writtenCells,
@@ -818,8 +805,6 @@ namespace MRACS
                 sqlReadMs,
                 dataReadyMs - readerReadyMs - sqlReadMs,
                 saveStartMs - dataReadyMs,
-                serializeEndMs - saveStartMs,
-                totalMs - serializeEndMs,
                 totalMs - saveStartMs,
                 totalMs,
                 new FileInfo(filePath).Length);
