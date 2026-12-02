@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.33502.453
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MRACS", "MRACS\MRACS.csproj", "{46A860C0-E118-4A59-ADEB-1D7F7C13F586}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{46A860C0-E118-4A59-ADEB-1D7F7C13F586}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46A860C0-E118-4A59-ADEB-1D7F7C13F586}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46A860C0-E118-4A59-ADEB-1D7F7C13F586}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46A860C0-E118-4A59-ADEB-1D7F7C13F586}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {51CB945B-871B-4909-ACC9-8D83BC6DEECB}
+	EndGlobalSection
+EndGlobal

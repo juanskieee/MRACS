@@ -1,0 +1,418 @@
+﻿<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{46A860C0-E118-4A59-ADEB-1D7F7C13F586}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MRACS</RootNamespace>
+    <AssemblyName>MRACS</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44370</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>..\packages\BouncyCastle.Cryptography.2.3.1\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="GemBox.Spreadsheet, Version=41.3.30.1091, Culture=neutral, PublicKeyToken=b1b72c69714d4847, processorArchitecture=MSIL">
+      <HintPath>..\packages\GemBox.Spreadsheet.41.3.30.1091\lib\net30\GemBox.Spreadsheet.dll</HintPath>
+    </Reference>
+    <Reference Include="HarfBuzzSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL">
+      <HintPath>..\packages\HarfBuzzSharp.7.3.0\lib\net462\HarfBuzzSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.1\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="ReachFramework" />
+    <Reference Include="SkiaSharp, Version=2.88.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL">
+      <HintPath>..\packages\SkiaSharp.2.88.6\lib\net462\SkiaSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Printing" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="default.png" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-grid.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-grid.min.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-grid.rtl.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-grid.rtl.min.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-reboot.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-reboot.min.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-reboot.rtl.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-reboot.rtl.min.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-utilities.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-utilities.min.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-utilities.rtl.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-utilities.rtl.min.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap.min.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap.rtl.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap.rtl.min.css" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\js\bootstrap.bundle.js" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\js\bootstrap.bundle.min.js" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\js\bootstrap.esm.js" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\js\bootstrap.esm.min.js" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\js\bootstrap.js" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\js\bootstrap.min.js" />
+    <Content Include="downloaded_scripts\lightbox.js" />
+    <Content Include="downloaded_scripts\lightbox.css" />
+    <Content Include="downloaded_scripts\datatables.css" />
+    <Content Include="downloaded_scripts\datatables.js" />
+    <Content Include="downloaded_scripts\datatables.min.css" />
+    <Content Include="downloaded_scripts\datatables.min.js" />
+    <Content Include="downloaded_scripts\fontawesome\css\all.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\all.min.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\brands.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\brands.min.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\fontawesome.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\fontawesome.min.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\regular.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\regular.min.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\solid.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\solid.min.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\svg-with-js.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\svg-with-js.min.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\v4-font-face.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\v4-font-face.min.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\v4-shims.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\v4-shims.min.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\v5-font-face.css" />
+    <Content Include="downloaded_scripts\fontawesome\css\v5-font-face.min.css" />
+    <Content Include="downloaded_scripts\fontawesome\js\all.js" />
+    <Content Include="downloaded_scripts\fontawesome\js\all.min.js" />
+    <Content Include="downloaded_scripts\fontawesome\js\brands.js" />
+    <Content Include="downloaded_scripts\fontawesome\js\brands.min.js" />
+    <Content Include="downloaded_scripts\fontawesome\js\conflict-detection.js" />
+    <Content Include="downloaded_scripts\fontawesome\js\conflict-detection.min.js" />
+    <Content Include="downloaded_scripts\fontawesome\js\fontawesome.js" />
+    <Content Include="downloaded_scripts\fontawesome\js\fontawesome.min.js" />
+    <Content Include="downloaded_scripts\fontawesome\js\regular.js" />
+    <Content Include="downloaded_scripts\fontawesome\js\regular.min.js" />
+    <Content Include="downloaded_scripts\fontawesome\js\solid.js" />
+    <Content Include="downloaded_scripts\fontawesome\js\solid.min.js" />
+    <Content Include="downloaded_scripts\fontawesome\js\v4-shims.js" />
+    <Content Include="downloaded_scripts\fontawesome\js\v4-shims.min.js" />
+    <Content Include="downloaded_scripts\jquery-3.7.1.min.js" />
+    <Content Include="downloaded_scripts\jquery-confirm.css" />
+    <Content Include="downloaded_scripts\jquery-confirm.js" />
+    <Content Include="downloaded_scripts\echarts.min.js" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\jquery.serializejson.js" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\jquery.serializejson.min.js" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\spec\lib\jasmine-2.0.0\boot.js" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\spec\lib\jasmine-2.0.0\console.js" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\spec\lib\jasmine-2.0.0\jasmine-html.js" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\spec\lib\jasmine-2.0.0\jasmine.css" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\spec\lib\jasmine-2.0.0\jasmine.js" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\spec\lib\jasmine-2.0.0\jasmine_favicon.png" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\spec\lib\jquery-2.1.0.js" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\spec\lib\zepto-1.1.3.js" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\spec\spec.js" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\spec\spec_runner_jquery.html" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\spec\spec_runner_zepto.html" />
+    <Content Include="downloaded_scripts\popper.min.js" />
+    <Content Include="downloaded_scripts\select2.min.css" />
+    <Content Include="downloaded_scripts\select2.min.js" />
+    <Content Include="downloaded_scripts\sweetalert2.js" />
+    <Content Include="GeneratePdf.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="index.aspx" />
+    <Content Include="Processes\Index\index.css" />
+    <Content Include="Processes\Index\index.js" />
+    <Content Include="loadalldata_normal.aspx" />
+    <Content Include="loadshipping.aspx" />
+    <Content Include="loadalldata_done.aspx" />
+    <Content Include="loadalldata.aspx" />
+    <Content Include="loadalldatasummary.aspx" />
+    <Content Include="loading_12.gif" />
+    <Content Include="load_lotstatus.aspx" />
+    <Content Include="load_special_device.aspx" />
+    <Content Include="test.aspx" />
+    <Content Include="test1.aspx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="GeneratePdf.aspx.cs">
+      <DependentUpon>GeneratePdf.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="GeneratePdf.aspx.designer.cs">
+      <DependentUpon>GeneratePdf.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="index.aspx.cs">
+      <DependentUpon>index.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="index.aspx.designer.cs">
+      <DependentUpon>index.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="loadalldata_normal.aspx.cs">
+      <DependentUpon>loadalldata_normal.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="loadalldata_normal.aspx.designer.cs">
+      <DependentUpon>loadalldata_normal.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="loadshipping.aspx.cs">
+      <DependentUpon>loadshipping.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="loadshipping.aspx.designer.cs">
+      <DependentUpon>loadshipping.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="loadalldata_done.aspx.cs">
+      <DependentUpon>loadalldata_done.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="loadalldata_done.aspx.designer.cs">
+      <DependentUpon>loadalldata_done.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="loadalldata.aspx.cs">
+      <DependentUpon>loadalldata.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="loadalldata.aspx.designer.cs">
+      <DependentUpon>loadalldata.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="loadalldatasummary.aspx.cs">
+      <DependentUpon>loadalldatasummary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="loadalldatasummary.aspx.designer.cs">
+      <DependentUpon>loadalldatasummary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="load_lotstatus.aspx.cs">
+      <DependentUpon>load_lotstatus.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="load_lotstatus.aspx.designer.cs">
+      <DependentUpon>load_lotstatus.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="load_special_device.aspx.cs">
+      <DependentUpon>load_special_device.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="load_special_device.aspx.designer.cs">
+      <DependentUpon>load_special_device.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="StatusEvaluator.cs" />
+    <Compile Include="test.aspx.cs">
+      <DependentUpon>test.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="test.aspx.designer.cs">
+      <DependentUpon>test.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="test1.aspx.cs">
+      <DependentUpon>test1.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="test1.aspx.designer.cs">
+      <DependentUpon>test1.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UploadHandler.ashx.cs">
+      <DependentUpon>UploadHandler.ashx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-grid.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-grid.min.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-grid.rtl.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-reboot.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-reboot.min.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-reboot.rtl.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-utilities.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-utilities.min.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-utilities.rtl.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap.min.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap.rtl.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap.rtl.min.css.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\js\bootstrap.bundle.js.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\js\bootstrap.bundle.min.js.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\js\bootstrap.esm.js.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\js\bootstrap.esm.min.js.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\js\bootstrap.js.map" />
+    <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\js\bootstrap.min.js.map" />
+    <Content Include="downloaded_scripts\jquery-confirm.less" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\.gitignore" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\bower.json" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\README.md" />
+    <Content Include="downloaded_scripts\marioizquierdo-jquery.serializeJSON-62c1f45\serializeJSON.jquery.json" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Content Include="UploadHandler.ashx" />
+    <Content Include="Templates\pnashi_template.xls" />
+    <Content Include="Templates\PNASHTEMPLATE.xls" />
+    <Content Include="Templates\MRACS Data Template.xlsx" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Models\" />
+    <Folder Include="Output\" />
+    <Folder Include="Uploaded_Evidence\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>19186</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44370/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\HarfBuzzSharp.NativeAssets.macOS.7.3.0\build\net462\HarfBuzzSharp.NativeAssets.macOS.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\HarfBuzzSharp.NativeAssets.macOS.7.3.0\build\net462\HarfBuzzSharp.NativeAssets.macOS.targets'))" />
+    <Error Condition="!Exists('..\packages\HarfBuzzSharp.NativeAssets.Win32.7.3.0\build\net462\HarfBuzzSharp.NativeAssets.Win32.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\HarfBuzzSharp.NativeAssets.Win32.7.3.0\build\net462\HarfBuzzSharp.NativeAssets.Win32.targets'))" />
+    <Error Condition="!Exists('..\packages\SkiaSharp.NativeAssets.macOS.2.88.6\build\net462\SkiaSharp.NativeAssets.macOS.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\SkiaSharp.NativeAssets.macOS.2.88.6\build\net462\SkiaSharp.NativeAssets.macOS.targets'))" />
+    <Error Condition="!Exists('..\packages\SkiaSharp.NativeAssets.Win32.2.88.6\build\net462\SkiaSharp.NativeAssets.Win32.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\SkiaSharp.NativeAssets.Win32.2.88.6\build\net462\SkiaSharp.NativeAssets.Win32.targets'))" />
+  </Target>
+  <Import Project="..\packages\HarfBuzzSharp.NativeAssets.macOS.7.3.0\build\net462\HarfBuzzSharp.NativeAssets.macOS.targets" Condition="Exists('..\packages\HarfBuzzSharp.NativeAssets.macOS.7.3.0\build\net462\HarfBuzzSharp.NativeAssets.macOS.targets')" />
+  <Import Project="..\packages\HarfBuzzSharp.NativeAssets.Win32.7.3.0\build\net462\HarfBuzzSharp.NativeAssets.Win32.targets" Condition="Exists('..\packages\HarfBuzzSharp.NativeAssets.Win32.7.3.0\build\net462\HarfBuzzSharp.NativeAssets.Win32.targets')" />
+  <Import Project="..\packages\SkiaSharp.NativeAssets.macOS.2.88.6\build\net462\SkiaSharp.NativeAssets.macOS.targets" Condition="Exists('..\packages\SkiaSharp.NativeAssets.macOS.2.88.6\build\net462\SkiaSharp.NativeAssets.macOS.targets')" />
+  <Import Project="..\packages\SkiaSharp.NativeAssets.Win32.2.88.6\build\net462\SkiaSharp.NativeAssets.Win32.targets" Condition="Exists('..\packages\SkiaSharp.NativeAssets.Win32.2.88.6\build\net462\SkiaSharp.NativeAssets.Win32.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
