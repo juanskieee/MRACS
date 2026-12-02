@@ -671,11 +671,13 @@ namespace MRACS
             // Added By 13999: Template data area settings
             const int HeaderRow = 7;
             const int DataStartRow = 8;
-            Color alternateRowColor = Color.FromArgb(242, 242, 242);
             int currentRow = DataStartRow;
             long templateMs = exportTimer.ElapsedMilliseconds;
             long readerReadyMs;
             long dataReadyMs;
+            long sqlReadMs;
+            int columnCount;
+            long writtenCells = 0;
 
             using (SqlConnection con =
                 new SqlConnection(
@@ -723,27 +725,34 @@ namespace MRACS
                         cmd.ExecuteReader())
                     {
                         readerReadyMs = exportTimer.ElapsedMilliseconds;
-                        int columnCount = reader.FieldCount;
+                        columnCount = reader.FieldCount;
+                        var values = new object[columnCount];
+                        var readTimer = System.Diagnostics.Stopwatch.StartNew();
 
-                        // Write each row and apply its background only once.
+                        // Read one row at a time without buffering the entire report.
                         while (reader.Read())
                         {
-                            var row = worksheet.Rows[currentRow];
+                            reader.GetValues(values);
+                            readTimer.Stop();
 
+                            var row = worksheet.Rows[currentRow];
                             for (int col = 0; col < columnCount; col++)
                             {
-                                row.Cells[col].Value = reader.GetValue(col);
-                            }
+                                // Data rows are empty in the template.
+                                // Leave SQL NULL values blank instead of creating cells.
+                                if (values[col] == DBNull.Value)
+                                    continue;
 
-                            // Keep the existing alternate-row formatting.
-                            if ((currentRow - DataStartRow) % 2 == 1)
-                            {
-                                row.Style.FillPattern.SetSolid(alternateRowColor);
+                                row.Cells[col].Value = values[col];
+                                writtenCells++;
                             }
 
                             currentRow++;
+                            readTimer.Start();
                         }
 
+                        readTimer.Stop();
+                        sqlReadMs = readTimer.ElapsedMilliseconds;
                         dataReadyMs = exportTimer.ElapsedMilliseconds;
 
                         int lastRow =
@@ -760,6 +769,19 @@ namespace MRACS
                                 columnCount - 1);
 
                         range.Filter();
+
+                        // One Excel formatting rule replaces thousands of row styles.
+                        // Only shade the exported data area, starting with Excel row 10.
+                        if (currentRow > DataStartRow)
+                        {
+                            var dataRange = worksheet.Cells.GetSubrangeAbsolute(
+                                DataStartRow, 0, currentRow - 1, columnCount - 1);
+
+                            worksheet.ConditionalFormatting
+                                .AddFormula(dataRange.Name, "MOD(ROW(),2)=0")
+                                .Style.FillPattern.PatternBackgroundColor =
+                                    SpreadsheetColor.FromArgb(242, 242, 242);
+                        }
                     }
                 }
             }
@@ -768,17 +790,24 @@ namespace MRACS
             long saveStartMs = exportTimer.ElapsedMilliseconds;
             workbook.Save(filePath);
 
-            // Check the timings in the configured trace output.
+            // Compare these timings with the previous export using the same filters.
+            long totalMs = exportTimer.ElapsedMilliseconds;
             System.Diagnostics.Trace.TraceInformation(
-                "MRACS Excel export: {0} rows; template: {1} ms; SQL startup: {2} ms; " +
-                "read/write: {3} ms; filter/cleanup: {4} ms; save: {5} ms; total: {6} ms",
+                "MRACS Excel export: {0} rows, {1} columns, {2} cells written; " +
+                "template: {3} ms; SQL startup: {4} ms; SQL read: {5} ms; " +
+                "Excel write: {6} ms; filter/format/cleanup: {7} ms; save: {8} ms; " +
+                "total: {9} ms; file: {10} bytes",
                 currentRow - DataStartRow,
+                columnCount,
+                writtenCells,
                 templateMs,
                 readerReadyMs - templateMs,
-                dataReadyMs - readerReadyMs,
+                sqlReadMs,
+                dataReadyMs - readerReadyMs - sqlReadMs,
                 saveStartMs - dataReadyMs,
-                exportTimer.ElapsedMilliseconds - saveStartMs,
-                exportTimer.ElapsedMilliseconds);
+                totalMs - saveStartMs,
+                totalMs,
+                new FileInfo(filePath).Length);
 
             return "Output/" + fileName;
         }
