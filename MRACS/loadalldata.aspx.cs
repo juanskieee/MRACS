@@ -606,6 +606,7 @@ namespace MRACS
             string startDate,
             string endDate)
         {
+            var exportTimer = System.Diagnostics.Stopwatch.StartNew();
             SpreadsheetInfo.SetLicense("E5M9-UYGW-HF3O-VETZ");
 
             // Updated By 13999: Parse date filters
@@ -670,6 +671,11 @@ namespace MRACS
             // Added By 13999: Template data area settings
             const int HeaderRow = 7;
             const int DataStartRow = 8;
+            Color alternateRowColor = Color.FromArgb(242, 242, 242);
+            int currentRow = DataStartRow;
+            long templateMs = exportTimer.ElapsedMilliseconds;
+            long readerReadyMs;
+            long dataReadyMs;
 
             using (SqlConnection con =
                 new SqlConnection(
@@ -716,31 +722,29 @@ namespace MRACS
                     using (SqlDataReader reader =
                         cmd.ExecuteReader())
                     {
-                        int currentRow = DataStartRow;
+                        readerReadyMs = exportTimer.ElapsedMilliseconds;
+                        int columnCount = reader.FieldCount;
 
-                        // Added By 13999: Write export data
+                        // Write each row and apply its background only once.
                         while (reader.Read())
                         {
-                            bool alternateRow =
-                                ((currentRow - DataStartRow) % 2 == 1);
+                            var row = worksheet.Rows[currentRow];
 
-                            for (int col = 0;
-                                 col < reader.FieldCount;
-                                 col++)
+                            for (int col = 0; col < columnCount; col++)
                             {
-                                worksheet.Cells[currentRow, col]
-                                    .Value = reader.GetValue(col);
+                                row.Cells[col].Value = reader.GetValue(col);
+                            }
 
-                                if (alternateRow)
-                                {
-                                    worksheet.Rows[currentRow]
-                                        .Style.FillPattern.SetSolid(
-                                            Color.FromArgb(242, 242, 242));
-                                }
+                            // Keep the existing alternate-row formatting.
+                            if ((currentRow - DataStartRow) % 2 == 1)
+                            {
+                                row.Style.FillPattern.SetSolid(alternateRowColor);
                             }
 
                             currentRow++;
                         }
+
+                        dataReadyMs = exportTimer.ElapsedMilliseconds;
 
                         int lastRow =
                             Math.Max(
@@ -753,7 +757,7 @@ namespace MRACS
                                 HeaderRow,
                                 0,
                                 lastRow,
-                                reader.FieldCount - 1);
+                                columnCount - 1);
 
                         range.Filter();
                     }
@@ -761,7 +765,20 @@ namespace MRACS
             }
 
             // Added By 13999: Save generated file
+            long saveStartMs = exportTimer.ElapsedMilliseconds;
             workbook.Save(filePath);
+
+            // Check the timings in the configured trace output.
+            System.Diagnostics.Trace.TraceInformation(
+                "MRACS Excel export: {0} rows; template: {1} ms; SQL startup: {2} ms; " +
+                "read/write: {3} ms; filter/cleanup: {4} ms; save: {5} ms; total: {6} ms",
+                currentRow - DataStartRow,
+                templateMs,
+                readerReadyMs - templateMs,
+                dataReadyMs - readerReadyMs,
+                saveStartMs - dataReadyMs,
+                exportTimer.ElapsedMilliseconds - saveStartMs,
+                exportTimer.ElapsedMilliseconds);
 
             return "Output/" + fileName;
         }
