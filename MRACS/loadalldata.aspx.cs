@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Services;
@@ -606,7 +605,6 @@ namespace MRACS
             string startDate,
             string endDate)
         {
-            var exportTimer = System.Diagnostics.Stopwatch.StartNew();
             SpreadsheetInfo.SetLicense("E5M9-UYGW-HF3O-VETZ");
 
             // Updated By 13999: Parse date filters
@@ -672,12 +670,6 @@ namespace MRACS
             const int HeaderRow = 7;
             const int DataStartRow = 8;
             int currentRow = DataStartRow;
-            long templateMs = exportTimer.ElapsedMilliseconds;
-            long readerReadyMs;
-            long dataReadyMs;
-            long sqlReadMs;
-            int columnCount;
-            long writtenCells = 0;
 
             using (SqlConnection con =
                 new SqlConnection(
@@ -724,16 +716,13 @@ namespace MRACS
                     using (SqlDataReader reader =
                         cmd.ExecuteReader())
                     {
-                        readerReadyMs = exportTimer.ElapsedMilliseconds;
-                        columnCount = reader.FieldCount;
+                        int columnCount = reader.FieldCount;
                         var values = new object[columnCount];
-                        var readTimer = System.Diagnostics.Stopwatch.StartNew();
 
                         // Read one row at a time without buffering the entire report.
                         while (reader.Read())
                         {
                             reader.GetValues(values);
-                            readTimer.Stop();
 
                             var row = worksheet.Rows[currentRow];
                             for (int col = 0; col < columnCount; col++)
@@ -744,16 +733,10 @@ namespace MRACS
                                     continue;
 
                                 row.Cells[col].Value = values[col];
-                                writtenCells++;
                             }
 
                             currentRow++;
-                            readTimer.Start();
                         }
-
-                        readTimer.Stop();
-                        sqlReadMs = readTimer.ElapsedMilliseconds;
-                        dataReadyMs = exportTimer.ElapsedMilliseconds;
 
                         int lastRow =
                             Math.Max(
@@ -787,27 +770,7 @@ namespace MRACS
             }
 
             // Added By 13999: Save generated file
-            long saveStartMs = exportTimer.ElapsedMilliseconds;
             workbook.Save(filePath);
-
-            // Compare these timings with the previous export using the same filters.
-            long totalMs = exportTimer.ElapsedMilliseconds;
-            System.Diagnostics.Trace.TraceInformation(
-                "MRACS Excel export: {0} rows, {1} columns, {2} cells written; " +
-                "template: {3} ms; SQL startup: {4} ms; SQL read: {5} ms; " +
-                "Excel write: {6} ms; filter/format/cleanup: {7} ms; save: {8} ms; " +
-                "total: {9} ms; file: {10} bytes",
-                currentRow - DataStartRow,
-                columnCount,
-                writtenCells,
-                templateMs,
-                readerReadyMs - templateMs,
-                sqlReadMs,
-                dataReadyMs - readerReadyMs - sqlReadMs,
-                saveStartMs - dataReadyMs,
-                totalMs - saveStartMs,
-                totalMs,
-                new FileInfo(filePath).Length);
 
             return "Output/" + fileName;
         }
