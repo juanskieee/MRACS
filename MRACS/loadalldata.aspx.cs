@@ -607,7 +607,12 @@ namespace MRACS
             string endDate)
         {
             var exportTimer = System.Diagnostics.Stopwatch.StartNew();
-            SpreadsheetInfo.SetLicense("E5M9-UYGW-HF3O-VETZ");
+            // Use an authorized GemBox 4.9 license from the process environment.
+            string gemBoxLicense = Environment.GetEnvironmentVariable("MRACS_GEMBOX_LICENSE");
+            if (string.IsNullOrWhiteSpace(gemBoxLicense))
+                throw new InvalidOperationException("MRACS_GEMBOX_LICENSE is not configured.");
+
+            SpreadsheetInfo.SetLicense(gemBoxLicense);
 
             // Updated By 13999: Parse date filters
             DateTime startDt;
