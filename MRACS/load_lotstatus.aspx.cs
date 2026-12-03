@@ -258,7 +258,7 @@ namespace MRACS
                 workbook.Worksheets["Done Lots"]
             };
 
-            const int HeaderRow = 7;
+            const int HeaderRow = 6;
             const int DataStartRow = HeaderRow + 1;
             const int TemplateColumnCount = 227;
 

@@ -3728,7 +3728,6 @@ $(document).ready(function () {
                     <input id="qat-export-start-date" type="date" class="swal2-input" style="margin:0;width:100%;" />
                     <label for="qat-export-end-date">End Date</label>
                     <input id="qat-export-end-date" type="date" class="swal2-input" style="margin:0;width:100%;" />
-                    <small>Dates refer to the lot's latest recorded update, not individual XSD encoding events.</small>
                 </div>`,
             focusConfirm: false,
             showCancelButton: true,
