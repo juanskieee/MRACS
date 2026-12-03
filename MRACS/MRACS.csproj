@@ -356,6 +356,7 @@
     <Content Include="Templates\pnashi_template.xls" />
     <Content Include="Templates\PNASHTEMPLATE.xls" />
     <Content Include="Templates\MRACS Data Template.xlsx" />
+    <Content Include="Templates\QAT XSD Data Template.xlsx" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
