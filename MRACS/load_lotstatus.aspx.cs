@@ -209,8 +209,12 @@
 //    }
 //}
 
+using GemBox.Spreadsheet;
 using Newtonsoft.Json;
 using System;
+using System.Globalization;
+using System.IO;
+using System.Web;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -442,6 +446,156 @@ OFFSET @start ROWS FETCH NEXT @fetch ROWS ONLY;
                 return new { error = true, message = ex.Message };
             }
         }
+        [WebMethod(EnableSession = true)]
+        [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
+        public static string ExportQatToExcel(string locationFilter, string startDate, string endDate)
+        {
+            var context = HttpContext.Current;
+            if (context.Session == null || context.Session["empno"] == null)
+                throw new InvalidOperationException("Please log in before exporting.");
+
+            // Require valid calendar dates and include the entire end date.
+            DateTime startDt;
+            DateTime endDt;
+            if (!DateTime.TryParseExact(startDate, "yyyy-MM-dd", CultureInfo.InvariantCulture,
+                    DateTimeStyles.None, out startDt) ||
+                !DateTime.TryParseExact(endDate, "yyyy-MM-dd", CultureInfo.InvariantCulture,
+                    DateTimeStyles.None, out endDt) ||
+                startDt < new DateTime(1753, 1, 1) || endDt < startDt ||
+                endDt >= DateTime.MaxValue.Date)
+            {
+                throw new ArgumentException("Please select a valid date range.");
+            }
+
+            locationFilter = locationFilter ?? "";
+            SpreadsheetInfo.SetLicense("E5M9-UYGW-HF3O-VETZ");
+
+            var workbook = new ExcelFile();
+            var worksheets = new[]
+            {
+                workbook.Worksheets.Add("QAT WIP"),
+                workbook.Worksheets.Add("Done Lots")
+            };
+            const int HeaderRow = 4;
+            var nextRows = new[] { HeaderRow + 1, HeaderRow + 1 };
+
+            // Use the tested read-only query; do not apply table pagination or TOP limits.
+            // last_update is a shared lot timestamp, not a per-flow XSD encoding date.
+            const string sql = @"
+SELECT V.LOT_STATUS AS QAT_LOT_STATUS,
+       D.*,
+       V.PNASHING AS QAT_PNASHING,
+       V.OSNG AS QAT_OSNG,
+       V.FT_A1_NG AS QAT_FT_A1_NG,
+       V.FT_A2_NG AS QAT_FT_A2_NG,
+       V.FT_A3_NG AS QAT_FT_A3_NG,
+       V.FT_A4_NG AS QAT_FT_A4_NG,
+       V.FT_A5_NG AS QAT_FT_A5_NG,
+       V.TP_NG_DEKI_ONLY AS QAT_TP_NG_DEKI_ONLY,
+       V.TP_NG_WITH_QAT AS QAT_TP_NG_WITH_QAT,
+       V.TP_M_NG AS QAT_TP_M_NG
+FROM [QC_DB].[dbo].[MRACS_Done_LOTS] AS V
+INNER JOIN [QC_DB].[dbo].[MRACS_data] AS D ON D.id = V.id
+WHERE V.status <> 'SHIPPING'
+    AND V.lot_type = 'MRANK'
+    AND V.LOT_STATUS IN ('ONGOING', 'DONE')
+    AND V.last_update >= @startDate
+    AND V.last_update < @endExclusive
+    AND (@locationFilter = '' OR V.deki_location = @locationFilter)
+    AND EXISTS (
+        SELECT 1
+        FROM [QC_DB].[dbo].[Accounts] AS A
+        WHERE A.department = 'XSD'
+          AND A.empno IN (
+              D.png_updated_by, D.ong_updated_by,
+              D.ft_a1_updated_by, D.ft_a2_updated_by,
+              D.ft_a3_updated_by, D.ft_a4_updated_by,
+              D.ft_a5_updated_by, D.tp_updated_by
+          )
+    )
+ORDER BY V.last_update DESC, V.id DESC;";
+
+            using (var con = new SqlConnection(Properties.Settings.Default.connectionstring))
+            using (var cmd = new SqlCommand(sql, con))
+            {
+                cmd.CommandTimeout = 120;
+                cmd.Parameters.Add("@startDate", SqlDbType.DateTime).Value = startDt;
+                cmd.Parameters.Add("@endExclusive", SqlDbType.DateTime).Value = endDt.AddDays(1);
+                cmd.Parameters.Add("@locationFilter", SqlDbType.VarChar, 200).Value = locationFilter;
+                con.Open();
+
+                using (var reader = cmd.ExecuteReader())
+                {
+                    int columnCount = reader.FieldCount;
+                    var values = new object[columnCount];
+
+                    foreach (var sheet in worksheets)
+                    {
+                        sheet.Cells["A1"].Value = "QAT XSD Report - " + sheet.Name;
+                        sheet.Cells["A1"].Style.Font.Weight = ExcelFont.BoldWeight;
+                        sheet.Cells["A2"].Value = $"Period: {startDt:yyyy-MM-dd} to {endDt:yyyy-MM-dd}";
+                        sheet.Cells["A3"].Value = "Floor: " + (locationFilter == "" ? "All Floors" : locationFilter);
+                        sheet.Cells["A4"].Value = "Date basis: last_update. Current lot data with recorded XSD involvement; not an encoding history.";
+
+                        for (int col = 0; col < columnCount; col++)
+                        {
+                            string header = reader.GetName(col);
+                            sheet.Cells[HeaderRow, col].Value = header;
+                            sheet.Columns[col].SetWidth(Math.Max(18, Math.Min(40, header.Length + 3)), LengthUnit.CharacterWidth);
+                            if (reader.GetFieldType(col) == typeof(DateTime))
+                            {
+                                sheet.Columns[col].Style.NumberFormat = "yyyy-mm-dd hh:mm:ss";
+                                sheet.Columns[col].SetWidth(23, LengthUnit.CharacterWidth);
+                            }
+                        }
+
+                        var headerRange = sheet.Cells.GetSubrangeAbsolute(HeaderRow, 0, HeaderRow, columnCount - 1);
+                        headerRange.Style.Font.Weight = ExcelFont.BoldWeight;
+                        headerRange.Style.Font.Color = SpreadsheetColor.FromArgb(255, 255, 255);
+                        headerRange.Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(38, 100, 142));
+                    }
+
+                    // Reuse a single row buffer and leave database NULL values blank.
+                    while (reader.Read())
+                    {
+                        reader.GetValues(values);
+                        int sheetIndex = (string)values[0] == "DONE" ? 1 : 0;
+                        if (nextRows[sheetIndex] >= 1048576)
+                            throw new InvalidOperationException("The report exceeds the Excel row limit. Select a shorter date range.");
+
+                        var row = worksheets[sheetIndex].Rows[nextRows[sheetIndex]];
+                        for (int col = 0; col < columnCount; col++)
+                        {
+                            if (values[col] != DBNull.Value)
+                                row.Cells[col].Value = values[col];
+                        }
+
+                        nextRows[sheetIndex]++;
+                    }
+
+                    for (int i = 0; i < worksheets.Length; i++)
+                    {
+                        var sheet = worksheets[i];
+                        int lastRow = nextRows[i] - 1;
+                        if (lastRow > HeaderRow)
+                        {
+                            sheet.Cells.GetSubrangeAbsolute(HeaderRow, 0, lastRow, columnCount - 1).Filter();
+                            var dataRange = sheet.Cells.GetSubrangeAbsolute(HeaderRow + 1, 0, lastRow, columnCount - 1);
+                            sheet.ConditionalFormatting.AddFormula(dataRange.Name, "MOD(ROW(),2)=0")
+                                .Style.FillPattern.PatternBackgroundColor = SpreadsheetColor.FromArgb(242, 242, 242);
+                        }
+                    }
+                }
+            }
+
+            // Keep the existing Output download convention with a unique filename.
+            string outputFolder = context.Server.MapPath("~/Output/");
+            Directory.CreateDirectory(outputFolder);
+            string fileName = $"QAT XSD Report_{startDt:yyyy-MM-dd}_TO_{endDt:yyyy-MM-dd}_{Guid.NewGuid():N}.xlsx";
+            workbook.Save(Path.Combine(outputFolder, fileName));
+            return "Output/" + fileName;
+        }
+
         //public static LotStatusEnvelope GetDataLazy(int page,int PageSize, string search, string deviceFilter, string locationFilter)
         //{
         //    int offset = (page - 1) * PageSize;
