@@ -541,11 +541,11 @@ ORDER BY V.last_update DESC, V.id DESC;";
                         {
                             string header = reader.GetName(col);
                             sheet.Cells[HeaderRow, col].Value = header;
-                            sheet.Columns[col].SetWidth(Math.Max(18, Math.Min(40, header.Length + 3)), LengthUnit.CharacterWidth);
+                            sheet.Columns[col].Width = Math.Max(18, Math.Min(40, header.Length + 3)) * 256;
                             if (reader.GetFieldType(col) == typeof(DateTime))
                             {
                                 sheet.Columns[col].Style.NumberFormat = "yyyy-mm-dd hh:mm:ss";
-                                sheet.Columns[col].SetWidth(23, LengthUnit.CharacterWidth);
+                                sheet.Columns[col].Width = 23 * 256;
                             }
                         }
 
