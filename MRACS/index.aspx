@@ -1371,6 +1371,9 @@
                             <option value="9">LSI3-4F</option>
                         </select>
                     </div>
+                    <button type="button" onclick="downloadQatFilteredExcel()" class="btn btn-success text-nowrap">
+                        <i class="fa fa-download"></i>Export to Excel
+                    </button>
                 </div>
                 <div class="shadow p-3 bg-body-tertiary rounded card">
                     <table id="mytbl1" class="table hover order-column " style="background-color: #26648E;" cellspacing="0" width="100%">
@@ -1537,6 +1540,6 @@
         </div>
         <div>&nbsp;</div>
     </footer>
-    <script src="Processes/Index/index.js?v=20261021"></script>
+    <script src="Processes/Index/index.js?v=20261203"></script>
 </body>
 </html>
