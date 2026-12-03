@@ -558,25 +558,34 @@ ORDER BY V.last_update DESC, V.id DESC;";
 
                     var values = new object[columnCount];
                     int statusColumn = reader.GetOrdinal("QAT_LOT_STATUS");
+                    var exportColumns = new int[columnCount];
                     stageTimer.Restart();
 
                     // Keep the original MRACS header labels and widths.
                     // Refresh a label only if its SQL field differs, ignoring spaces and case.
                     for (int col = 0; col < columnCount; col++)
                     {
+                        // Move QAT Lot Status beside Status; keep all other fields in order.
+                        int exportColumn = col;
+                        if (col == statusColumn)
+                            exportColumn = 2;
+                        else if (col >= 2 && col < statusColumn)
+                            exportColumn++;
+
+                        exportColumns[col] = exportColumn;
                         string header = reader.GetName(col);
                         bool isDate = reader.GetFieldType(col) == typeof(DateTime);
                         foreach (var sheet in worksheets)
                         {
-                            string templateHeader = Convert.ToString(sheet.Cells[HeaderRow, col].Value);
+                            string templateHeader = Convert.ToString(sheet.Cells[HeaderRow, exportColumn].Value);
                             if (!string.Equals(templateHeader.Replace(" ", "_"),
                                 header, StringComparison.OrdinalIgnoreCase))
                             {
-                                sheet.Cells[HeaderRow, col].Value = header;
+                                sheet.Cells[HeaderRow, exportColumn].Value = header;
                             }
 
                             if (isDate)
-                                sheet.Columns[col].Style.NumberFormat = "yyyy-mm-dd hh:mm:ss";
+                                sheet.Columns[exportColumn].Style.NumberFormat = "yyyy-mm-dd hh:mm:ss";
                         }
                     }
                     formatMs = stageTimer.ElapsedMilliseconds;
@@ -602,7 +611,7 @@ ORDER BY V.last_update DESC, V.id DESC;";
                         for (int col = 0; col < columnCount; col++)
                         {
                             if (values[col] != DBNull.Value)
-                                row.Cells[col].Value = values[col];
+                                row.Cells[exportColumns[col]].Value = values[col];
                         }
 
                         nextRows[sheetIndex]++;
