@@ -3708,6 +3708,83 @@ $(document).ready(function () {
         });
     }
 
+    // Export all matching QAT WIP and Done Lots, not just the current table page.
+    async function downloadQatFilteredExcel() {
+        if (!fname && !lname) {
+            Swal.fire({
+                icon: "info",
+                title: "Uh-oh..",
+                text: "You need to login first to access this!"
+            });
+            return;
+        }
+
+        const location = getFloorFilter('#qat-floor-filter');
+        const { value: dates } = await Swal.fire({
+            title: 'Select Export Date Range',
+            html: `
+                <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;">
+                    <label for="qat-export-start-date">Start Date</label>
+                    <input id="qat-export-start-date" type="date" class="swal2-input" style="margin:0;width:100%;" />
+                    <label for="qat-export-end-date">End Date</label>
+                    <input id="qat-export-end-date" type="date" class="swal2-input" style="margin:0;width:100%;" />
+                    <small>Dates refer to the lot's latest recorded update, not individual XSD encoding events.</small>
+                </div>`,
+            focusConfirm: false,
+            showCancelButton: true,
+            confirmButtonText: 'Export',
+            preConfirm: () => {
+                const startDate = document.getElementById('qat-export-start-date').value;
+                const endDate = document.getElementById('qat-export-end-date').value;
+                if (!startDate || !endDate || startDate > endDate) {
+                    Swal.showValidationMessage('Please select a valid Start Date and End Date.');
+                    return false;
+                }
+                return { startDate, endDate };
+            }
+        });
+
+        if (!dates)
+            return;
+
+        Swal.fire({
+            title: 'Generating Export...',
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: () => Swal.showLoading()
+        });
+
+        $.ajax({
+            type: "POST",
+            url: "load_lotstatus.aspx/ExportQatToExcel",
+            data: JSON.stringify({
+                locationFilter: location,
+                startDate: dates.startDate,
+                endDate: dates.endDate
+            }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                Swal.close();
+                Swal.fire({
+                    icon: "success",
+                    title: "Export Complete",
+                    text: "Your file is ready."
+                });
+                window.location.href = response.d;
+            },
+            error: function (xhr, status, error) {
+                Swal.close();
+                Swal.fire({
+                    icon: "error",
+                    title: "Download Failed",
+                    text: xhr.responseJSON?.Message || error || "Unable to generate the report."
+                });
+            }
+        });
+    }
+
     function get_all() {
         load_spinner();
 
