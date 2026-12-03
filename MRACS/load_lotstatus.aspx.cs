@@ -470,14 +470,35 @@ OFFSET @start ROWS FETCH NEXT @fetch ROWS ONLY;
             locationFilter = locationFilter ?? "";
             SpreadsheetInfo.SetLicense("E5M9-UYGW-HF3O-VETZ");
 
-            var workbook = new ExcelFile();
+            // Load the prepared workbook instead of rebuilding headers and widths on every export.
+            var totalTimer = System.Diagnostics.Stopwatch.StartNew();
+            var stageTimer = System.Diagnostics.Stopwatch.StartNew();
+            string templatePath = context.Server.MapPath("~/Templates/QAT XSD Data Template.xlsx");
+            var workbook = ExcelFile.Load(templatePath);
             var worksheets = new[]
             {
-                workbook.Worksheets.Add("QAT WIP"),
-                workbook.Worksheets.Add("Done Lots")
+                workbook.Worksheets["QAT WIP"],
+                workbook.Worksheets["Done Lots"]
             };
-            const int HeaderRow = 4;
-            var nextRows = new[] { HeaderRow + 1, HeaderRow + 1 };
+            const int HeaderRow = 7;
+            const int DataStartRow = HeaderRow + 1;
+            const int TemplateColumnCount = 227;
+            var nextRows = new[] { DataStartRow, DataStartRow };
+
+            foreach (var sheet in worksheets)
+            {
+                sheet.Cells["C2"].Value = DateTime.Now;
+                sheet.Cells["C3"].Value = startDt;
+                sheet.Cells["C4"].Value = endDt;
+                sheet.Cells["C5"].Value = locationFilter == "" ? "All Floors" : locationFilter;
+            }
+            long templateMs = stageTimer.ElapsedMilliseconds;
+
+            // Temporary stage timings: measure SQL, writing and saving independently.
+            var sqlReadTimer = new System.Diagnostics.Stopwatch();
+            var excelWriteTimer = new System.Diagnostics.Stopwatch();
+            long sqlStartupMs = 0;
+            long formatMs = 0;
 
             // Use the tested read-only query; do not apply table pagination or TOP limits.
             // last_update is a shared lot timestamp, not a per-flow XSD encoding date.
@@ -522,43 +543,57 @@ ORDER BY V.last_update DESC, V.id DESC;";
                 cmd.Parameters.Add("@startDate", SqlDbType.DateTime).Value = startDt;
                 cmd.Parameters.Add("@endExclusive", SqlDbType.DateTime).Value = endDt.AddDays(1);
                 cmd.Parameters.Add("@locationFilter", SqlDbType.VarChar, 200).Value = locationFilter;
+                stageTimer.Restart();
                 con.Open();
 
                 using (var reader = cmd.ExecuteReader())
                 {
+                    sqlStartupMs = stageTimer.ElapsedMilliseconds;
                     int columnCount = reader.FieldCount;
+                    if (columnCount != TemplateColumnCount)
+                        throw new InvalidOperationException("QAT export column count does not match the template. Update the template before exporting.");
+
                     var values = new object[columnCount];
+                    stageTimer.Restart();
 
-                    foreach (var sheet in worksheets)
+                    // Header names are prefilled. If the database column order or names differ,
+                    // refresh only the mismatched headers so values always have the correct labels.
+                    for (int col = 0; col < columnCount; col++)
                     {
-                        sheet.Cells["A1"].Value = "QAT XSD Report - " + sheet.Name;
-                        sheet.Cells["A1"].Style.Font.Weight = ExcelFont.BoldWeight;
-                        sheet.Cells["A2"].Value = $"Period: {startDt:yyyy-MM-dd} to {endDt:yyyy-MM-dd}";
-                        sheet.Cells["A3"].Value = "Floor: " + (locationFilter == "" ? "All Floors" : locationFilter);
-                        sheet.Cells["A4"].Value = "Date basis: last_update. Current lot data with recorded XSD involvement; not an encoding history.";
-
-                        for (int col = 0; col < columnCount; col++)
+                        string header = reader.GetName(col);
+                        bool isDate = reader.GetFieldType(col) == typeof(DateTime);
+                        foreach (var sheet in worksheets)
                         {
-                            string header = reader.GetName(col);
-                            sheet.Cells[HeaderRow, col].Value = header;
-                            sheet.Columns[col].Width = Math.Max(18, Math.Min(40, header.Length + 3)) * 256;
-                            if (reader.GetFieldType(col) == typeof(DateTime))
+                            if (!string.Equals(Convert.ToString(sheet.Cells[HeaderRow, col].Value),
+                                header, StringComparison.OrdinalIgnoreCase))
+                            {
+                                sheet.Cells[HeaderRow, col].Value = header;
+                                sheet.Columns[col].Width = Math.Max(13, Math.Min(38, header.Length + 4)) * 256;
+                            }
+
+                            // Apply a date format only to actual SQL datetime columns.
+                            if (isDate)
                             {
                                 sheet.Columns[col].Style.NumberFormat = "yyyy-mm-dd hh:mm:ss";
                                 sheet.Columns[col].Width = 23 * 256;
                             }
                         }
-
-                        var headerRange = sheet.Cells.GetSubrangeAbsolute(HeaderRow, 0, HeaderRow, columnCount - 1);
-                        headerRange.Style.Font.Weight = ExcelFont.BoldWeight;
-                        headerRange.Style.Font.Color = SpreadsheetColor.FromArgb(255, 255, 255);
-                        headerRange.Style.FillPattern.SetSolid(SpreadsheetColor.FromArgb(38, 100, 142));
                     }
+                    formatMs = stageTimer.ElapsedMilliseconds;
 
                     // Reuse a single row buffer and leave database NULL values blank.
-                    while (reader.Read())
+                    while (true)
                     {
-                        reader.GetValues(values);
+                        sqlReadTimer.Start();
+                        bool hasRow = reader.Read();
+                        if (hasRow)
+                            reader.GetValues(values);
+                        sqlReadTimer.Stop();
+
+                        if (!hasRow)
+                            break;
+
+                        excelWriteTimer.Start();
                         int sheetIndex = (string)values[0] == "DONE" ? 1 : 0;
                         if (nextRows[sheetIndex] >= 1048576)
                             throw new InvalidOperationException("The report exceeds the Excel row limit. Select a shorter date range.");
@@ -571,8 +606,10 @@ ORDER BY V.last_update DESC, V.id DESC;";
                         }
 
                         nextRows[sheetIndex]++;
+                        excelWriteTimer.Stop();
                     }
 
+                    stageTimer.Restart();
                     for (int i = 0; i < worksheets.Length; i++)
                     {
                         var sheet = worksheets[i];
@@ -580,11 +617,12 @@ ORDER BY V.last_update DESC, V.id DESC;";
                         if (lastRow > HeaderRow)
                         {
                             sheet.Cells.GetSubrangeAbsolute(HeaderRow, 0, lastRow, columnCount - 1).Filter();
-                            var dataRange = sheet.Cells.GetSubrangeAbsolute(HeaderRow + 1, 0, lastRow, columnCount - 1);
+                            var dataRange = sheet.Cells.GetSubrangeAbsolute(DataStartRow, 0, lastRow, columnCount - 1);
                             sheet.ConditionalFormatting.AddFormula(dataRange.Name, "MOD(ROW(),2)=0")
                                 .Style.FillPattern.PatternBackgroundColor = SpreadsheetColor.FromArgb(242, 242, 242);
                         }
                     }
+                    formatMs += stageTimer.ElapsedMilliseconds;
                 }
             }
 
@@ -592,7 +630,17 @@ ORDER BY V.last_update DESC, V.id DESC;";
             string outputFolder = context.Server.MapPath("~/Output/");
             Directory.CreateDirectory(outputFolder);
             string fileName = $"QAT XSD Report_{startDt:yyyy-MM-dd}_TO_{endDt:yyyy-MM-dd}_{Guid.NewGuid():N}.xlsx";
+            stageTimer.Restart();
             workbook.Save(Path.Combine(outputFolder, fileName));
+            long saveMs = stageTimer.ElapsedMilliseconds;
+
+            // Temporary, count-only diagnostics for comparing the same date range and floor.
+            System.Diagnostics.Trace.TraceInformation(
+                "QAT Excel export: {0} WIP rows, {1} Done rows; template: {2} ms; SQL startup: {3} ms; SQL read: {4} ms; Excel write: {5} ms; format/filter: {6} ms; save: {7} ms; total: {8} ms",
+                nextRows[0] - DataStartRow, nextRows[1] - DataStartRow, templateMs, sqlStartupMs,
+                sqlReadTimer.ElapsedMilliseconds, excelWriteTimer.ElapsedMilliseconds,
+                formatMs, saveMs, totalTimer.ElapsedMilliseconds);
+
             return "Output/" + fileName;
         }
 
