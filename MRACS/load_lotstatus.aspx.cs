@@ -488,8 +488,11 @@ OFFSET @start ROWS FETCH NEXT @fetch ROWS ONLY;
             foreach (var sheet in worksheets)
             {
                 sheet.Cells["C2"].Value = DateTime.Now;
+                sheet.Cells["C2"].Style.NumberFormat = "yyyy-MM-dd hh:mm:ss tt";
                 sheet.Cells["C3"].Value = startDt;
+                sheet.Cells["C3"].Style.NumberFormat = "yyyy-MM-dd";
                 sheet.Cells["C4"].Value = endDt;
+                sheet.Cells["C4"].Style.NumberFormat = "yyyy-MM-dd";
                 sheet.Cells["C5"].Value = locationFilter == "" ? "All Floors" : locationFilter;
             }
             long templateMs = stageTimer.ElapsedMilliseconds;
@@ -503,8 +506,8 @@ OFFSET @start ROWS FETCH NEXT @fetch ROWS ONLY;
             // Use the tested read-only query; do not apply table pagination or TOP limits.
             // last_update is a shared lot timestamp, not a per-flow XSD encoding date.
             const string sql = @"
-SELECT V.LOT_STATUS AS QAT_LOT_STATUS,
-       D.*,
+SELECT D.*,
+       V.LOT_STATUS AS QAT_LOT_STATUS,
        V.PNASHING AS QAT_PNASHING,
        V.OSNG AS QAT_OSNG,
        V.FT_A1_NG AS QAT_FT_A1_NG,
@@ -554,29 +557,26 @@ ORDER BY V.last_update DESC, V.id DESC;";
                         throw new InvalidOperationException("QAT export column count does not match the template. Update the template before exporting.");
 
                     var values = new object[columnCount];
+                    int statusColumn = reader.GetOrdinal("QAT_LOT_STATUS");
                     stageTimer.Restart();
 
-                    // Header names are prefilled. If the database column order or names differ,
-                    // refresh only the mismatched headers so values always have the correct labels.
+                    // Keep the original MRACS header labels and widths.
+                    // Refresh a label only if its SQL field differs, ignoring spaces and case.
                     for (int col = 0; col < columnCount; col++)
                     {
                         string header = reader.GetName(col);
                         bool isDate = reader.GetFieldType(col) == typeof(DateTime);
                         foreach (var sheet in worksheets)
                         {
-                            if (!string.Equals(Convert.ToString(sheet.Cells[HeaderRow, col].Value),
+                            string templateHeader = Convert.ToString(sheet.Cells[HeaderRow, col].Value);
+                            if (!string.Equals(templateHeader.Replace(" ", "_"),
                                 header, StringComparison.OrdinalIgnoreCase))
                             {
                                 sheet.Cells[HeaderRow, col].Value = header;
-                                sheet.Columns[col].Width = Math.Max(13, Math.Min(38, header.Length + 4)) * 256;
                             }
 
-                            // Apply a date format only to actual SQL datetime columns.
                             if (isDate)
-                            {
                                 sheet.Columns[col].Style.NumberFormat = "yyyy-mm-dd hh:mm:ss";
-                                sheet.Columns[col].Width = 23 * 256;
-                            }
                         }
                     }
                     formatMs = stageTimer.ElapsedMilliseconds;
@@ -594,7 +594,7 @@ ORDER BY V.last_update DESC, V.id DESC;";
                             break;
 
                         excelWriteTimer.Start();
-                        int sheetIndex = (string)values[0] == "DONE" ? 1 : 0;
+                        int sheetIndex = (string)values[statusColumn] == "DONE" ? 1 : 0;
                         if (nextRows[sheetIndex] >= 1048576)
                             throw new InvalidOperationException("The report exceeds the Excel row limit. Select a shorter date range.");
 
