@@ -41,23 +41,12 @@ namespace MRACS
         {
             try
             {
-                //const int MaxRows = 500000;
-
-                //if (start < 0) start = 0;
-                //if (start > MaxRows) start = MaxRows;
-
-                //if (length != 10 && length != 50 && length != 100)
-                //    length = 10;
-
-                //if (start + length > MaxRows)
-                //    length = Math.Max(0, MaxRows - start);
                 int totalRecords = 0;
                 int filteredRecords = 0;
                 if (start < 0) start = 0;
 
                 if (length != 10 && length != 50 && length != 100)
                     length = 10;
-
 
                 var datas = new List<databseloadclass>();
 
@@ -69,7 +58,6 @@ namespace MRACS
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
 
-                   
                         cmd.Parameters.Add("@Start", SqlDbType.Int).Value = start;
                         cmd.Parameters.Add("@Length", SqlDbType.Int).Value = length;
 
@@ -86,34 +74,6 @@ namespace MRACS
 
                         cmd.Parameters.Add("@Location", SqlDbType.NVarChar, 50)
                             .Value = string.IsNullOrEmpty(locationFilter) ? (object)DBNull.Value : locationFilter;
-
-
-                        //using (SqlDataReader reader = cmd.ExecuteReader())
-                        //{
-                        //    while (reader.Read())
-                        //    {
-                        //        datas.Add(new databseloadclass
-                        //        {
-                        //            id = reader["id"]?.ToString() ?? "N/A",
-                        //            lotnumber = reader["lotnumber"]?.ToString(),
-                        //            keepsample = reader["deki_keepsampling"]?.ToString(),
-                        //            lot_type = reader["lot_type"]?.ToString(),
-                        //            status = reader["status"]?.ToString(),
-                        //            pkg = reader["pkg"]?.ToString(),
-                        //            device = reader["device"]?.ToString(),
-                        //            deki_location = reader["deki_location"]?.ToString(),
-                        //            proceedby = reader["proceedby"]?.ToString(),
-                        //            dateadded = reader["dateadded"] != DBNull.Value
-                        //                ? Convert.ToDateTime(reader["dateadded"]).ToString("yyyy-MM-dd HH:mm")
-                        //                : "N/A",
-                        //            dateupdated = reader["last_update"] != DBNull.Value
-                        //                ? Convert.ToDateTime(reader["last_update"]).ToString("yyyy-MM-dd HH:mm")
-                        //                : "No updates yet"
-                        //        });
-                        //    }
-                        //}
-
-                    
 
                         using (SqlDataReader reader = cmd.ExecuteReader())
                         {
@@ -151,59 +111,15 @@ namespace MRACS
                             }
                         }
 
-
-
-
-                        //using (SqlDataReader reader = cmd.ExecuteReader())
-                        //{
-                        //    // ✅ FIRST RESULT SET (TOTAL COUNT)
-                        //    if (reader.Read())
-                        //    {
-                        //        totalRecords = Convert.ToInt32(reader["TotalCount"]);
-                        //    }
-
-                        //    // ✅ MOVE TO SECOND RESULT SET
-                        //    reader.NextResult();
-
-                        //    // ✅ SECOND RESULT SET (DATA)
-                        //    while (reader.Read())
-                        //    {
-                        //        datas.Add(new databseloadclass
-                        //        {
-                        //            id = reader["id"]?.ToString() ?? "N/A",
-                        //            lotnumber = reader["lotnumber"]?.ToString(),
-                        //            keepsample = reader["deki_keepsampling"]?.ToString(),
-                        //            lot_type = reader["lot_type"]?.ToString(),
-                        //            status = reader["status"]?.ToString(),
-                        //            pkg = reader["pkg"]?.ToString(),
-                        //            device = reader["device"]?.ToString(),
-                        //            deki_location = reader["deki_location"]?.ToString(),
-                        //            proceedby = reader["proceedby"]?.ToString(),
-                        //            dateadded = reader["dateadded"] != DBNull.Value
-                        //                ? Convert.ToDateTime(reader["dateadded"]).ToString("yyyy-MM-dd HH:mm")
-                        //                : "N/A",
-                        //            dateupdated = reader["last_update"] != DBNull.Value
-                        //                ? Convert.ToDateTime(reader["last_update"]).ToString("yyyy-MM-dd HH:mm")
-                        //                : "No updates yet"
-                        //        });
-                        //    }
-                        //}
                     }
                 }
 
                 return new
                 {
-                    //data = datas,
-                    //recordsTotal = MaxRows,
-                    //recordsFiltered = MaxRows
-
 
                     data = datas,
                     recordsTotal = totalRecords,      
                     recordsFiltered = filteredRecords
-
-
-
 
                 };
             }
@@ -211,263 +127,7 @@ namespace MRACS
             {
                 return new { error = true, message = ex.Message };
             }
-        }        //        public static object GetData(int start, int length, string search, string pkgFilter, string deviceFilter, string locationFilter)
-        //        {
-        //            try
-        //            {
-        //                const int MaxRows = 10000;
-
-        //                // keep paging safe + only allow 10/100/1000
-        //                if (start < 0) start = 0;
-        //                if (start > MaxRows) start = MaxRows;
-
-        //                if (length != 10 && length != 50 && length != 100)
-        //                    length = 10;
-
-        //                // don't go past the 10k window
-        //                if (start + length > MaxRows)
-        //                    length = Math.Max(0, MaxRows - start);
-
-        //                var datas = new List<databseloadclass>();
-
-        //                using (SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring))
-        //                {
-        //                    con.Open();
-
-            //                    string whereClause = @"
-            //WHERE t.status <> 'SHIPPING'
-            //  AND t.LOT_STATUS = 'ONGOING'
-            //  AND t.lot_type = 'MRANK'";
-
-        //                    if (!string.IsNullOrEmpty(pkgFilter))
-        //                        whereClause += " AND t.pkg = @pkgFilter";
-
-        //                    if (!string.IsNullOrEmpty(deviceFilter))
-        //                        whereClause += " AND t.device = @deviceFilter";
-
-        //                    if (!string.IsNullOrEmpty(locationFilter))
-        //                        whereClause += " AND t.deki_location = @locationFilter";
-
-        //                    if (!string.IsNullOrEmpty(search))
-        //                        whereClause += " AND (t.lotnumber LIKE @search OR t.deki_keepsampling LIKE @search)";
-
-        //                    // Top 10,000 only, then paginate within it
-        //                    string query = $@"
-        //;WITH Base AS
-        //(
-        //    SELECT TOP ({MaxRows})
-        //           t.id,
-        //           t.lotnumber,
-        //           t.deki_keepsampling,
-        //           t.lot_type,
-        //           t.status,
-        //           t.pkg,
-        //           t.device,
-        //           t.deki_location,
-        //           t.proceedby,
-        //           t.dateadded,
-        //           t.last_update
-        //    FROM [QC_DB].[dbo].[MRACS_Done_LOTS] t
-        //    {whereClause}
-        //    ORDER BY t.dateadded DESC
-        //)
-        //SELECT *
-        //FROM Base
-        //ORDER BY dateadded DESC
-        //OFFSET @start ROWS FETCH NEXT @length ROWS ONLY;
-        //";
-
-        //                    using (SqlCommand cmd = new SqlCommand(query, con))
-        //                    {
-        //                        // Prefer explicit types over AddWithValue (better plans)
-        //                        if (!string.IsNullOrEmpty(pkgFilter))
-        //                            cmd.Parameters.Add("@pkgFilter", SqlDbType.NVarChar, 50).Value = pkgFilter;
-
-        //                        if (!string.IsNullOrEmpty(deviceFilter))
-        //                            cmd.Parameters.Add("@deviceFilter", SqlDbType.NVarChar, 50).Value = deviceFilter;
-
-        //                        if (!string.IsNullOrEmpty(locationFilter))
-        //                            cmd.Parameters.Add("@locationFilter", SqlDbType.NVarChar, 50).Value = locationFilter;
-
-        //                        if (!string.IsNullOrEmpty(search))
-        //                            cmd.Parameters.Add("@search", SqlDbType.NVarChar, 200).Value = "%" + search + "%";
-
-        //                        cmd.Parameters.Add("@start", SqlDbType.Int).Value = start;
-        //                        cmd.Parameters.Add("@length", SqlDbType.Int).Value = length;
-
-        //                        using (SqlDataReader reader = cmd.ExecuteReader())
-        //                        {
-        //                            while (reader.Read())
-        //                            {
-        //                                datas.Add(new databseloadclass
-        //                                {
-        //                                    id = reader["id"]?.ToString() ?? "N/A",
-        //                                    lotnumber = reader["lotnumber"]?.ToString(),
-        //                                    keepsample = reader["deki_keepsampling"]?.ToString(),
-        //                                    lot_type = reader["lot_type"]?.ToString(),
-        //                                    status = reader["status"]?.ToString(),
-        //                                    pkg = reader["pkg"]?.ToString(),
-        //                                    device = reader["device"]?.ToString(),
-        //                                    deki_location = reader["deki_location"]?.ToString(),
-        //                                    proceedby = reader["proceedby"]?.ToString(),
-        //                                    dateadded = reader["dateadded"] != DBNull.Value
-        //                                        ? Convert.ToDateTime(reader["dateadded"]).ToString("yyyy-MM-dd HH:mm")
-        //                                        : "N/A",
-        //                                    dateupdated = reader["last_update"] != DBNull.Value
-        //                                        ? Convert.ToDateTime(reader["last_update"]).ToString("yyyy-MM-dd HH:mm")
-        //                                        : "No updates yet"
-        //                                });
-        //                            }
-        //                        }
-        //                    }
-        //                }
-
-        //                // No counting: we expose a fixed 10,000-row window for paging
-        //                return new
-        //                {
-        //                    data = datas,
-        //                    recordsTotal = MaxRows,
-        //                    recordsFiltered = MaxRows
-        //                };
-        //            }
-        //            catch (Exception ex)
-        //            {
-        //                return new { error = true, message = ex.Message };
-        //            }
-        //        }
-
-        //        public static object GetData(int start, int length, string search, string pkgFilter, string deviceFilter, string locationFilter)
-        //        {
-
-        //            try
-        //            {
-        //                List<databseloadclass> datas = new List<databseloadclass>();
-        //                int totalRecords = 0;
-
-        //                using (SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring))
-        //                {
-        //                    con.Open();
-
-        //                    string whereClause = @"
-        //WHERE t.status <> 'SHIPPING'
-        //  AND t.LOT_STATUS = 'ONGOING'
-        //  AND t.lot_type = 'MRANK'";
-
-        //                    string countWhereClause = @"
-        //WHERE status <> 'SHIPPING'
-        //  AND LOT_STATUS = 'ONGOING'
-        //  AND lot_type = 'MRANK'";
-
-        //                    if (!string.IsNullOrEmpty(pkgFilter))
-        //                    {
-        //                        whereClause += " AND t.pkg = @pkgFilter";
-        //                        countWhereClause += " AND pkg = @pkgFilter";
-        //                    }
-
-        //                    if (!string.IsNullOrEmpty(deviceFilter))
-        //                    {
-        //                        whereClause += " AND t.device = @deviceFilter";
-        //                        countWhereClause += " AND device = @deviceFilter";
-        //                    }
-
-        //                    if (!string.IsNullOrEmpty(locationFilter))
-        //                    {
-        //                        whereClause += " AND t.deki_location = @locationFilter";
-        //                        countWhereClause += " AND deki_location = @locationFilter";
-        //                    }
-
-        //                    if (!string.IsNullOrEmpty(search))
-        //                    {
-        //                        whereClause += " AND (t.lotnumber LIKE @search OR t.deki_keepsampling LIKE @search)";
-        //                        countWhereClause += " AND (lotnumber LIKE @search OR deki_keepsampling LIKE @search)";
-        //                    }
-
-        //                   // adjust1 query
-        //                    string query = $@"
-        //SELECT
-        //       t.id,
-        //       t.lotnumber,
-        //       t.deki_keepsampling,
-        //       t.lot_type,
-        //       t.status,
-        //       t.pkg,
-        //       t.device,
-        //       t.deki_location,
-        //       t.proceedby,
-        //       t.dateadded,
-        //       t.last_update,
-        //       c.TotalCount
-        //FROM [QC_DB].[dbo].[MRACS_Done_LOTS] t
-        //CROSS JOIN (
-        //    SELECT COUNT(*) AS TotalCount
-        //    FROM [QC_DB].[dbo].[MRACS_Done_LOTS]
-        //    {countWhereClause}
-        //) c
-        //{whereClause}
-        //ORDER BY t.dateadded DESC
-        //OFFSET @start ROWS FETCH NEXT @length ROWS ONLY;
-        //";
-
-        //                    SqlCommand cmd = new SqlCommand(query, con);
-
-        //                    if (!string.IsNullOrEmpty(pkgFilter))
-        //                        cmd.Parameters.AddWithValue("@pkgFilter", pkgFilter);
-
-        //                    if (!string.IsNullOrEmpty(deviceFilter))
-        //                        cmd.Parameters.AddWithValue("@deviceFilter", deviceFilter);
-
-        //                    if (!string.IsNullOrEmpty(locationFilter))
-        //                        cmd.Parameters.AddWithValue("@locationFilter", locationFilter);
-
-        //                    if (!string.IsNullOrEmpty(search))
-        //                        cmd.Parameters.AddWithValue("@search", "%" + search + "%");
-
-        //                    cmd.Parameters.AddWithValue("@start", start);
-        //                    cmd.Parameters.AddWithValue("@length", length);
-
-        //                    using (SqlDataReader reader = cmd.ExecuteReader())
-        //                    {
-        //                        while (reader.Read())
-        //                        {
-        //                            if (totalRecords == 0)
-        //                                totalRecords = Convert.ToInt32(reader["TotalCount"]);
-
-        //                            datas.Add(new databseloadclass
-        //                            {
-        //                                id = reader["id"]?.ToString() ?? "N/A",
-        //                                lotnumber = reader["lotnumber"]?.ToString(),
-        //                                keepsample = reader["deki_keepsampling"]?.ToString(),
-        //                                lot_type = reader["lot_type"]?.ToString(),
-        //                                status = reader["status"]?.ToString(),
-        //                                pkg = reader["pkg"]?.ToString(),
-        //                                device = reader["device"]?.ToString(),
-        //                                deki_location = reader["deki_location"]?.ToString(),
-        //                                proceedby = reader["proceedby"]?.ToString(),
-        //                                dateadded = reader["dateadded"] != DBNull.Value
-        //                                    ? Convert.ToDateTime(reader["dateadded"]).ToString("yyyy-MM-dd HH:mm")
-        //                                    : "N/A",
-        //                                dateupdated = reader["last_update"] != DBNull.Value
-        //                                    ? Convert.ToDateTime(reader["last_update"]).ToString("yyyy-MM-dd HH:mm")
-        //                                    : "No updates yet"
-        //                            });
-        //                        }
-        //                    }
-        //                }
-
-        //                return new
-        //                {
-        //                    data = datas,
-        //                    recordsTotal = totalRecords,
-        //                    recordsFiltered = totalRecords
-        //                };
-        //            }
-        //            catch (Exception ex)
-        //            {
-        //                return new { error = true, message = ex.Message };
-        //            }
-        //        }
-
-
+        }
 
         [WebMethod]
         public static string GetPackages()
@@ -492,25 +152,6 @@ namespace MRACS
 
             return JsonConvert.SerializeObject(packages);
         }
-        //public static string GetPackages()
-        //{
-        //    List<string> packages = new List<string>();
-
-        //    using (SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring))
-        //    {
-        //        con.Open();
-        //        string query = "SELECT DISTINCT pkg FROM [QC_DB].[dbo].[MRACS_pkg_tbl] WHERE pkg IS NOT NULL ORDER BY pkg";
-        //        SqlCommand cmd = new SqlCommand(query, con);
-        //        SqlDataReader reader = cmd.ExecuteReader();
-
-        //        while (reader.Read())
-        //        {
-        //            packages.Add(reader["pkg"].ToString());
-        //        }
-        //    }
-
-        //    return JsonConvert.SerializeObject(packages);
-        //}
 
         [WebMethod]
         public static string GetDevices()
@@ -538,25 +179,6 @@ namespace MRACS
 
             return JsonConvert.SerializeObject(devices);
         }
-        //public static string GetDevices()
-        //{
-        //    List<string> devices = new List<string>();
-
-        //    using (SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring))
-        //    {
-        //        con.Open();
-        //        string query = "SELECT DISTINCT device FROM [QC_DB].[dbo].[MRACS_data] WHERE device IS NOT NULL ORDER BY device";
-        //        SqlCommand cmd = new SqlCommand(query, con);
-        //        SqlDataReader reader = cmd.ExecuteReader();
-
-        //        while (reader.Read())
-        //        {
-        //            devices.Add(reader["device"].ToString());
-        //        }
-        //    }
-
-        //    return JsonConvert.SerializeObject(devices);
-        //}
 
         [WebMethod]
         public static string GetLocations()
@@ -578,23 +200,6 @@ namespace MRACS
 
             return JsonConvert.SerializeObject(locations);
         }
-
-        // Removed By 13999 - Not Needed Anymore Because We Transfered From csv to xlsx
-        //private const string ExportDateFormat = "yyyy-MM-dd HH:mm:ss";
-
-        //private static string FormatCsvValue(object value)
-        //{
-        //    if (value == null || value == DBNull.Value)
-        //    {
-        //        return "";
-        //    }
-
-        //    string text = value is DateTime dateValue
-        //        ? dateValue.ToString(ExportDateFormat)
-        //        : value.ToString();
-
-        //    return "\"" + text.Replace("\"", "\"\"") + "\"";
-        //}
 
         // Updated By 13999: Export using Excel template
         [WebMethod]
@@ -777,7 +382,6 @@ namespace MRACS
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            // GetData();
         }
     }
 }
