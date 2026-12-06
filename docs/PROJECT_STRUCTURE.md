@@ -8,7 +8,8 @@ MRACS is an ASP.NET Web Forms application (.NET Framework 4.7.2). Keep changes c
 | --- | --- |
 | `MRACS/*.aspx` | Existing pages and AJAX WebMethod endpoints. Keep their deployed URLs stable. |
 | `MRACS/*.aspx.cs`, `*.designer.cs` | Page code-behind and generated designer files. Keep these grouped with their pages in Visual Studio. |
-| `MRACS/UploadHandler.ashx*` | Existing evidence upload endpoint and implementation. |
+| `MRACS/Services/UploadHandler.ashx*` | Evidence upload endpoint and its single implementation. |
+| `MRACS/UploadHandler.ashx` | Compatibility entry point for the original upload URL. |
 | `MRACS/Shared/` | Reusable C# classes that are not web endpoints. Preserve namespaces when relocating existing classes. |
 | `MRACS/Processes/Index/` | Main-page C# partial classes. |
 | `MRACS/Scripts/Index/` | Main-page application JavaScript. |
@@ -95,6 +96,12 @@ Deployment-only `main_scripts.js` and `styles.css` are still untracked; check th
 | `Templates/Guides/` | Existing M-Rank Analysis Control System PDF and PPTX guides |
 
 The three XLS workbooks under Pdf are inputs to GeneratePdf.aspx.cs, not Excel export templates. The legacy PNASHTEMPLATE.xls has no confirmed active reference and is retained under Excel. All nine files retain their original bytes. Only five existing runtime MapPath strings and six existing project Content entries change. The guide files and standalone PDF retain their previous non-Content status. Keep Output and Uploaded_Evidence paths unchanged. Test both Excel exports and each supported PDF flow in staging after rebuilding and publishing. Check direct links to the old template paths before retiring old deployed copies.
+
+## Phase 9: Services organization
+
+The evidence upload handler and implementation live in `MRACS/Services/`. The existing `MRACS/UploadHandler.ashx` is retained as a one-line compatibility directive that uses the same compiled `MRACS.UploadHandler` type. The application uses `Services/UploadHandler.ashx`; the original endpoint remains available without a redirect or duplicate upload implementation. Both handlers are Content entries, and the C# file is compiled once. The existing `~/Uploaded_Evidence/` and `~/UploadLogs.txt` paths, multipart fields, response format and error handling remain unchanged.
+
+Keep Web Forms WebMethod providers with their ASPX pages and designers for Phase 10. Do not introduce repository layers or new service classes for this folder migration. The pre-existing misspelled `UploadHanlder.ashx` mapping in Web.config is outside this change; verify both intended handler URLs in the actual IIS environment. Future page moves must preserve application-relative upload and evidence paths.
 
 ## Cleanup rules
 
