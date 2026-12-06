@@ -153,9 +153,6 @@ $(document).ready(function () {
                 .toggleClass('single-row-result', visibleRows === 1);
         });
 
-        //loadDevicesDropdown();
-        //loadPackageDropdown();
-        //loadFilters();
 
         var table = $('#mytbl4_wrapper').DataTable();
 
@@ -238,9 +235,6 @@ $(document).ready(function () {
     $(document).ready(function () {
 
         // Game Removed By 13999
-        // $('#btn-game').click(function () {
-        //     //window.location.href = "test.aspx";//
-        //     window.location.href = "test1.aspx";
 
         var chartVisible = sessionStorage.getItem("toggleState") === "visible";
 
@@ -532,7 +526,6 @@ $(document).ready(function () {
 
     function save_data() {
         // Your save data logic here
-        /*alert("FORM COMPLETLY FILLED!");*/
         clearValidationClasses();
     }
 
@@ -767,11 +760,6 @@ $(document).ready(function () {
         console.log("fname:", fname);
         console.log("lname:", lname);
         console.log("session:", sessionStorage.getItem("toggleState"));
-        //load_special_devices();
-        //load_chart();
-        //load_chart1();
-        ////get_all();
-        //loadFilters();
 
         function updateDefectOptions() {
             var process = $('#process-select option:selected').text();
@@ -1240,7 +1228,6 @@ $(document).ready(function () {
             $('#tab_shippingUrgentLot').removeClass('visually-hidden');
             $('#tab_deki').addClass('visually-hidden');
             loadPrioLots();
-            /*get_shipping_status();*/
         });
 
         load_spinner();
@@ -1252,9 +1239,6 @@ $(document).ready(function () {
             success: function (response) {
                 unload_spinner();
                 if (response.success) {
-                    //console.log('Welcome back, ' + response.username + '!');
-                    //console.log('Received data:', response.fname);
-                    //console.log('Received data:', response.lname);
                     fname = response.fname;
                     lname = response.lname;
                     empno = response.empno;
@@ -1274,7 +1258,6 @@ $(document).ready(function () {
                     $('#staticBackdrop').modal('hide');
 
                 } else {
-                    //console.log('Please log in.');
                 }
             },
             error: function (xhr, status, error) {
@@ -1320,8 +1303,6 @@ $(document).ready(function () {
         $("#png_imgUpload_1").dblclick(function () {
 
             imgno = "1";
-            //console.log("png_imgUpload_1 double clicked");
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1330,14 +1311,12 @@ $(document).ready(function () {
 
             imgno = "2";
             $("#fileInput" + imgno).click();
-            //console.log("my img no: " + imgno);
             uploadimg(imgno);
         });
 
         $("#png_imgUpload_3").dblclick(function () {
 
             imgno = "3";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1345,7 +1324,6 @@ $(document).ready(function () {
         $("#png_imgUpload_4").dblclick(function () {
 
             imgno = "4";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1354,7 +1332,6 @@ $(document).ready(function () {
         $("#png_imgUpload_5").dblclick(function () {
 
             imgno = "5";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1363,7 +1340,6 @@ $(document).ready(function () {
 
             imgno = "6";
             $("#fileInput" + imgno).click();
-            //console.log("my img no: " + imgno);
             uploadimg(imgno);
         });
 
@@ -1378,7 +1354,6 @@ $(document).ready(function () {
         $("#png_imgUpload_8").dblclick(function () {
 
             imgno = "8";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1394,7 +1369,6 @@ $(document).ready(function () {
         $("#png_imgUpload_10").dblclick(function () {
 
             imgno = "10";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1402,7 +1376,6 @@ $(document).ready(function () {
         $("#png_imgUpload_11").dblclick(function () {
 
             imgno = "11";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1418,7 +1391,6 @@ $(document).ready(function () {
         $("#png_imgUpload_13").dblclick(function () {
 
             imgno = "13";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1426,7 +1398,6 @@ $(document).ready(function () {
         $("#png_imgUpload_14").dblclick(function () {
 
             imgno = "14";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1434,7 +1405,6 @@ $(document).ready(function () {
         $("#png_imgUpload_15").dblclick(function () {
 
             imgno = "15";
-            /*//console.log("my img no: " + imgno);*/
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1442,7 +1412,6 @@ $(document).ready(function () {
         $("#png_imgUpload_16").dblclick(function () {
 
             imgno = "16";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1450,7 +1419,6 @@ $(document).ready(function () {
         $("#png_imgUpload_17").dblclick(function () {
 
             imgno = "17";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1458,7 +1426,6 @@ $(document).ready(function () {
         $("#png_imgUpload_18").dblclick(function () {
 
             imgno = "18";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1466,7 +1433,6 @@ $(document).ready(function () {
         $("#png_imgUpload_19").dblclick(function () {
 
             imgno = "19";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1474,7 +1440,6 @@ $(document).ready(function () {
         $("#png_imgUpload_20").dblclick(function () {
 
             imgno = "20";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1482,7 +1447,6 @@ $(document).ready(function () {
         $("#png_imgUpload_21").dblclick(function () {
 
             imgno = "21";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1490,7 +1454,6 @@ $(document).ready(function () {
         $("#png_imgUpload_22").dblclick(function () {
 
             imgno = "22";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1498,7 +1461,6 @@ $(document).ready(function () {
         $("#png_imgUpload_23").dblclick(function () {
 
             imgno = "23";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1506,7 +1468,6 @@ $(document).ready(function () {
         $("#png_imgUpload_24").dblclick(function () {
 
             imgno = "24";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1514,7 +1475,6 @@ $(document).ready(function () {
         $("#png_imgUpload_25").dblclick(function () {
 
             imgno = "25";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1522,7 +1482,6 @@ $(document).ready(function () {
         $("#png_imgUpload_26").dblclick(function () {
 
             imgno = "26";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1530,7 +1489,6 @@ $(document).ready(function () {
         $("#png_imgUpload_27").dblclick(function () {
 
             imgno = "27";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1538,7 +1496,6 @@ $(document).ready(function () {
         $("#png_imgUpload_28").dblclick(function () {
 
             imgno = "28";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1546,7 +1503,6 @@ $(document).ready(function () {
         $("#png_imgUpload_29").dblclick(function () {
 
             imgno = "29";
-            //console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -1760,7 +1716,6 @@ $(document).ready(function () {
     var dekikeepsamplingfromresponse;
 
     function get_deki_data(lot_param, keepsample_param) {
-        //console.log("edit clicked: ", lot_param);
 
         $.ajax({
             url: 'index.aspx/GetDekiData',
@@ -1791,7 +1746,6 @@ $(document).ready(function () {
 
                 $('#txt_deki_keepsample_from_db').val(dekikeepsamplingfromresponse);
 
-                //console.log("HATDOG: ", $('#txt_deki_keepsample_from_db').val());
                 var responseValues = {
                     "defect-select": response.d[0].DekiDefect,
                     "feedback-select": response.d[0].DekiFb,
@@ -1869,8 +1823,6 @@ $(document).ready(function () {
     }
 
     function load_lot_status(lot_param, keepsample_param) {
-        //console.log("Lot Number:", lot_param);
-        //console.log("Keep Sample:", keepsample_param);
 
         var url = 'index.aspx/get_lotstatus_data';
         var data = JSON.stringify({ lotnumber: lot_param, keepsample: keepsample_param });
@@ -1884,7 +1836,6 @@ $(document).ready(function () {
             data: data,
             success: function (response) {
                 console.log(response.d);
-                //console.log(response.d[0].lotnumber);
                 $('#lot_status_lbl').text('Lot Status for ' + response.d[0].lotnumber);
 
                 p_deki = response.d[0].Pnshi_Visual_DEKI;
@@ -1963,7 +1914,6 @@ $(document).ready(function () {
             // Get the text or a data attribute of the hovered item
             var itemName = $(this).text(); // using data-item-name
             // Alternatively, you could use $(this).text();
-            //console.log(itemName);
             // Change the contents of another element based on the hovered item
             switch (itemName) {
                 case 'Edit Pnashi NG':
@@ -1971,7 +1921,6 @@ $(document).ready(function () {
                     console.log("The Data is " + p_xray);
                     console.log("The Data is " + p_sat);
                     console.log("The Data is " + p_decap);
-                    //console.log('entered case 1');
                     if (p_deki === 'DONE') {
                         c_p_deki = '<i class="fa fa-check"></i>';
                     } else {
@@ -2018,7 +1967,6 @@ $(document).ready(function () {
 
                 case 'Edit OS NG':
 
-                    //console.log('entered case 2');
                     if (osng_deki === 'DONE') {
                         c_os_deki = '<i class="fa fa-check"></i>';
                     } else {
@@ -2065,7 +2013,6 @@ $(document).ready(function () {
 
                 case 'Edit FT A1 NG':
 
-                    //console.log('entered case 3');
                     if (fta1_deki === 'DONE') {
                         c_fta1_deki = '<i class="fa fa-check"></i>';
                     } else {
@@ -2105,7 +2052,6 @@ $(document).ready(function () {
 
                 case 'Edit FT A2 NG':
 
-                    //console.log('entered case 3');
                     if (fta2_deki === 'DONE') {
                         c_fta2_deki = '<i class="fa fa-check"></i>';
                     } else {
@@ -2145,7 +2091,6 @@ $(document).ready(function () {
 
                 case 'Edit FT A3 NG':
 
-                    //console.log('entered case 3');
                     if (fta3_deki === 'DONE') {
                         c_fta3_deki = '<i class="fa fa-check"></i>';
                     } else {
@@ -2185,7 +2130,6 @@ $(document).ready(function () {
 
                 case 'Edit FT A4 NG':
 
-                    //console.log('entered case 3');
                     if (fta4_deki === 'DONE') {
                         c_fta4_deki = '<i class="fa fa-check"></i>';
                     } else {
@@ -2225,7 +2169,6 @@ $(document).ready(function () {
 
                 case 'Edit FT A5 NG':
 
-                    //console.log('entered case 3');
                     if (fta5_deki === 'DONE') {
                         c_fta5_deki = '<i class="fa fa-check"></i>';
                     } else {
@@ -2265,7 +2208,6 @@ $(document).ready(function () {
 
                 case 'Edit TP NG DEKI':
 
-                    //console.log('entered case 3');
                     if (tp_deki1 === 'DONE') {
                         c_tp_deki1 = '<i class="fa fa-check"></i>';
                     } else {
@@ -2291,7 +2233,6 @@ $(document).ready(function () {
 
                 case 'Edit TP NG with QAT':
 
-                    //console.log('entered case 3');
                     if (tp_deki === 'DONE') {
                         c_tp_deki = '<i class="fa fa-check"></i>';
                     } else {
@@ -2319,7 +2260,6 @@ $(document).ready(function () {
                     $(this).popover('show');
                     break;
                 case 'Edit TP MECHA':
-                    //console.log('entered case 3');
                     if (tp_m_sat === 'DONE') {
                         c_tp_m_sat = '<i class="fa fa-check"></i>';
                     } else {
@@ -2343,14 +2283,6 @@ $(document).ready(function () {
                     break;
             }
 
-            //console.log(title, contents);
-            //$('.dropdown-item').popover({
-            //    title: title,
-            //    content: contents,
-            //    trigger: 'hover',
-            //    placement: 'left',
-            //    html: true
-            //});
         });
     }
     function load_button_vis(lot_param) {
@@ -2386,10 +2318,8 @@ $(document).ready(function () {
 
                 buttonMapping.forEach(function (mapping) {
                     if (response.d[0][mapping.responseKey] === 'false') { // change true by - 13486 recent value false
-                        //console.log(mapping.responseKey + ": " + response.d[0][mapping.responseKey]);
                         $(mapping.btnId).addClass('visually-hidden');
                     } else {
-                        //console.log(mapping.responseKey + ": " + response.d[0][mapping.responseKey]);
                         $(mapping.btnId).removeClass('visually-hidden');
                     }
                 });
@@ -2426,11 +2356,8 @@ $(document).ready(function () {
                 data: formData,
                 success: function (response) {
 
-                    //console.log(response);
 
-                    //console.log("found img");
 
-                    //console.log(current_modal + ", " + current_lotno + "_" + imgnoparam);
 
                     //var newImagePath = "http://172.26.220.59/mracs/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_" + imgnoparam + ".png" + "?t=" + new Date().getTime();
 
@@ -2502,12 +2429,6 @@ $(document).ready(function () {
 
                 lotdata(lotqrdata);
                 $('#keepsample-select').focus();
-                //Swal.fire({
-                //    icon: "success",
-                //    title: "Yeeeyyy!",
-                //    text: "You entered a valid Lot QR!",
-                //    timer: 1500
-                //});
 
             } else if (lotqrdata.length === 50) {
 
@@ -2573,10 +2494,6 @@ $(document).ready(function () {
         device = lotqrdata.substring(10, 30);
         lotno = lotqrdata.substring(30, 40);
 
-        //console.log(lotqr);
-        //console.log(pkg);
-        //console.log(device);
-        //console.log(lotno);
     }
 
     $('#open_mdladdlot').click(function () {
@@ -2596,7 +2513,6 @@ $(document).ready(function () {
             $('#mdl_addlotlbl').modal('show');
 
             if ($('#txt_lotno').val() === '') {
-                //console.log("empty");
 
                 $('#txt_deki_inspector').val(empno);
                 $('#png_imgUpload_28').attr('src', 'default.png');
@@ -2715,9 +2631,7 @@ $(document).ready(function () {
                 }
             });
         }
-        //console.log("isvalid: ", isValid, ", option: 1:", option1, " 2:", option2);
         if (isValid) {
-            //console.log("ok na po ");
             save_data();
             addlot();
         }
@@ -2729,7 +2643,6 @@ $(document).ready(function () {
     $('#btn_show_loginmodal').click(function () {
         if ($(this).text().trim() === "Login") {
             if (!fname && !lname) {
-                /* console.log('bobo mag code');*/
                 $('#staticBackdrop').modal('show');
 
             } else {
@@ -2753,7 +2666,6 @@ $(document).ready(function () {
         $('#username').val('');
         $('#password').val('');
 
-        /*            $('.form input[type="text"]').val('');*/
     });
 
     var isdisabled;
@@ -2918,154 +2830,6 @@ $(document).ready(function () {
         }
     }
 
-    //function user_permission(param_department) {
-    //    //RESTRICTION WIP
-    //    if (param_department === 'DEKI') {
-    //        isdisabled = "no";
-    //        $('#open_mdladdlot').removeClass('disabled').prop('disabled', false);
-    //        $('#open_deki').removeClass('visually-hidden');
-    //        $('#open_mdladdlot1').addClass('visually-hidden');
-    //        $('#open_status').addClass('visually-hidden');
-    //        $('#open_mdldone').addClass('visually-hidden');
-    //        $('#open_mdlshipping').addClass('visually-hidden');
-
-    //        $('#tab_deki').removeClass('visually-hidden');
-    //        $('#tab_addlot').addClass('visually-hidden');
-
-    //        loadNormalOnce();
-    //        //@@@@@@@@@@@@@@@@@@@@@-------------PNASHI visual insp
-    //        var elements1 = $('#pnash_deki_user').find('input');
-    //        var elements2 = $('#pnash_xray_user').find('input');
-    //        var elements3 = $('#pnash_sat_user').find('input');
-    //        var elements4 = $('#pnash_decap_user').find('input');
-
-    //        elements1.prop('readonly', false);
-    //        elements2.prop('readonly', true);
-    //        elements3.prop('readonly', true);
-    //        elements4.prop('readonly', true);
-
-    //        document.getElementById('png_imgUpload_1').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_2').style.pointerEvents = 'none';
-    //        document.getElementById('png_imgUpload_3').style.pointerEvents = 'none';
-    //        document.getElementById('png_imgUpload_4').style.pointerEvents = 'none';
-    //        document.getElementById('png_imgUpload_5').style.pointerEvents = 'none';
-    //        document.getElementById('png_imgUpload_6').style.pointerEvents = 'none';
-
-    //        document.getElementById('png_imgUpload_28').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_29').style.pointerEvents = 'auto';
-    //    }
-    //    //added by -134886
-    //    else if (param_department === 'SHIPPING') {
-    //        isdisabled = "yes";
-    //        $('#open_mdladdlot').removeClass('disabled').prop('disabled', false);
-
-    //        // Hide all other modals and show only shipping
-    //        $('#open_deki').addClass('visually-hidden');
-    //        $('#open_mdladdlot1').addClass('visually-hidden');
-    //        $('#open_status').removeClass('visually-hidden');
-    //        $('#open_mdldone').removeClass('visually-hidden');
-    //        $('#open_mdlshipping').removeClass('visually-hidden'); // Show only shipping modal
-
-    //        // Hide all other tabs and show only shipping tab
-    //        $('#tab_deki').addClass('visually-hidden');
-    //        $('#tab_addlot').addClass('visually-hidden');
-    //        $('#tab_shipping').removeClass('visually-hidden'); // Make sure this tab exists
-
-
-    //        // Set readonly permissions
-    //        var elements1 = $('#pnash_deki_user').find('input');
-    //        var elements2 = $('#pnash_xray_user').find('input');
-    //        var elements3 = $('#pnash_sat_user').find('input');
-    //        var elements4 = $('#pnash_decap_user').find('input');
-
-
-    //        elements1.prop('readonly', true);
-    //        elements2.prop('readonly', true);
-    //        elements3.prop('readonly', true);
-    //        elements4.prop('readonly', false);
-
-    //        // Enable only relevant image uploads
-    //        document.getElementById('png_imgUpload_1').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_2').style.pointerEvents = 'none';
-    //        document.getElementById('png_imgUpload_3').style.pointerEvents = 'none';
-    //        document.getElementById('png_imgUpload_4').style.pointerEvents = 'none';
-    //        document.getElementById('png_imgUpload_5').style.pointerEvents = 'none';
-    //        document.getElementById('png_imgUpload_6').style.pointerEvents = 'none';
-
-    //        document.getElementById('png_imgUpload_28').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_29').style.pointerEvents = 'auto';
-    //    }
-
-
-    //    else if (param_department === 'XSD') {
-    //        isdisabled = "yes";
-    //        $('#open_mdladdlot').addClass('disabled').prop('disabled', true);
-    //        $('#open_deki').addClass('visually-hidden');
-    //        $('#open_mdladdlot1').removeClass('visually-hidden');
-    //        $('#open_status').removeClass('visually-hidden');
-    //        $('#open_mdldone').removeClass('visually-hidden');
-    //        $('#open_mdlshipping').removeClass('visually-hidden');
-
-    //        $('#tab_deki').addClass('visually-hidden');
-    //        $('#tab_addlot').removeClass('visually-hidden');
-
-    //        loadRankOnce();
-
-    //        //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-----------PNASHI NG
-    //        var elements1 = $('#pnash_deki_user').find('input');
-    //        var elements2 = $('#pnash_xray_user').find('input');
-    //        var elements3 = $('#pnash_sat_user').find('input');
-    //        var elements4 = $('#pnash_decap_user').find('input');
-
-    //        elements1.prop('readonly', true);
-    //        elements2.prop('readonly', false);
-    //        elements3.prop('readonly', false);
-    //        elements4.prop('readonly', false);
-
-    //        document.getElementById('png_imgUpload_1').style.pointerEvents = 'none';
-    //        document.getElementById('png_imgUpload_2').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_3').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_4').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_5').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_6').style.pointerEvents = 'auto';
-
-    //        document.getElementById('png_imgUpload_28').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_29').style.pointerEvents = 'auto';
-
-    //    } else if (param_department === 'ALL') {
-    //        isdisabled = "no";
-    //        $('#open_mdladdlot').removeClass('disabled').prop('disabled', false);
-    //        //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@-----------PNASHI NG
-    //        $('#open_deki').removeClass('visually-hidden');
-    //        $('#open_mdladdlot1').removeClass('visually-hidden');
-    //        $('#open_status').removeClass('visually-hidden');
-    //        $('#open_mdldone').removeClass('visually-hidden');
-    //        $('#open_mdlshipping').removeClass('visually-hidden');
-
-    //        var elements1 = $('#pnash_deki_user').find('input');
-    //        var elements2 = $('#pnash_xray_user').find('input');
-    //        var elements3 = $('#pnash_sat_user').find('input');
-    //        var elements4 = $('#pnash_decap_user').find('input');
-
-    //        elements1.prop('readonly', false);
-    //        elements2.prop('readonly', false);
-    //        elements3.prop('readonly', false);
-    //        elements4.prop('readonly', false);
-
-    //        document.getElementById('png_imgUpload_1').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_2').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_3').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_4').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_5').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_6').style.pointerEvents = 'auto';
-
-    //        document.getElementById('png_imgUpload_28').style.pointerEvents = 'auto';
-    //        document.getElementById('png_imgUpload_29').style.pointerEvents = 'auto';
-    //        //@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-
-
-    //    }
-    //}
 
     $('#open_mdlShippingPrio').on('click', function () {
         Swal.fire({
@@ -3140,16 +2904,12 @@ $(document).ready(function () {
             },
             success: function (response) {
                 unload_spinner(); //Added By 13999
-                //console.log(response.success, response.username);
 
                 if (response.success) {
-                    //console.log('Received data:', response.fname);
-                    //console.log('Received data:', response.lname);
                     fname = response.fname;
                     lname = response.lname;
                     empno = response.empno;
                     department = response.process;
-                    //console.log(fname, lname, department);
                     $('#txt_empno').text(empno);
                     $('#txt_name').text(fname + ' ' + lname);
                     $('#user_avatar').text(                     // Added By 13999 To Show First And Last Name Initials
@@ -3375,7 +3135,6 @@ $(document).ready(function () {
             contentType: 'application/json; charset=utf-8',
             success: function (data) {
                 special_devices = data;
-                //console.log(data);
 
             }
 
@@ -3932,9 +3691,6 @@ $(document).ready(function () {
                     cell.empty().append(span);
                 }
             }
-            //drawCallback: function () {
-            //    unload_spinner();
-            //}
         });
         unload_spinner();
         $('#package-filter1, #device-filter1, #location-filter1').on('change keyup', function () {
@@ -4173,7 +3929,6 @@ $(document).ready(function () {
 
                     });
                 } else {
-                    //console.log(param_lotno);
                     $('#txt_lotno_edit').val(param_lotno);
 
 
@@ -4442,7 +4197,6 @@ $(document).ready(function () {
     }
 
     function get_lot_status_DONE() {
-        /* load_spinner();*/
 
         // If already initialized, just reload the current page
         if ($.fn.DataTable.isDataTable('#mytbl2')) {
@@ -4649,7 +4403,6 @@ $(document).ready(function () {
         });
     }
     function get_shipping_status() {
-        /*  load_spinner();*/
 
         // Destroy existing instance (or use destroy: true in init)
         if ($.fn.DataTable.isDataTable('#mytbl3')) {
@@ -4824,9 +4577,6 @@ $(document).ready(function () {
             }
         });
 
-        // $('#shipping-floor-filter').off('change.shippingFloor').on('change.shippingFloor', function () {
-        //     $('#mytbl3').DataTable().page(0).draw('page');
-        // });
     }
 
     function edit_qty_form(lot_param, keepsample_param, status_param) { // get qty details 
@@ -4885,7 +4635,6 @@ $(document).ready(function () {
         if ($('#txt_qty').val() === '') {
             isValid = false;
             msg = "NO DEKI";
-            //console.log(msg);
             // $('#txt_ong_type').val('');
         }
 
@@ -5157,7 +4906,6 @@ $(document).ready(function () {
                     get_all();
                     // place data in the input box
                     //mdl_editpinashilbl
-                    //console.log(data);
 
                     current_modal = "osng";
                     $('#txt_png_save').val(current_modal);
