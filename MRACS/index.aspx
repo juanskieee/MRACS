@@ -19,7 +19,9 @@
 
     <link href="downloaded_scripts/lightbox.css" rel="stylesheet" />
     <link href="downloaded_scripts/select2.min.css" rel="stylesheet" />
-    <link href="Processes/Index/index.css?v=20260921" rel="stylesheet" />
+    <link href="Processes/Index/index.css?v=20261206c" rel="stylesheet" />
+    <link href="Processes/Index/layout.css?v=20261206c" rel="stylesheet" />
+    <link href="Processes/Index/components.css?v=20261206c" rel="stylesheet" />
 
 </head>
 

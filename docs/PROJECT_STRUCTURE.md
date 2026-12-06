@@ -39,6 +39,18 @@ The former monolithic `index.js` is split into classic browser scripts in `MRACS
 
 Debug the relevant file directly in browser DevTools. The main document-ready callback stays intact in `page-events.js` because its local helpers and event handlers share scope. This split preserves the original code and registration order; avoid moving individual handlers across scopes without tests.
 
+## Main-page styles
+
+Load these application stylesheets in this order, after the existing third-party styles. Keep the order to preserve the CSS cascade; register each stylesheet as Content in `MRACS.csproj`.
+
+| File (load order) | Responsibility |
+| --- | --- |
+| `index.css` | Shared styles, animation, table cells and common overrides |
+| `layout.css` | Page layout, filters, table scrolling, charts and responsive rules |
+| `components.css` | Loading overlay, navigation, footer and Select2 overrides |
+
+Keep plugin-generated selectors even if their classes do not occur literally in markup. Remove a selector only after checking the page, scripts and any runtime-generated markup. Do not redesign the UI during source cleanup.
+
 ## Cleanup rules
 
 - Use Git history instead of keeping old copies of source files.
