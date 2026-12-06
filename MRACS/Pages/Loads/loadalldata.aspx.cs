@@ -186,48 +186,6 @@ namespace MRACS
             return JsonConvert.SerializeObject(locations);
         }
 
-        [WebMethod]
-        public static object GetFilters()
-        {
-            var packages = new List<string>();
-            var devices = new List<string>();
-            var locations = new List<string>();
-
-            // Return the same three live lists in one database round trip.
-            // Preserve the existing source tables, sort order, and read hints.
-            string sql = @"
-                SELECT pkg FROM [QC_DB].[dbo].[MRACS_pkg_tbl] WITH (NOLOCK)
-                WHERE pkg IS NOT NULL GROUP BY pkg ORDER BY pkg;
-
-                SELECT device FROM dbo.MRACS_data WITH (NOLOCK)
-                WHERE device IS NOT NULL GROUP BY device ORDER BY device;
-
-                SELECT DISTINCT floor FROM [QC_DB].[dbo].[MRACS_pkg_tbl]
-                WHERE floor IS NOT NULL ORDER BY floor;";
-
-            using (var con = new SqlConnection(Properties.Settings.Default.connectionstring))
-            using (var cmd = new SqlCommand(sql, con))
-            {
-                con.Open();
-
-                using (var reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                        packages.Add(reader.GetString(0));
-
-                    reader.NextResult();
-                    while (reader.Read())
-                        devices.Add(reader.GetString(0));
-
-                    reader.NextResult();
-                    while (reader.Read())
-                        locations.Add(reader.GetString(0));
-                }
-            }
-
-            return new { packages = packages, devices = devices, locations = locations };
-        }
-
         // Updated By 13999: Export using Excel template
         [WebMethod]
         public static string ExportFilteredToExcel(
