@@ -5,7 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="downloaded_scripts/fontawesome/css/all.css" rel="stylesheet" />
+    <link href="Scripts/Vendors/fontawesome/css/all.css" rel="stylesheet" />
     <title>Spaceship Game</title>
     <style>
         body { margin: 0; overflow: hidden; }
@@ -26,9 +26,9 @@
         <div id="lives">Lives: 3</div>
         
     </div>
-    <script src="downloaded_scripts/jquery-3.7.1.min.js"></script>
+    <script src="Scripts/Vendors/jquery/jquery-3.7.1.min.js"></script>
    
-    <script src="downloaded_scripts/fontawesome/js/all.js"></script>
+    <script src="Scripts/Vendors/fontawesome/js/all.js"></script>
 </body>
 <script>
     //$(document).ready(function () {

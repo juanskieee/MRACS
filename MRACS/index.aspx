@@ -6,26 +6,26 @@
 <head runat="server">
     <title>MRACS System</title> <!--Added By 13999 Title For Formalism-->
 
-    <link rel="icon" type="image/x-icon" href="mracs_icon.ico" />
-    <link href="downloaded_scripts/bootstrap-5.3.3-dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="Assets/Icons/mracs_icon.ico" />
+    <link href="Scripts/Vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 
-    <link href="downloaded_scripts/datatables.min.css" rel="stylesheet" />
-    <link href="downloaded_scripts/jquery-confirm.css" rel="stylesheet" />
-    <link href="downloaded_scripts/fontawesome/css/all.min.css" rel="stylesheet" />
+    <link href="Scripts/Vendors/datatables/datatables.min.css" rel="stylesheet" />
+    <link href="Scripts/Vendors/jquery-confirm/jquery-confirm.css" rel="stylesheet" />
+    <link href="Scripts/Vendors/fontawesome/css/all.min.css" rel="stylesheet" />
 
 
-    <link href="downloaded_scripts/lightbox.css" rel="stylesheet" />
-    <link href="downloaded_scripts/select2.min.css" rel="stylesheet" />
-    <link href="Processes/Index/index.css?v=20261206c" rel="stylesheet" />
-    <link href="Processes/Index/layout.css?v=20261206c" rel="stylesheet" />
-    <link href="Processes/Index/components.css?v=20261206c" rel="stylesheet" />
+    <link href="Scripts/Vendors/lightbox/lightbox.css" rel="stylesheet" />
+    <link href="Scripts/Vendors/select2/select2.min.css" rel="stylesheet" />
+    <link href="Styles/index.css?v=20261206c" rel="stylesheet" />
+    <link href="Styles/layout.css?v=20261206c" rel="stylesheet" />
+    <link href="Styles/components.css?v=20261206c" rel="stylesheet" />
 
 </head>
 
 <body style="background-color: #9ec2e6">
     <div class="overlay" id="loading_spinner">
         <div class="fas fa-circle-notch fa-spin spinner" style="font-size: 500%; color: white"></div>
-        <%--<img src="loading_12.gif"/>--%>
+        <%--<img src="Assets/Loading/loading_12.gif"/>--%>
     </div>
 
 
@@ -495,7 +495,7 @@
                                                     <div class="text-center"><b>PICTURE 1</b></div>
                                                     <hr />
 
-                                                    <img id="png_imgUpload_28" src="default.png" alt="Double-click to upload" style="cursor: pointer; width: auto; height: 150px;" />
+                                                    <img id="png_imgUpload_28" src="Assets/Images/default.png" alt="Double-click to upload" style="cursor: pointer; width: auto; height: 150px;" />
                                                 </div>
                                             </div>
 
@@ -503,7 +503,7 @@
                                                 <div class="shadow-sm p-1 mb-2 bg-body-tertiary rounded card">
                                                     <div class="text-center"><b>PICTURE 2</b></div>
                                                     <hr />
-                                                    <img id="png_imgUpload_29" src="default.png" alt="Double-click to upload" style="cursor: pointer; width: auto; height: 150px;" />
+                                                    <img id="png_imgUpload_29" src="Assets/Images/default.png" alt="Double-click to upload" style="cursor: pointer; width: auto; height: 150px;" />
                                                 </div>
                                             </div>
                                         </div>
@@ -837,7 +837,7 @@
                                                         <div class="text-center"><b>DEKI VISUAL INSP. EVIDENCE</b></div>
                                                         <hr />
 
-                                                        <img id="png_imgUpload_1" src="default.png" alt="Double-click to upload" style="cursor: pointer; width: 250px; height: 150px;" />
+                                                        <img id="png_imgUpload_1" src="Assets/Images/default.png" alt="Double-click to upload" style="cursor: pointer; width: 250px; height: 150px;" />
                                                     </div>
                                                 </div>
 
@@ -845,7 +845,7 @@
                                                     <div class="shadow p-3 mb-1 bg-body-tertiary rounded card" id="img2">
                                                         <div class="text-center"><b>XRAY EVIDENCE</b></div>
                                                         <hr />
-                                                        <img id="png_imgUpload_2" src="default.png" alt="Double-click to upload" style="cursor: pointer; width: 250px; height: 150px;" />
+                                                        <img id="png_imgUpload_2" src="Assets/Images/default.png" alt="Double-click to upload" style="cursor: pointer; width: 250px; height: 150px;" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -855,7 +855,7 @@
                                                     <div class="shadow p-3 mb-1 bg-body-tertiary rounded card" id="img3">
                                                         <div class="text-center"><b>SAT EVIDENCE</b></div>
                                                         <hr />
-                                                        <img id="png_imgUpload_3" src="default.png" alt="Double-click to upload" style="cursor: pointer; width: 250px; height: 150px;" />
+                                                        <img id="png_imgUpload_3" src="Assets/Images/default.png" alt="Double-click to upload" style="cursor: pointer; width: 250px; height: 150px;" />
                                                     </div>
                                                 </div>
 
@@ -863,7 +863,7 @@
                                                     <div class="shadow p-3 mb-1 bg-body-tertiary rounded card" id="img4">
                                                         <div class="text-center"><b>DECAP EVIDENCE</b></div>
                                                         <hr />
-                                                        <img id="png_imgUpload_4" src="default.png" alt="Double-click to upload" style="cursor: pointer; width: 250px; height: 150px;" />
+                                                        <img id="png_imgUpload_4" src="Assets/Images/default.png" alt="Double-click to upload" style="cursor: pointer; width: 250px; height: 150px;" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -872,7 +872,7 @@
                                                     <div class="shadow p-3 mb-1 bg-body-tertiary rounded card" id="img5">
                                                         <div class="text-center"><b>2ND BOND INSPECTION</b></div>
                                                         <hr />
-                                                        <img id="png_imgUpload_5" src="default.png" alt="Double-click to upload" style="cursor: pointer; width: 250px; height: 150px;" />
+                                                        <img id="png_imgUpload_5" src="Assets/Images/default.png" alt="Double-click to upload" style="cursor: pointer; width: 250px; height: 150px;" />
                                                     </div>
                                                 </div>
 
@@ -880,7 +880,7 @@
                                                     <div class="shadow p-3 mb-1 bg-body-tertiary rounded card" id="img6">
                                                         <div class="text-center"><b>2ND BOND INSPECTION</b></div>
                                                         <hr />
-                                                        <img id="png_imgUpload_6" src="default.png" alt="Double-click to upload" style="cursor: pointer; width: 250px; height: 150px;" />
+                                                        <img id="png_imgUpload_6" src="Assets/Images/default.png" alt="Double-click to upload" style="cursor: pointer; width: 250px; height: 150px;" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -1499,19 +1499,19 @@
         </div>
     </form>
 
-    <script src="downloaded_scripts/jquery-3.7.1.min.js"></script>
-    <script src="downloaded_scripts/popper.min.js"></script>
-    <script src="downloaded_scripts/bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
-    <script src="downloaded_scripts/marioizquierdo-jquery.serializeJSON-62c1f45/jquery.serializejson.min.js"></script>
-    <script src="downloaded_scripts/datatables.min.js"></script>
-    <script src="downloaded_scripts/jquery-confirm.js"></script>
-    <script src="downloaded_scripts/sweetalert2.js"></script>
-    <script src="downloaded_scripts/fontawesome/js/all.min.js"></script>
-    <script src="downloaded_scripts/echarts.min.js"></script>
+    <script src="Scripts/Vendors/jquery/jquery-3.7.1.min.js"></script>
+    <script src="Scripts/Vendors/popper/popper.min.js"></script>
+    <script src="Scripts/Vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="Scripts/Vendors/serializejson/jquery.serializejson.min.js"></script>
+    <script src="Scripts/Vendors/datatables/datatables.min.js"></script>
+    <script src="Scripts/Vendors/jquery-confirm/jquery-confirm.js"></script>
+    <script src="Scripts/Vendors/sweetalert2/sweetalert2.js"></script>
+    <script src="Scripts/Vendors/fontawesome/js/all.min.js"></script>
+    <script src="Scripts/Vendors/echarts/echarts.min.js"></script>
     <script src="main_scripts.js"></script>
-    <script src="downloaded_scripts/select2.min.js"></script>
+    <script src="Scripts/Vendors/select2/select2.min.js"></script>
 
-    <%-- <script src="downloaded_scripts/lightbox.js"></script>--%>
+    <%-- <script src="Scripts/Vendors/lightbox/lightbox.js"></script>--%>
 
     <footer style="text-align: center">
 
@@ -1535,17 +1535,17 @@
         </div>
         <div>&nbsp;</div>
     </footer>
-    <script src="Processes/Index/index.js?v=20261206b"></script>
-    <script src="Processes/Index/ui-helpers.js?v=20261206b"></script>
-    <script src="Processes/Index/page-events.js?v=20261206b"></script>
-    <script src="Processes/Index/lot-details.js?v=20261206b"></script>
-    <script src="Processes/Index/lot-form-events.js?v=20261206b"></script>
-    <script src="Processes/Index/session.js?v=20261206b"></script>
-    <script src="Processes/Index/lot-actions.js?v=20261206b"></script>
-    <script src="Processes/Index/exports.js?v=20261206b"></script>
-    <script src="Processes/Index/lot-tables.js?v=20261206b"></script>
-    <script src="Processes/Index/status-tables.js?v=20261206b"></script>
-    <script src="Processes/Index/analysis-edit.js?v=20261206b"></script>
-    <script src="Processes/Index/analysis-save.js?v=20261206b"></script>
+    <script src="Scripts/Index/index.js?v=20261206b"></script>
+    <script src="Scripts/Index/ui-helpers.js?v=20261206b"></script>
+    <script src="Scripts/Index/page-events.js?v=20261206b"></script>
+    <script src="Scripts/Index/lot-details.js?v=20261206b"></script>
+    <script src="Scripts/Index/lot-form-events.js?v=20261206b"></script>
+    <script src="Scripts/Index/session.js?v=20261206b"></script>
+    <script src="Scripts/Index/lot-actions.js?v=20261206b"></script>
+    <script src="Scripts/Index/exports.js?v=20261206b"></script>
+    <script src="Scripts/Index/lot-tables.js?v=20261206b"></script>
+    <script src="Scripts/Index/status-tables.js?v=20261206b"></script>
+    <script src="Scripts/Index/analysis-edit.js?v=20261206b"></script>
+    <script src="Scripts/Index/analysis-save.js?v=20261206b"></script>
 </body>
 </html>

@@ -246,8 +246,8 @@
         $('input[name="feedback"][value="1"]').prop('checked', true);
         $('input[name="lotType"][value="1"]').prop('checked', true);
         $('#txt_deki_inspector').val(empno);
-        $('#png_imgUpload_28').attr('src', 'default.png');
-        $('#png_imgUpload_29').attr('src', 'default.png');
+        $('#png_imgUpload_28').attr('src', 'Assets/Images/default.png');
+        $('#png_imgUpload_29').attr('src', 'Assets/Images/default.png');
         populateselects();
         adjustModalSize();
         checkSelectedValue();

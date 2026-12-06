@@ -187,8 +187,8 @@
             if ($('#txt_lotno').val() === '') {
 
                 $('#txt_deki_inspector').val(empno);
-                $('#png_imgUpload_28').attr('src', 'default.png');
-                $('#png_imgUpload_29').attr('src', 'default.png');
+                $('#png_imgUpload_28').attr('src', 'Assets/Images/default.png');
+                $('#png_imgUpload_29').attr('src', 'Assets/Images/default.png');
             }
         }
     });
