@@ -373,12 +373,12 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <Content Include="UploadHandler.ashx" />
-    <Content Include="Templates\pnashi_template.xls" />
-    <Content Include="Templates\osng_template.xls" />
-    <Content Include="Templates\ft_template.xls" />
-    <Content Include="Templates\PNASHTEMPLATE.xls" />
-    <Content Include="Templates\MRACS Data Template.xlsx" />
-    <Content Include="Templates\QAT XSD Data Template.xlsx" />
+    <Content Include="Templates\Pdf\pnashi_template.xls" />
+    <Content Include="Templates\Pdf\osng_template.xls" />
+    <Content Include="Templates\Pdf\ft_template.xls" />
+    <Content Include="Templates\Excel\PNASHTEMPLATE.xls" />
+    <Content Include="Templates\Excel\MRACS Data Template.xlsx" />
+    <Content Include="Templates\Excel\QAT XSD Data Template.xlsx" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

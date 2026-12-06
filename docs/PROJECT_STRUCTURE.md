@@ -15,7 +15,9 @@ MRACS is an ASP.NET Web Forms application (.NET Framework 4.7.2). Keep changes c
 | `MRACS/Styles/` | Main-page application CSS. |
 | `MRACS/Assets/` | Image placeholders, favicon and loading image. |
 | `MRACS/Scripts/Vendors/` | Existing third-party browser libraries and their dependencies. |
-| `MRACS/Templates/` | Excel/PDF source templates required at runtime. |
+| `MRACS/Templates/Excel/` | Excel export templates and retained legacy workbook. |
+| `MRACS/Templates/Pdf/` | Excel source workbooks used to generate PDFs and retained PDF template. |
+| `MRACS/Templates/Guides/` | Existing system guide documents. |
 | `MRACS/Properties/` | Generated project settings and assembly metadata. |
 | `MRACS/Output/`, `MRACS/Uploaded_Evidence/` | Runtime report and evidence storage; not source code. |
 
@@ -83,6 +85,16 @@ Known deployment question: `main_scripts.js` is referenced in index.aspx but is 
 Vendor packages are grouped by library under `Scripts/Vendors/`. Package-internal files stay together. The three application stylesheets live in `Styles/`; the 12 scripts live in `Scripts/Index/`. The placeholder image, favicon and loading GIF are grouped under `Assets/Images/`, `Assets/Icons/` and `Assets/Loading/`. All known tracked references have been updated. Existing ASPX/WebMethod URLs, template paths, Output and Uploaded_Evidence remain unchanged.
 
 Deployment-only `main_scripts.js` and `styles.css` are still untracked; check them for previous asset URLs. If Font Awesome webfonts exist on the server, deploy them under `Scripts/Vendors/fontawesome/webfonts/` (they are not in Git). Lightbox CSS preserves its original application-relative `images/` URLs. Check external bookmarks/direct asset URLs before retiring old deployed copies. Rebuild and verify the Network tab and evidence image reset behavior before production deployment.
+
+## Phase 8: Report template organization
+
+| Folder | Files |
+| --- | --- |
+| `Templates/Excel/` | `MRACS Data Template.xlsx`, `QAT XSD Data Template.xlsx`, legacy `PNASHTEMPLATE.xls` |
+| `Templates/Pdf/` | `pnashi_template.xls`, `osng_template.xls`, `ft_template.xls`, `pnashi_template.pdf` |
+| `Templates/Guides/` | Existing M-Rank Analysis Control System PDF and PPTX guides |
+
+The three XLS workbooks under Pdf are inputs to GeneratePdf.aspx.cs, not Excel export templates. The legacy PNASHTEMPLATE.xls has no confirmed active reference and is retained under Excel. All nine files retain their original bytes. Only five existing runtime MapPath strings and six existing project Content entries change. The guide files and standalone PDF retain their previous non-Content status. Keep Output and Uploaded_Evidence paths unchanged. Test both Excel exports and each supported PDF flow in staging after rebuilding and publishing. Check direct links to the old template paths before retiring old deployed copies.
 
 ## Cleanup rules
 

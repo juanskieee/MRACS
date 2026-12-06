@@ -237,7 +237,7 @@ namespace MRACS
             // Added By 13999: Load Excel template
             string templatePath =
                 HttpContext.Current.Server.MapPath(
-                    "~/Templates/MRACS Data Template.xlsx");
+                    "~/Templates/Excel/MRACS Data Template.xlsx");
 
             ExcelFile workbook =
                 ExcelFile.Load(templatePath);

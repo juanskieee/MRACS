@@ -249,7 +249,7 @@ namespace MRACS
 
             SpreadsheetInfo.SetLicense("E5M9-UYGW-HF3O-VETZ");
 
-            string templatePath = context.Server.MapPath("~/Templates/QAT XSD Data Template.xlsx");
+            string templatePath = context.Server.MapPath("~/Templates/Excel/QAT XSD Data Template.xlsx");
             var workbook = ExcelFile.Load(templatePath);
 
             var worksheets = new[]
