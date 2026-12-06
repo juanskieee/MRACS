@@ -104,8 +104,14 @@
 
             } else if (lotqrdata.length === 50) {
 
-                chigiridata(lotqrdata);
-                $('#keepsample-select').focus();
+                var warning = chigiridata(lotqrdata);
+                if (warning) {
+                    warning.then(function () {
+                        $('#keepsample-select').focus();
+                    });
+                } else {
+                    $('#keepsample-select').focus();
+                }
 
             } else {
                 $('#txt_lotslipqr').val('');
@@ -134,8 +140,22 @@
             "BV1HJC45EFJ-C", "NV1HJ180EFJ-C", "BD42530UEFJ-C", "BV1HB040EFJ-C",
             "BV1HB045EFJ-C", "BV1LE080EFJ-C", "BV1LE250EFJ-C"];
 
+        // This Chigiri device requires an additional lead cut residue inspection.
+        if (device === "DDB450M2EFJ-H") {
+            return Swal.fire({
+                icon: "warning",
+                title: "WARNING!!!",
+                text: "NEED OS NG & FTNG LEAD CUT RESIDUE INSPECTION @ 80X MAGNIFICATION",
+                color: "#dc3545",
+                confirmButtonText: "OK",
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                returnFocus: false
+            });
+        }
+
         if (importantDevices.includes(device)) {
-            Swal.fire({
+            return Swal.fire({
                 icon: "warning",
                 title: "IPD Device!",
                 text: "Device " + device + " is marked as IPD.",

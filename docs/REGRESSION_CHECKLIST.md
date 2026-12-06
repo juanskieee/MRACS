@@ -253,6 +253,21 @@ The [reported IIS console output](https://github.com/juanskieee/MRACS/issues/2#i
 
 Verify on the published dashboard after a hard refresh: no requests to main_scripts.js or Font Awesome webfonts, no related 404s, correct static and dynamically generated icons (including spinner, tables, buttons and modals), login/autofill, and existing lot/evidence behavior. Confirm an upload creates/appends the private log and no runtime data is republished. Genuine console errors remain visible. Browser and IIS checks are pending.
 
+## Chigiri device inspection warning
+
+When Add Lot receives a 50-character Chigiri QR, the existing parser reads the device from the first 20 characters and trims padding. If the device is exactly `DDB450M2EFJ-H`, show a warning titled WARNING!!! with the message NEED OS NG & FTNG LEAD CUT RESIDUE INSPECTION @ 80X MAGNIFICATION. Require OK acknowledgment before returning focus to Keep Sampling. Preserve the existing IPD warning and its contents; focus returns after its popup closes. This is an inspection reminder, not a change to required analysis forms, validation, saving, or database records.
+
+Test on the Add Lot modal using approved test QR values:
+
+- Target device, padded to 20 characters, valid 50-character Chigiri: correct fields filled, one new warning, OK returns focus to Keep Sampling.
+- Target device with a different lot number/package: same warning; no automatic save.
+- Existing IPD device: original IPD warning, no new inspection warning.
+- Other Chigiri device: no new warning; existing fields and focus behavior retained.
+- Target device in a 252-character LotSlip QR: original LotSlip handling, no new Chigiri-specific warning.
+- Invalid QR length: original invalid-QR warning.
+
+Use the actual scanner and deployed browser to verify popup focus, acknowledgment and normal form completion. The browser/IIS test remains pending.
+
 ## Record results
 
 - Tested commit:
