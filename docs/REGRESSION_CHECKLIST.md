@@ -163,6 +163,18 @@ For staging/production, stop or quiesce upload traffic, back up the existing roo
 
 Verify with approved test evidence: both existing upload endpoints return the same success response and save evidence to the same directory; each successful upload appends a new line to the relocated log, existing log lines are preserved, and direct HTTP access to App_Data log files is denied. Check IIS permissions, browser errors and the log timestamp. The original tracked log/settings snapshots remain in Git history; untracking does not erase that history. No production migration or Windows/IIS test has been performed by the source change.
 
+## Phase 15: Root endpoint alias removal
+
+The physical compatibility directives are replaced by application-level handling in `Shared/Global.asax.cs`. The previous audit counts remain historical. All 12 application scripts continue to use the actual Pages/ and Services/ locations. No application page, WebMethod, or handler implementation was modified. Confirm the ten aliases are absent from the published output and six tracked application-root files remain. The Phase 14 log and settings migration is still required if not done yet.
+
+Before publishing, rebuild, run IIS Express and test T02–T14 and T15–T22 using approved test data. In particular:
+
+- Application root `/` and `/MRACS/` under the respective deployment configurations, and old `index.aspx` GET/HEAD with query parameters: expect a redirect to the relocated dashboard; no redirect loop. Direct dashboard URLs should not redirect.
+- Old dashboard login/logout/session POSTs and WebMethod requests, seven old load page URLs including method suffixes, old PDF WebMethod and old upload POST: expect the same responses as direct relocated URLs, without a POST redirect. Preserve query strings, body, cookies and session. Compare actual network responses and status codes.
+- Verify both site-root and virtual-directory hosting in IIS Integrated mode. Confirm the modules configuration is allowed by the server and no new static-file/asset, authentication or request-filtering errors occur.
+- If Visual Studio retains the old start page, set Pages/Dashboard/index.aspx as Start Page; the old GET should also redirect. Review deployment-only main_scripts.js and any external clients for legacy links. Update them to canonical URLs where possible.
+- Check the new log path and migrated historical records (Phase 14), evidence uploads, Excel/PDF downloads and all existing database-backed functions. Do not mark these checks passed until actual runtime verification.
+
 ## Record results
 
 - Tested commit:

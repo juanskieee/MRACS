@@ -211,10 +211,8 @@
     <Content Include="Scripts\Vendors\select2\select2.min.css" />
     <Content Include="Scripts\Vendors\select2\select2.min.js" />
     <Content Include="Scripts\Vendors\sweetalert2\sweetalert2.js" />
-    <Content Include="GeneratePdf.aspx" />
     <Content Include="Pages\Reports\GeneratePdf.aspx" />
     <Content Include="Global.asax" />
-    <Content Include="index.aspx" />
     <Content Include="Pages\Dashboard\index.aspx" />
     <Content Include="Styles\index.css" />
     <Content Include="Styles\layout.css" />
@@ -231,20 +229,13 @@
     <Content Include="Scripts\Index\status-tables.js" />
     <Content Include="Scripts\Index\analysis-edit.js" />
     <Content Include="Scripts\Index\analysis-save.js" />
-    <Content Include="loadalldata_normal.aspx" />
     <Content Include="Pages\Loads\loadalldata_normal.aspx" />
-    <Content Include="loadshipping.aspx" />
     <Content Include="Pages\Loads\loadshipping.aspx" />
-    <Content Include="loadalldata_done.aspx" />
     <Content Include="Pages\Loads\loadalldata_done.aspx" />
-    <Content Include="loadalldata.aspx" />
     <Content Include="Pages\Loads\loadalldata.aspx" />
-    <Content Include="loadalldatasummary.aspx" />
     <Content Include="Pages\Loads\loadalldatasummary.aspx" />
     <Content Include="Assets\Loading\loading_12.gif" />
-    <Content Include="load_lotstatus.aspx" />
     <Content Include="Pages\Loads\load_lotstatus.aspx" />
-    <Content Include="load_special_device.aspx" />
     <Content Include="Pages\Loads\load_special_device.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -366,7 +357,6 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-    <Content Include="UploadHandler.ashx" />
     <Content Include="Services\UploadHandler.ashx" />
     <Content Include="Templates\Pdf\pnashi_template.xls" />
     <Content Include="Templates\Pdf\osng_template.xls" />
