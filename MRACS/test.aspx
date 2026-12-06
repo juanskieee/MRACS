@@ -27,7 +27,7 @@ label {
         <label style="color: green">Player 1 Score: <span id="score1">0</span></label>
         <label style="color: blue">Player 2 Score: <span id="score2">0</span></label>
     </div>
-    <script src="downloaded_scripts/jquery-3.7.1.min.js"></script>
+    <script src="Scripts/Vendors/jquery/jquery-3.7.1.min.js"></script>
     <script >
 
         //$(document).ready(function () {

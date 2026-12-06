@@ -14,7 +14,7 @@
         };
         previewImage.onerror = function () {
             console.log("Image not found, using default.");
-            $("#png_imgUpload_" + imgno).attr("src", "default.png");
+            $("#png_imgUpload_" + imgno).attr("src", "Assets/Images/default.png");
         };
         previewImage.src = imagePath + "?t=" + new Date().getTime();
     }

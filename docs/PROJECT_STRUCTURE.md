@@ -10,8 +10,11 @@ MRACS is an ASP.NET Web Forms application (.NET Framework 4.7.2). Keep changes c
 | `MRACS/*.aspx.cs`, `*.designer.cs` | Page code-behind and generated designer files. Keep these grouped with their pages in Visual Studio. |
 | `MRACS/UploadHandler.ashx*` | Existing evidence upload endpoint and implementation. |
 | `MRACS/Shared/` | Reusable C# classes that are not web endpoints. Preserve namespaces when relocating existing classes. |
-| `MRACS/Processes/Index/` | Main-page application JavaScript and CSS. |
-| `MRACS/downloaded_scripts/` | Existing third-party browser libraries and their dependencies. |
+| `MRACS/Processes/Index/` | Main-page C# partial classes. |
+| `MRACS/Scripts/Index/` | Main-page application JavaScript. |
+| `MRACS/Styles/` | Main-page application CSS. |
+| `MRACS/Assets/` | Image placeholders, favicon and loading image. |
+| `MRACS/Scripts/Vendors/` | Existing third-party browser libraries and their dependencies. |
 | `MRACS/Templates/` | Excel/PDF source templates required at runtime. |
 | `MRACS/Properties/` | Generated project settings and assembly metadata. |
 | `MRACS/Output/`, `MRACS/Uploaded_Evidence/` | Runtime report and evidence storage; not source code. |
@@ -20,7 +23,7 @@ Keep Web.config, Global.asax, project and package files in their current locatio
 
 ## Main-page JavaScript
 
-The former monolithic `index.js` is split into classic browser scripts in `MRACS/Processes/Index/`. They share the existing global state and are loaded in the order below, after the existing third-party scripts. Keep this order in `index.aspx`; do not add `async`, `defer` or `type="module"` to individual scripts. Register every new script as Content in `MRACS.csproj` so it is deployed.
+The former monolithic `index.js` is split into classic browser scripts in `MRACS/Scripts/Index/`. They share the existing global state and are loaded in the order below, after the existing third-party scripts. Keep this order in `index.aspx`; do not add `async`, `defer` or `type="module"` to individual scripts. Register every new script as Content in `MRACS.csproj` so it is deployed.
 
 | File (load order) | Responsibility |
 | --- | --- |
@@ -41,7 +44,7 @@ Debug the relevant file directly in browser DevTools. The main document-ready ca
 
 ## Main-page styles
 
-Load these application stylesheets in this order, after the existing third-party styles. Keep the order to preserve the CSS cascade; register each stylesheet as Content in `MRACS.csproj`.
+Load the application stylesheets in `MRACS/Styles/` in this order, after the existing third-party styles. Keep the order to preserve the CSS cascade; register each stylesheet as Content in `MRACS.csproj`.
 
 | File (load order) | Responsibility |
 | --- | --- |
@@ -53,7 +56,7 @@ Keep plugin-generated selectors even if their classes do not occur literally in 
 
 ## Main-page C# code-behind
 
-The `MRACS.index` Web Forms page remains a single partial class. `index.aspx.cs` retains the page lifecycle, shared connection and session logic; the other partial files live alongside the main-page scripts under `MRACS/Processes/Index/`. They compile into the same type. Preserve existing WebMethod attributes, signatures, nested response classes, namespace, and endpoint URLs. The ASPX and generated designer files stay in place.
+The `MRACS.index` Web Forms page remains a single partial class. `index.aspx.cs` retains the page lifecycle, shared connection and session logic; the other partial files remain under `MRACS/Processes/Index/`. They compile into the same type. Preserve existing WebMethod attributes, signatures, nested response classes, namespace, and endpoint URLs. The ASPX and generated designer files stay in place.
 
 | File | Responsibility |
 | --- | --- |
@@ -71,9 +74,15 @@ No SQL or save logic is rewritten by this split. The long analysis-save method r
 
 The main page loads Bootstrap 5.3.3 minified CSS and the bundled JavaScript once, and Font Awesome 6.5.1 minified CSS and JavaScript once. Keep both Font Awesome CSS and JS because the current markup uses icons and SVG replacement. Do not load unminified copies alongside minified copies. Keep the standalone Popper import for compatibility with deployment-only scripts until those are reviewed. Existing third-party files remain available for debugging and the standalone test pages.
 
-The favicon uses a relative URL so it resolves at the application root or under an IIS virtual directory. The favicon and all three runtime XLS templates used by GeneratePdf.aspx.cs are registered as Content in MRACS.csproj.
+The favicon uses the relative URL `Assets/Icons/mracs_icon.ico` so it resolves at the application root or under an IIS virtual directory. The favicon and all three runtime XLS templates used by GeneratePdf.aspx.cs are registered as Content in MRACS.csproj.
 
 Known deployment question: `main_scripts.js` is referenced in index.aspx but is not tracked in Git. `styles.css` is also referenced by the standalone test page but not tracked. Keep these references until their actual deployment usage can be verified. No changes to existing library versions, NuGet references, or runtime data.
+
+## Phase 7: Frontend folder migration
+
+Vendor packages are grouped by library under `Scripts/Vendors/`. Package-internal files stay together. The three application stylesheets live in `Styles/`; the 12 scripts live in `Scripts/Index/`. The placeholder image, favicon and loading GIF are grouped under `Assets/Images/`, `Assets/Icons/` and `Assets/Loading/`. All known tracked references have been updated. Existing ASPX/WebMethod URLs, template paths, Output and Uploaded_Evidence remain unchanged.
+
+Deployment-only `main_scripts.js` and `styles.css` are still untracked; check them for previous asset URLs. If Font Awesome webfonts exist on the server, deploy them under `Scripts/Vendors/fontawesome/webfonts/` (they are not in Git). Lightbox CSS preserves its original application-relative `images/` URLs. Check external bookmarks/direct asset URLs before retiring old deployed copies. Rebuild and verify the Network tab and evidence image reset behavior before production deployment.
 
 ## Cleanup rules
 
