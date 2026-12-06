@@ -6,14 +6,11 @@
 <head runat="server">
     <title>MRACS System</title> <!--Added By 13999 Title For Formalism-->
 
-    <link rel="icon" type="icon" href="/mracs/mracs_icon.ico"> <!--Added By 13999 Ico For Proper Page Identity-->
-    <link rel="icon" type="icon" href="/mracs_icon.ico"> <!--Added By 13999 Ico For Proper Page Identity-->
-    <link href="downloaded_scripts/bootstrap-5.3.3-dist/css/bootstrap.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="mracs_icon.ico" />
     <link href="downloaded_scripts/bootstrap-5.3.3-dist/css/bootstrap.min.css" rel="stylesheet" />
 
     <link href="downloaded_scripts/datatables.min.css" rel="stylesheet" />
     <link href="downloaded_scripts/jquery-confirm.css" rel="stylesheet" />
-    <link href="downloaded_scripts/fontawesome/css/all.css" rel="stylesheet" />
     <link href="downloaded_scripts/fontawesome/css/all.min.css" rel="stylesheet" />
 
 
@@ -1504,15 +1501,11 @@
 
     <script src="downloaded_scripts/jquery-3.7.1.min.js"></script>
     <script src="downloaded_scripts/popper.min.js"></script>
-    <script src="downloaded_scripts/bootstrap-5.3.3-dist/js/bootstrap.js"></script>
-    <script src="downloaded_scripts/bootstrap-5.3.3-dist/js/bootstrap.min.js"></script>
     <script src="downloaded_scripts/bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
     <script src="downloaded_scripts/marioizquierdo-jquery.serializeJSON-62c1f45/jquery.serializejson.min.js"></script>
     <script src="downloaded_scripts/datatables.min.js"></script>
     <script src="downloaded_scripts/jquery-confirm.js"></script>
-    <%--<script src="index.js"></script>--%>
     <script src="downloaded_scripts/sweetalert2.js"></script>
-    <script src="downloaded_scripts/fontawesome/js/all.js"></script>
     <script src="downloaded_scripts/fontawesome/js/all.min.js"></script>
     <script src="downloaded_scripts/echarts.min.js"></script>
     <script src="main_scripts.js"></script>
