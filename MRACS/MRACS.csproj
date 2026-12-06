@@ -246,8 +246,6 @@
     <Content Include="Pages\Loads\load_lotstatus.aspx" />
     <Content Include="load_special_device.aspx" />
     <Content Include="Pages\Loads\load_special_device.aspx" />
-    <Content Include="test.aspx" />
-    <Content Include="test1.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -333,20 +331,6 @@
     <Compile Include="Models\DashboardAnalysisModels.cs" />
     <Compile Include="Models\DashboardModels.cs" />
     <Compile Include="Models\LoadModels.cs" />
-    <Compile Include="test.aspx.cs">
-      <DependentUpon>test.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="test.aspx.designer.cs">
-      <DependentUpon>test.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="test1.aspx.cs">
-      <DependentUpon>test1.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="test1.aspx.designer.cs">
-      <DependentUpon>test1.aspx</DependentUpon>
-    </Compile>
     <Compile Include="Services\UploadHandler.ashx.cs">
       <DependentUpon>UploadHandler.ashx</DependentUpon>
     </Compile>
