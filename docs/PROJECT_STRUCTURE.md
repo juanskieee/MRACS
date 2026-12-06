@@ -9,10 +9,10 @@ MRACS is an ASP.NET Web Forms application (.NET Framework 4.7.2). Keep changes c
 | `MRACS/Pages/Dashboard/` | Main dashboard page, code-behind and designer. |
 | `MRACS/Pages/Loads/` | Existing data-loading pages and their code-behind/designers. |
 | `MRACS/Pages/Reports/` | PDF-generation page and its code-behind/designer. |
-| `MRACS/*.aspx` | Legacy compatibility entry points. |
+| `MRACS/Shared/Global.asax.cs` | Application-root redirect and legacy URL compatibility. |
 | `MRACS/Models/` | Existing response classes, preserving their original partial-class owners. |
 | `MRACS/Services/UploadHandler.ashx*` | Evidence upload endpoint and its single implementation. |
-| `MRACS/UploadHandler.ashx` | Compatibility entry point for the original upload URL. |
+| `MRACS/Global.asax` | Root application directive; the existing code-behind handles the old upload URL. |
 | `MRACS/Shared/` | Reusable C# classes that are not web endpoints. Preserve namespaces when relocating existing classes. |
 | `MRACS/Processes/Index/` | Main-page C# partial classes. |
 | `MRACS/Scripts/Index/` | Main-page application JavaScript. |
@@ -139,6 +139,12 @@ Keep the `Global.asax` application directive at the application root. Its existi
 New upload records are appended to `MRACS/App_Data/Logs/UploadLogs.txt`. The handler creates the directory when needed. The existing evidence path, request fields, log format, response and error handling remain unchanged. Grant the IIS application identity write permission to the log directory in staging/production.
 
 The old tracked `MRACS/UploadLogs.txt` and `MRACS/MRACS.csproj.user` are removed from the Git index by this change. Both locations and the new log directory are ignored. The original tracked snapshots remain available in the Phase 13 commit `44877d51ab4f6344a9cf52c37df83ef8855884bc`; they are not re-added to the repository. Git synchronization can delete unchanged tracked working copies, so back up the actual local files before pulling this change. See [Phase 14 migration and regression steps](REGRESSION_CHECKLIST.md#phase-14-upload-logs-and-local-settings). Do not delete or overwrite existing production logs. No other runtime records are untracked.
+
+## Phase 15: Remove physical endpoint aliases
+
+The nine root ASPX compatibility files and the root upload ASHX file are removed, along with their ten Content entries. The existing `Shared/Global.asax.cs` handles only the known old application-relative paths. GET/HEAD requests to the application root or old dashboard URL redirect to `Pages/Dashboard/index.aspx` (query preserved); other known legacy requests are rewritten internally to their existing implementations with their WebMethod suffix and query string preserved. No POST redirect, new router package, or IIS URL Rewrite module is used. The Web.config modules setting enables managed request processing for the home route in IIS Integrated mode. All 12 tracked application scripts already target the relocated endpoints; their source is unchanged. The old misspelled handler mapping is outside this change. External callers and the untracked main_scripts.js remain to be verified. IIS behavior for both old and new paths must be verified before production deployment.
+
+Only six tracked application-root files remain: `Global.asax`, `MRACS.csproj`, `packages.config`, `Web.config`, `Web.Debug.config`, and `Web.Release.config`. Local ignored settings and generated files may still exist. Set the Visual Studio start page to `Pages/Dashboard/index.aspx` or use the application root. Retire only the ten obsolete physical alias files from the published site after staging verification; do not remove existing evidence, reports or logs.
 
 ## Cleanup rules
 
