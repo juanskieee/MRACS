@@ -169,7 +169,7 @@
 
     function load_special_devices() {
         $.ajax({
-            url: 'load_special_device.aspx',
+            url: '../Loads/load_special_device.aspx',
             dataType: 'json',
             type: 'GET',
             contentType: 'application/json; charset=utf-8',
@@ -227,7 +227,7 @@
         // Load Packages
         $.ajax({
             type: "POST",
-            url: "loadalldata.aspx/GetPackages",
+            url: "../Loads/loadalldata.aspx/GetPackages",
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function (response) {
@@ -242,7 +242,7 @@
         // Load Devices
         $.ajax({
             type: "POST",
-            url: "loadalldata.aspx/GetDevices",
+            url: "../Loads/loadalldata.aspx/GetDevices",
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function (response) {
@@ -257,7 +257,7 @@
         // Load Locations
         $.ajax({
             type: "POST",
-            url: "loadalldata.aspx/GetLocations",
+            url: "../Loads/loadalldata.aspx/GetLocations",
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function (response) {

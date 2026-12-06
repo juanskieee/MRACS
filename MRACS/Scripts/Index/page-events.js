@@ -227,7 +227,7 @@
                 processing: true,
                 scrollX: true,
                 ajax: {
-                    url: 'loadshipping.aspx/GetPrioLots',
+                    url: '../Loads/loadshipping.aspx/GetPrioLots',
                     type: 'POST',
                     contentType: 'application/json; charset=utf-8',
                     data: function () {

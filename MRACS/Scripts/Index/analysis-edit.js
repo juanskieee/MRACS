@@ -281,12 +281,12 @@
 
                     current_lotno = data.d[0].lotnumber;
 
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
                 },
                 error: function (xhr, status, error) {
                     console.error('Error fetching details:', error);
@@ -365,12 +365,12 @@
                     $('#txt_png_good').val(data.d[0].ong_good);
                     $('#txt_png_defect').val(data.d[0].ong_defect);
 
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
 
                 },
 
@@ -446,12 +446,12 @@
                     $('#txt_png_good').val(data.d[0].ft_a1_good);
                     $('#txt_png_defect').val(data.d[0].ft_a1_defect);
 
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
 
                 },
 
@@ -516,12 +516,12 @@
                     $('#txt_png_good').val(data.d[0].ft_a2_good);
                     $('#txt_png_defect').val(data.d[0].ft_a2_defect);
 
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
                 },
                 error: function (xhr, status, error) {
                     console.error('Error fetching details:', error);
@@ -583,12 +583,12 @@
                     $('#txt_png_good').val(data.d[0].ft_a3_good);
                     $('#txt_png_defect').val(data.d[0].ft_a3_defect);
 
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
 
                 },
 
@@ -652,12 +652,12 @@
                     $('#txt_png_good').val(data.d[0].ft_a4_good);
                     $('#txt_png_defect').val(data.d[0].ft_a4_defect);
 
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
                 },
 
 
@@ -723,12 +723,12 @@
                     $('#txt_png_good').val(data.d[0].ft_a5_good);
                     $('#txt_png_defect').val(data.d[0].ft_a5_defect);
 
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
                 },
 
 
@@ -792,12 +792,12 @@
                     $('#txt_png_good').val(data.d[0].tp_good);
                     $('#txt_png_defect').val(data.d[0].tp_defect);
 
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
                 },
 
                 error: function (xhr, status, error) {
@@ -857,12 +857,12 @@
                     $('#txt_png_good').val(data.d[0].tp_good1);
                     $('#txt_png_defect').val(data.d[0].tp_defect1);
 
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
                 },
 
 
@@ -923,12 +923,12 @@
                     $('#txt_png_good').val(data.d[0].tpm_good);
                     $('#txt_png_defect').val(data.d[0].tpm_defect);
 
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
-                    checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "1");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "2");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "3");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "4");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "5");
+                    checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "6");
                 },
 
 

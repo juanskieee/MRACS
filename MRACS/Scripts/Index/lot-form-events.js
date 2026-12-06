@@ -20,7 +20,7 @@
             formData.append("current_lotno", current_lotno);
 
             $.ajax({
-                url: 'Services/UploadHandler.ashx',
+                url: '../../Services/UploadHandler.ashx',
                 type: 'POST',
                 async: false,
                 contentType: false,
@@ -35,7 +35,7 @@
 
                     var newImagePath = new URL(
                         "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_" + imgnoparam + ".png",
-                        window.location.href
+                        baseurl
                     ).href + "?t=" + new Date().getTime();
 
                     $("#png_imgUpload_" + imgnoparam).attr("src", newImagePath);
@@ -187,8 +187,8 @@
             if ($('#txt_lotno').val() === '') {
 
                 $('#txt_deki_inspector').val(empno);
-                $('#png_imgUpload_28').attr('src', 'Assets/Images/default.png');
-                $('#png_imgUpload_29').attr('src', 'Assets/Images/default.png');
+                $('#png_imgUpload_28').attr('src', '../../Assets/Images/default.png');
+                $('#png_imgUpload_29').attr('src', '../../Assets/Images/default.png');
             }
         }
     });

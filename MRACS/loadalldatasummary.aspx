@@ -1,3 +1,1 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="loadalldatasummary.aspx.cs" Inherits="MRACS.loadalldatasummary" %>
-
-
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Pages/Loads/loadalldatasummary.aspx.cs" Inherits="MRACS.loadalldatasummary" %>

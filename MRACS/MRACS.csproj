@@ -212,8 +212,10 @@
     <Content Include="Scripts\Vendors\select2\select2.min.js" />
     <Content Include="Scripts\Vendors\sweetalert2\sweetalert2.js" />
     <Content Include="GeneratePdf.aspx" />
+    <Content Include="Pages\Reports\GeneratePdf.aspx" />
     <Content Include="Global.asax" />
     <Content Include="index.aspx" />
+    <Content Include="Pages\Dashboard\index.aspx" />
     <Content Include="Styles\index.css" />
     <Content Include="Styles\layout.css" />
     <Content Include="Styles\components.css" />
@@ -230,29 +232,36 @@
     <Content Include="Scripts\Index\analysis-edit.js" />
     <Content Include="Scripts\Index\analysis-save.js" />
     <Content Include="loadalldata_normal.aspx" />
+    <Content Include="Pages\Loads\loadalldata_normal.aspx" />
     <Content Include="loadshipping.aspx" />
+    <Content Include="Pages\Loads\loadshipping.aspx" />
     <Content Include="loadalldata_done.aspx" />
+    <Content Include="Pages\Loads\loadalldata_done.aspx" />
     <Content Include="loadalldata.aspx" />
+    <Content Include="Pages\Loads\loadalldata.aspx" />
     <Content Include="loadalldatasummary.aspx" />
+    <Content Include="Pages\Loads\loadalldatasummary.aspx" />
     <Content Include="Assets\Loading\loading_12.gif" />
     <Content Include="load_lotstatus.aspx" />
+    <Content Include="Pages\Loads\load_lotstatus.aspx" />
     <Content Include="load_special_device.aspx" />
+    <Content Include="Pages\Loads\load_special_device.aspx" />
     <Content Include="test.aspx" />
     <Content Include="test1.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="GeneratePdf.aspx.cs">
+    <Compile Include="Pages\Reports\GeneratePdf.aspx.cs">
       <DependentUpon>GeneratePdf.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="GeneratePdf.aspx.designer.cs">
+    <Compile Include="Pages\Reports\GeneratePdf.aspx.designer.cs">
       <DependentUpon>GeneratePdf.aspx</DependentUpon>
     </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
-    <Compile Include="index.aspx.cs">
+    <Compile Include="Pages\Dashboard\index.aspx.cs">
       <DependentUpon>index.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
@@ -262,56 +271,56 @@
     <Compile Include="Processes\Index\index.AnalysisSave.cs" />
     <Compile Include="Processes\Index\index.AnalysisDetails.cs" />
     <Compile Include="Processes\Index\index.LotStatus.cs" />
-    <Compile Include="index.aspx.designer.cs">
+    <Compile Include="Pages\Dashboard\index.aspx.designer.cs">
       <DependentUpon>index.aspx</DependentUpon>
     </Compile>
-    <Compile Include="loadalldata_normal.aspx.cs">
+    <Compile Include="Pages\Loads\loadalldata_normal.aspx.cs">
       <DependentUpon>loadalldata_normal.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="loadalldata_normal.aspx.designer.cs">
+    <Compile Include="Pages\Loads\loadalldata_normal.aspx.designer.cs">
       <DependentUpon>loadalldata_normal.aspx</DependentUpon>
     </Compile>
-    <Compile Include="loadshipping.aspx.cs">
+    <Compile Include="Pages\Loads\loadshipping.aspx.cs">
       <DependentUpon>loadshipping.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="loadshipping.aspx.designer.cs">
+    <Compile Include="Pages\Loads\loadshipping.aspx.designer.cs">
       <DependentUpon>loadshipping.aspx</DependentUpon>
     </Compile>
-    <Compile Include="loadalldata_done.aspx.cs">
+    <Compile Include="Pages\Loads\loadalldata_done.aspx.cs">
       <DependentUpon>loadalldata_done.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="loadalldata_done.aspx.designer.cs">
+    <Compile Include="Pages\Loads\loadalldata_done.aspx.designer.cs">
       <DependentUpon>loadalldata_done.aspx</DependentUpon>
     </Compile>
-    <Compile Include="loadalldata.aspx.cs">
+    <Compile Include="Pages\Loads\loadalldata.aspx.cs">
       <DependentUpon>loadalldata.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="loadalldata.aspx.designer.cs">
+    <Compile Include="Pages\Loads\loadalldata.aspx.designer.cs">
       <DependentUpon>loadalldata.aspx</DependentUpon>
     </Compile>
-    <Compile Include="loadalldatasummary.aspx.cs">
+    <Compile Include="Pages\Loads\loadalldatasummary.aspx.cs">
       <DependentUpon>loadalldatasummary.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="loadalldatasummary.aspx.designer.cs">
+    <Compile Include="Pages\Loads\loadalldatasummary.aspx.designer.cs">
       <DependentUpon>loadalldatasummary.aspx</DependentUpon>
     </Compile>
-    <Compile Include="load_lotstatus.aspx.cs">
+    <Compile Include="Pages\Loads\load_lotstatus.aspx.cs">
       <DependentUpon>load_lotstatus.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="load_lotstatus.aspx.designer.cs">
+    <Compile Include="Pages\Loads\load_lotstatus.aspx.designer.cs">
       <DependentUpon>load_lotstatus.aspx</DependentUpon>
     </Compile>
-    <Compile Include="load_special_device.aspx.cs">
+    <Compile Include="Pages\Loads\load_special_device.aspx.cs">
       <DependentUpon>load_special_device.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="load_special_device.aspx.designer.cs">
+    <Compile Include="Pages\Loads\load_special_device.aspx.designer.cs">
       <DependentUpon>load_special_device.aspx</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -4,7 +4,7 @@ function removePrioLot() {
 
     $.ajax({
         type: "POST",
-        url: "loadshipping.aspx/RemovePrioLot",
+        url: "../Loads/loadshipping.aspx/RemovePrioLot",
         contentType: "application/json; charset=utf-8",
         data: JSON.stringify({
             lotnumber: selectedLotNumber
@@ -183,7 +183,8 @@ $(document).ready(function () {
     });
 
 
-    var baseurl = window.location.origin;
+    // Resolve downloads and evidence from the application root, including IIS virtual directories.
+    var baseurl = new URL("../../", window.location.href).href;
 
     var empno;
     var fname;

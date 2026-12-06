@@ -15,7 +15,7 @@
             order: [[5, 'desc']],
 
             ajax: {
-                url: 'load_lotstatus.aspx/GetDataLazy',
+                url: '../Loads/load_lotstatus.aspx/GetDataLazy',
                 type: 'POST',
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',
@@ -187,7 +187,7 @@
             lengthMenu: [[10, 50, 100], [10, 50, 100]], // Revised by 13999
             order: [[5, 'desc']],          // DateAdded is the 6th column (0-based index 5)
             ajax: {
-                url: 'loadalldata_done.aspx/GetDone',   // ASP.NET WebMethod endpoint
+                url: '../Loads/loadalldata_done.aspx/GetDone',   // ASP.NET WebMethod endpoint
                 type: 'POST',
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',
@@ -393,7 +393,7 @@
             lengthMenu: [[10, 50, 100], [10, 50, 100]], // Revised by 13999
             order: [[4, 'desc']],          // DateAdded is the 5th column (index 4)
             ajax: {
-                url: 'loadshipping.aspx/GetShipping',   // PageMethod endpoint
+                url: '../Loads/loadshipping.aspx/GetShipping',   // PageMethod endpoint
                 type: 'POST',
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',
