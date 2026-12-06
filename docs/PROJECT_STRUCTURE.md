@@ -9,7 +9,7 @@ MRACS is an ASP.NET Web Forms application (.NET Framework 4.7.2). Keep changes c
 | `MRACS/Pages/Dashboard/` | Main dashboard page, code-behind and designer. |
 | `MRACS/Pages/Loads/` | Existing data-loading pages and their code-behind/designers. |
 | `MRACS/Pages/Reports/` | PDF-generation page and its code-behind/designer. |
-| `MRACS/*.aspx` | Legacy compatibility entry points and standalone test pages. |
+| `MRACS/*.aspx` | Legacy compatibility entry points. |
 | `MRACS/Models/` | Existing response classes, preserving their original partial-class owners. |
 | `MRACS/Services/UploadHandler.ashx*` | Evidence upload endpoint and its single implementation. |
 | `MRACS/UploadHandler.ashx` | Compatibility entry point for the original upload URL. |
@@ -78,17 +78,17 @@ No SQL or save logic is rewritten by this split. The long analysis-save method r
 
 ## Browser dependencies and deployment assets
 
-The main page loads Bootstrap 5.3.3 minified CSS and the bundled JavaScript once, and Font Awesome 6.5.1 minified CSS and JavaScript once. Keep both Font Awesome CSS and JS because the current markup uses icons and SVG replacement. Do not load unminified copies alongside minified copies. Keep the standalone Popper import for compatibility with deployment-only scripts until those are reviewed. Existing third-party files remain available for debugging and the standalone test pages.
+The main page loads Bootstrap 5.3.3 minified CSS and the bundled JavaScript once, and Font Awesome 6.5.1 minified CSS and JavaScript once. Keep both Font Awesome CSS and JS because the current markup uses icons and SVG replacement. Do not load unminified copies alongside minified copies. Keep the standalone Popper import for compatibility with deployment-only scripts until those are reviewed. Existing third-party files remain available for debugging.
 
 The favicon uses the relative URL `Assets/Icons/mracs_icon.ico` so it resolves at the application root or under an IIS virtual directory. The favicon and all three runtime XLS templates used by GeneratePdf.aspx.cs are registered as Content in MRACS.csproj.
 
-Known deployment question: `main_scripts.js` is referenced in index.aspx but is not tracked in Git. `styles.css` is also referenced by the standalone test page but not tracked. Keep these references until their actual deployment usage can be verified. No changes to existing library versions, NuGet references, or runtime data.
+Known deployment question: `main_scripts.js` is referenced in index.aspx but is not tracked in Git. The former standalone game referenced an untracked `styles.css`; that page has been removed. Keep `main_scripts.js` until its actual deployment usage can be verified. No changes to existing library versions, NuGet references, or runtime data.
 
 ## Phase 7: Frontend folder migration
 
 Vendor packages are grouped by library under `Scripts/Vendors/`. Package-internal files stay together. The three application stylesheets live in `Styles/`; the 12 scripts live in `Scripts/Index/`. The placeholder image, favicon and loading GIF are grouped under `Assets/Images/`, `Assets/Icons/` and `Assets/Loading/`. All known tracked references have been updated. Existing ASPX/WebMethod URLs, template paths, Output and Uploaded_Evidence remain unchanged.
 
-Deployment-only `main_scripts.js` and `styles.css` are still untracked; check them for previous asset URLs. If Font Awesome webfonts exist on the server, deploy them under `Scripts/Vendors/fontawesome/webfonts/` (they are not in Git). Lightbox CSS preserves its original application-relative `images/` URLs. Check external bookmarks/direct asset URLs before retiring old deployed copies. Rebuild and verify the Network tab and evidence image reset behavior before production deployment.
+Deployment-only `main_scripts.js` is still untracked; check it for previous asset URLs. If Font Awesome webfonts exist on the server, deploy them under `Scripts/Vendors/fontawesome/webfonts/` (they are not in Git). Lightbox CSS preserves its original application-relative `images/` URLs. Check external bookmarks/direct asset URLs before retiring old deployed copies. Rebuild and verify the Network tab and evidence image reset behavior before production deployment.
 
 ## Phase 8: Report template organization
 
@@ -110,7 +110,7 @@ Keep Web Forms WebMethod providers with their ASPX pages and designers for Phase
 
 The Dashboard, Loads and Reports page groups live under `MRACS/Pages/`. Each page, code-behind and generated designer remains together; the existing C# namespaces, page types, WebMethods and attributes remain unchanged. The nine legacy root ASPX paths are retained as compatibility entry points. The eight load/report aliases are directives referencing the same compiled types. The root dashboard alias redirects ordinary GET/HEAD requests to `Pages/Dashboard/index.aspx`, preserving query strings; legacy POST and WebMethod paths are not redirected. The dashboard uses relative asset paths and page-group endpoints from its new location; its JavaScript derives the application root from the dashboard URL for downloads and evidence paths. The upload service remains at `Services/UploadHandler.ashx`. Output and evidence directories and all server MapPath calls stay unchanged. No IIS rewrite module or extra runtime routing dependency is introduced.
 
-The standalone test pages remain at root. Verify both old and new page URLs (especially old WebMethod POSTs, legacy login/session/logout POSTs, and dashboard GET with query parameters), browser network requests, generated downloads, evidence upload/retrieval, login and every role before deployment. Check untracked main_scripts.js for legacy relative paths before publishing. Actual Web Forms compilation and IIS runtime routing remain unverified here.
+The standalone game pages were subsequently removed. Verify both old and new page URLs (especially old WebMethod POSTs, legacy login/session/logout POSTs, and dashboard GET with query parameters), browser network requests, generated downloads, evidence upload/retrieval, login and every role before deployment. Check untracked main_scripts.js for legacy relative paths before publishing. Actual Web Forms compilation and IIS runtime routing remain unverified here.
 
 ## Phase 11: Models organization
 
@@ -126,13 +126,17 @@ Each model remains nested in its original `MRACS` page type through a partial cl
 
 The planned source restructuring is implemented through Phase 11. See [REGRESSION_CHECKLIST.md](REGRESSION_CHECKLIST.md) for the final repository audit, local build commands and 22 runtime checks. Do not treat source equivalence as proof of a successful Windows build or IIS deployment. Keep the existing compatibility pages and handler until actual runtime tests pass. No new repository layers are required for this reorganization.
 
+## Standalone game removal
+
+The two standalone games (`test.aspx` and `test1.aspx`) and their code-behind/designer files are removed at the user's request, including their six project entries. The dashboard creator-credit footer remains visually unchanged; its former `btn-game` ID is renamed to `creator-credit`. Check any deployed-only `main_scripts.js` for obsolete game bindings. The nine legacy page aliases and one upload alias remain in place until runtime compatibility is verified. The original Phase 12 audit is a historical baseline, not a new audit of this change.
+
 ## Cleanup rules
 
 - Use Git history instead of keeping old copies of source files.
 - Remove confirmed inactive code; retain comments that explain current behavior.
 - Do not delete existing uploaded evidence or reports during a source cleanup. Ignore rules prevent new untracked runtime files from being added; existing tracked data is unaffected. Any later untracking or storage migration requires a verified backup and separate review.
 - Preserve database queries, stored procedures, templates, URL paths, JavaScript contracts, and active page/designer bindings unless a separate approved change specifically requires them.
-- Keep the standalone test/game pages, uncertain assets, third-party files, and public helper methods until their usage has been established. Direct URLs and deployment-only dependencies may not be visible in source searches.
+- Keep uncertain assets, third-party files, and public helper methods until their usage has been established. Direct URLs and deployment-only dependencies may not be visible in source searches.
 
 ## Regression checks before merging or publishing
 

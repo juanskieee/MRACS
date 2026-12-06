@@ -85,19 +85,23 @@ Use a staging/test environment and approved test lots. Do not edit real producti
 | T19 | Website-root and IIS virtual-directory deployment | Assets, evidence URLs and downloads resolve within application | NOT RUN |
 | T20 | Verify all five published runtime templates | Both Excel exports and three PDF templates available and functional | NOT RUN |
 | T21 | Compare model-backed JSON response fields with baseline | Same field names, types, values and response structure for equivalent inputs | NOT RUN |
-| T22 | Standalone test pages and deployed-only assets | Existing behavior retained; investigate missing assets and stale relative URLs | NOT RUN |
+| T22 | Removed game pages and deployed-only assets | Both game pages are absent; creator-credit footer still renders; investigate missing assets and stale relative URLs | NOT RUN |
 
 For legacy POST tests, use the actual existing request method, session, headers and approved data; do not substitute a browser GET for a WebMethod POST.
 
 ## Deployment-only assets to verify
 
 - `MRACS/main_scripts.js`: referenced in the main page but absent from Git; inspect deployed copies for obsolete relative URLs.
-- `MRACS/styles.css`: referenced by the standalone test page but absent from Git.
+- The former game-only `styles.css` reference was removed with the game page. Check deployed-only `main_scripts.js` for stale `btn-game` bindings.
 - Font Awesome CSS refers to eight untracked font files under `MRACS/Scripts/Vendors/fontawesome/webfonts/` (four WOFF2 and four TTF). The existing SVG JavaScript can provide icons; verify actual icon rendering and any font request errors.
 - Lightbox CSS refers to untracked `MRACS/images/loading.gif`, `prev.png`, `next.png`, and `close.png`. The Lightbox script is commented out; verify whether the deployed assets are needed.
 - Existing generated reports and evidence remain tracked. Ignore rules cover new untracked runtime files only. Do not remove or untrack stored data without a verified backup and separate review.
 
 Check the deployed server and local environment before removing missing references or replacing dependencies. These gaps predate Phase 6; the vendor directory has since moved. The existing misspelled UploadHanlder.ashx mapping in Web.config is unchanged. Confirm deployed behavior before altering it.
+
+## Follow-up: standalone game removal
+
+The Phase 12 counts above describe the audited restructuring baseline before the requested removal of the two games. The six game project entries and files are intentionally removed. Rebuild and verify T02 and T22 on the new commit, including that neither game is published and the creator-credit footer still renders. If deploying over an existing site, explicitly retire old game files from the published site using the normal deployment procedure.
 
 ## Record results
 

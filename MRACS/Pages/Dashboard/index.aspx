@@ -1516,7 +1516,7 @@
     <footer style="text-align: center">
 
         <div class="button-container">
-            <button class="brutalist-button openai button-1" id="btn-game">
+            <button class="brutalist-button openai button-1" id="creator-credit">
                 <div class="openai-logo">
                     <svg height="32" id="svg4152" class="openai-icon" version="1.1" viewBox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:svg="http://www.w3.org/2000/svg">
                         <defs id="defs4154" />
