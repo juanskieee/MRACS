@@ -51,6 +51,22 @@ Load these application stylesheets in this order, after the existing third-party
 
 Keep plugin-generated selectors even if their classes do not occur literally in markup. Remove a selector only after checking the page, scripts and any runtime-generated markup. Do not redesign the UI during source cleanup.
 
+## Main-page C# code-behind
+
+The `MRACS.index` Web Forms page remains a single partial class. `index.aspx.cs` retains the page lifecycle, shared connection and session logic; the other partial files live alongside the main-page scripts under `MRACS/Processes/Index/`. They compile into the same type. Preserve existing WebMethod attributes, signatures, nested response classes, namespace, and endpoint URLs. The ASPX and generated designer files stay in place.
+
+| File | Responsibility |
+| --- | --- |
+| `index.aspx.cs` | Shared connection, page lifecycle, login/logout, session and response helpers |
+| `Processes/Index/index.Charts.cs` | Chart data WebMethods and their response classes |
+| `Processes/Index/index.Lookups.cs` | Package, floor and defect dropdown lookups |
+| `Processes/Index/index.LotActions.cs` | Lot creation, updates, quantity and lot validation |
+| `Processes/Index/index.AnalysisSave.cs` | Existing analysis save WebMethod for all flows |
+| `Processes/Index/index.AnalysisDetails.cs` | PNASHI, OS NG, FT and TP analysis detail WebMethods and response classes |
+| `Processes/Index/index.LotStatus.cs` | DEKI details, lot status, button visibility and required flow lookups |
+
+No SQL or save logic is rewritten by this split. The long analysis-save method remains intact to preserve its existing branching and error handling. All partial files are explicitly included as Compile items in MRACS.csproj.
+
 ## Cleanup rules
 
 - Use Git history instead of keeping old copies of source files.

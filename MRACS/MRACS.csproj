@@ -255,6 +255,12 @@
       <DependentUpon>index.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Processes\Index\index.Charts.cs" />
+    <Compile Include="Processes\Index\index.Lookups.cs" />
+    <Compile Include="Processes\Index\index.LotActions.cs" />
+    <Compile Include="Processes\Index\index.AnalysisSave.cs" />
+    <Compile Include="Processes\Index\index.AnalysisDetails.cs" />
+    <Compile Include="Processes\Index\index.LotStatus.cs" />
     <Compile Include="index.aspx.designer.cs">
       <DependentUpon>index.aspx</DependentUpon>
     </Compile>
