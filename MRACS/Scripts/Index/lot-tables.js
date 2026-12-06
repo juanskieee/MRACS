@@ -14,7 +14,7 @@
             lengthMenu: [[10, 50, 100], [10, 50, 100]],
             order: [[5, 'desc']],
             ajax: {
-                url: 'loadalldata.aspx/GetData',
+                url: '../Loads/loadalldata.aspx/GetData',
                 type: 'POST',
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',
@@ -156,7 +156,7 @@
     var table;
     function loadDevicesDropdown() {
         $.ajax({
-            url: 'loadalldata_normal.aspx/GetDevices',
+            url: '../Loads/loadalldata_normal.aspx/GetDevices',
             type: 'POST',
             contentType: 'application/json; charset=utf-8',
             dataType: 'json',
@@ -176,7 +176,7 @@
             }
         });
         $.ajax({
-            url: 'loadalldata_normal.aspx/GetPackages',
+            url: '../Loads/loadalldata_normal.aspx/GetPackages',
             type: 'POST',
             contentType: 'application/json; charset=utf-8',
             dataType: 'json',
@@ -218,7 +218,7 @@
             autoWidth: false,
             pagingType: 'simple_numbers',
             ajax: {
-                url: 'loadalldata_normal.aspx/GetData',
+                url: '../Loads/loadalldata_normal.aspx/GetData',
                 type: 'POST',
                 contentType: 'application/json; charset=utf-8',
                 dataType: 'json',

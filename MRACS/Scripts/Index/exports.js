@@ -19,7 +19,7 @@
 
         $.ajax({
             type: "POST",
-            url: "loadalldata_normal.aspx/ExportToExcel",
+            url: "../Loads/loadalldata_normal.aspx/ExportToExcel",
             data: JSON.stringify({
                 lotType: lotType,
                 package: package,
@@ -33,7 +33,7 @@
             success: function (response) {
                 const filePath = response.d;
                 if (filePath) {
-                    window.location.href = filePath;
+                    window.location.href = new URL(filePath, baseurl).href;
                 } else {
                     Swal.fire({
                         icon: "warning",
@@ -152,7 +152,7 @@
 
             // Updated By 13999
             // Call server-side export method
-            url: "loadalldata.aspx/ExportFilteredToExcel",
+            url: "../Loads/loadalldata.aspx/ExportFilteredToExcel",
 
             // Updated By 13999
             // Send page filters and user-selected date range
@@ -185,7 +185,7 @@
 
                 // Updated By 13999
                 // Download file without opening a new browser tab
-                window.location.href = fileUrl;
+                window.location.href = new URL(fileUrl, baseurl).href;
             },
 
             error: function (xhr, status, error) {
@@ -253,7 +253,7 @@
 
         $.ajax({
             type: "POST",
-            url: "load_lotstatus.aspx/ExportQatToExcel",
+            url: "../Loads/load_lotstatus.aspx/ExportQatToExcel",
             data: JSON.stringify({
                 locationFilter: location,
                 startDate: dates.startDate,
@@ -268,7 +268,7 @@
                     title: "Export Complete",
                     text: "Your file is ready."
                 });
-                window.location.href = response.d;
+                window.location.href = new URL(response.d, baseurl).href;
             },
             error: function (xhr, status, error) {
                 Swal.close();

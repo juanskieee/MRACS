@@ -246,8 +246,8 @@
         $('input[name="feedback"][value="1"]').prop('checked', true);
         $('input[name="lotType"][value="1"]').prop('checked', true);
         $('#txt_deki_inspector').val(empno);
-        $('#png_imgUpload_28').attr('src', 'Assets/Images/default.png');
-        $('#png_imgUpload_29').attr('src', 'Assets/Images/default.png');
+        $('#png_imgUpload_28').attr('src', '../../Assets/Images/default.png');
+        $('#png_imgUpload_29').attr('src', '../../Assets/Images/default.png');
         populateselects();
         adjustModalSize();
         checkSelectedValue();
@@ -270,7 +270,7 @@
         load_spinner();
         $.ajax({
             type: "POST",
-            url: 'GeneratePdf.aspx/GeneratePdfFromTemplate', // URL of the WebMethod
+            url: '../Reports/GeneratePdf.aspx/GeneratePdfFromTemplate', // URL of the WebMethod
             data: JSON.stringify({
                 lotno: lotno_param,
                 keepsample: keepsample_param,
@@ -285,7 +285,7 @@
                 // Redirect to download the generated PDF
 
                 var separator = fileName.indexOf('?') === -1 ? '?' : '&';
-                window.open(fileName + separator + 't=' + new Date().getTime(), '_blank');
+                window.open(new URL(fileName + separator + 't=' + new Date().getTime(), baseurl).href, '_blank');
             },
             error: function (xhr, status, error) {
                 unload_spinner();

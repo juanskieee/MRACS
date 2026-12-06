@@ -103,6 +103,12 @@ The evidence upload handler and implementation live in `MRACS/Services/`. The ex
 
 Keep Web Forms WebMethod providers with their ASPX pages and designers for Phase 10. Do not introduce repository layers or new service classes for this folder migration. The pre-existing misspelled `UploadHanlder.ashx` mapping in Web.config is outside this change; verify both intended handler URLs in the actual IIS environment. Future page moves must preserve application-relative upload and evidence paths.
 
+## Phase 10: Pages organization
+
+The Dashboard, Loads and Reports page groups live under `MRACS/Pages/`. Each page, code-behind and generated designer remains together; the existing C# namespaces, page types, WebMethods and attributes remain unchanged. The nine legacy root ASPX paths are retained as compatibility entry points. The eight load/report aliases are directives referencing the same compiled types. The root dashboard alias redirects ordinary GET/HEAD requests to `Pages/Dashboard/index.aspx`, preserving query strings; legacy POST and WebMethod paths are not redirected. The dashboard uses relative asset paths and page-group endpoints from its new location; its JavaScript derives the application root from the dashboard URL for downloads and evidence paths. The upload service remains at `Services/UploadHandler.ashx`. Output and evidence directories and all server MapPath calls stay unchanged. No IIS rewrite module or extra runtime routing dependency is introduced.
+
+The standalone test pages remain at root. Verify both old and new page URLs (especially old WebMethod POSTs, legacy login/session/logout POSTs, and dashboard GET with query parameters), browser network requests, generated downloads, evidence upload/retrieval, login and every role before deployment. Check untracked main_scripts.js for legacy relative paths before publishing. Actual Web Forms compilation and IIS runtime routing remain unverified here.
+
 ## Cleanup rules
 
 - Use Git history instead of keeping old copies of source files.

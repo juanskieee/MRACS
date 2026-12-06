@@ -1,3 +1,1 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="loadshipping.aspx.cs" Inherits="MRACS.loadshipping" %>
-
-
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Pages/Loads/loadshipping.aspx.cs" Inherits="MRACS.loadshipping" %>

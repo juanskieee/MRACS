@@ -188,7 +188,7 @@
 
             $.ajax({
                 type: "POST",
-                url: "loadshipping.aspx/AddPrioLot",
+                url: "../Loads/loadshipping.aspx/AddPrioLot",
                 contentType: "application/json; charset=utf-8",
                 dataType: "json",
                 data: JSON.stringify({

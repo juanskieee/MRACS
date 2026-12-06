@@ -3,7 +3,7 @@
         var filePrefix = basePath.substring(basePath.lastIndexOf('/') + 1);
         var imagePath = new URL(
             "Uploaded_Evidence/" + filePrefix + imgno + ".png",
-            window.location.href
+            baseurl
         ).href;
         var previewImage = new Image();
 
@@ -14,7 +14,7 @@
         };
         previewImage.onerror = function () {
             console.log("Image not found, using default.");
-            $("#png_imgUpload_" + imgno).attr("src", "Assets/Images/default.png");
+            $("#png_imgUpload_" + imgno).attr("src", "../../Assets/Images/default.png");
         };
         previewImage.src = imagePath + "?t=" + new Date().getTime();
     }

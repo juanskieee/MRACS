@@ -68,8 +68,8 @@
 
                 current_modal = "deki";
 
-                checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "28");
-                checkImageExists(baseurl + "/MRACS/Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "29");
+                checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "28");
+                checkImageExists(baseurl + "Uploaded_Evidence/" + current_modal + "_" + current_lotno + "_", "29");
 
                 function setRadioValueById(id, value) {
                     const radio = document.getElementById(id);
