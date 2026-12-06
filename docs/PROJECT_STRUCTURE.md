@@ -102,7 +102,7 @@ The three XLS workbooks under Pdf are inputs to GeneratePdf.aspx.cs, not Excel e
 
 ## Phase 9: Services organization
 
-The evidence upload handler and implementation live in `MRACS/Services/`. The existing `MRACS/UploadHandler.ashx` is retained as a one-line compatibility directive that uses the same compiled `MRACS.UploadHandler` type. The application uses `Services/UploadHandler.ashx`; the original endpoint remains available without a redirect or duplicate upload implementation. Both handlers are Content entries, and the C# file is compiled once. The existing `~/Uploaded_Evidence/` and `~/UploadLogs.txt` paths, multipart fields, response format and error handling remain unchanged.
+The evidence upload handler and implementation live in `MRACS/Services/`. The existing `MRACS/UploadHandler.ashx` is retained as a one-line compatibility directive that uses the same compiled `MRACS.UploadHandler` type. The application uses `Services/UploadHandler.ashx`; the original endpoint remains available without a redirect or duplicate upload implementation. Both handlers are Content entries, and the C# file is compiled once. At Phase 9 the existing `~/Uploaded_Evidence/` and `~/UploadLogs.txt` paths, multipart fields, response format and error handling were preserved. Phase 14 subsequently relocates the log only.
 
 Keep Web Forms WebMethod providers with their ASPX pages and designers for Phase 10. Do not introduce repository layers or new service classes for this folder migration. The pre-existing misspelled `UploadHanlder.ashx` mapping in Web.config is outside this change; verify both intended handler URLs in the actual IIS environment. Future page moves must preserve application-relative upload and evidence paths.
 
@@ -133,6 +133,12 @@ The two standalone games (`test.aspx` and `test1.aspx`) and their code-behind/de
 ## Phase 13: Root file organization
 
 Keep the `Global.asax` application directive at the application root. Its existing code-behind is now `Shared/Global.asax.cs`, with the same `MRACS.Global` type and unchanged method body. Update the directive and explicit Compile entry together. The unclassified `Book2 1 - Reworked.xlsx` workbook is retained byte-for-byte in `docs/reference/` outside the web application. It was not a project item, and indexed source searches found no reference; its actual business purpose and external/manual use remain unverified. It is not an active report template and has not been deleted. Verify external/manual file references before deploying this change. No application endpoints or runtime paths change in this phase.
+
+## Phase 14: Upload logs and local settings
+
+New upload records are appended to `MRACS/App_Data/Logs/UploadLogs.txt`. The handler creates the directory when needed. The existing evidence path, request fields, log format, response and error handling remain unchanged. Grant the IIS application identity write permission to the log directory in staging/production.
+
+The old tracked `MRACS/UploadLogs.txt` and `MRACS/MRACS.csproj.user` are removed from the Git index by this change. Both locations and the new log directory are ignored. The original tracked snapshots remain available in the Phase 13 commit `44877d51ab4f6344a9cf52c37df83ef8855884bc`; they are not re-added to the repository. Git synchronization can delete unchanged tracked working copies, so back up the actual local files before pulling this change. See [Phase 14 migration and regression steps](REGRESSION_CHECKLIST.md#phase-14-upload-logs-and-local-settings). Do not delete or overwrite existing production logs. No other runtime records are untracked.
 
 ## Cleanup rules
 
