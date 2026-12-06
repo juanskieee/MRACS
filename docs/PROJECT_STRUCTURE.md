@@ -146,6 +146,10 @@ The nine root ASPX compatibility files and the root upload ASHX file are removed
 
 Only six tracked application-root files remain: `Global.asax`, `MRACS.csproj`, `packages.config`, `Web.config`, `Web.Debug.config`, and `Web.Release.config`. Local ignored settings and generated files may still exist. Set the Visual Studio start page to `Pages/Dashboard/index.aspx` or use the application root. Retire only the ten obsolete physical alias files from the published site after staging verification; do not remove existing evidence, reports or logs.
 
+## Phase 16: Final source audit and build verification
+
+The merged Phase 15 baseline has six tracked application-root files. The final source audit confirms 180 explicit project file references resolve and all 495 existing tracked report/evidence files are unchanged. The user successfully rebuilt the synchronized solution with zero warnings and zero errors on December 6, 2026. See [Phase 16 evidence and remaining tests](REGRESSION_CHECKLIST.md#phase-16-final-source-audit-and-build-verification). Runtime regression testing and production readiness remain open; the Phase 14 log migration and deployed-only assets still require verification. No application code changes are required by the successful source audit.
+
 ## Cleanup rules
 
 - Use Git history instead of keeping old copies of source files.
