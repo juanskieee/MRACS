@@ -30,7 +30,7 @@ Audit the merged restructuring commit `653fdd44d9657e85dda1e61a4491a50450c84c09`
 - [x] All 196 explicit project file entries resolve; nine legacy ASPX directives target existing page types, and two upload handler directives target the same implementation.
 - [x] All 80 tracked dashboard asset-resolution cases pass across website-root and /MRACS virtual-directory paths. Two cases for the same previously untracked main_scripts.js remain unresolved.
 
-These are static source checks. Windows compilation, ASP.NET page compilation, IIS endpoint dispatch, browser behavior and database-backed functional tests have NOT been run.
+These are historical Phase 12 static source checks. See Phase 16 below for the later successful Windows rebuild. IIS endpoint dispatch, browser behavior and database-backed functional tests remain unverified.
 
 ## Local build and browser tests
 
@@ -59,7 +59,7 @@ Use a staging/test environment and approved test lots. Do not edit real producti
 
 | ID | Test | Expected result | Status |
 | --- | --- | --- | --- |
-| T01 | Restore and rebuild | No new build errors; report warnings separately | NOT RUN |
+| T01 | Restore and rebuild | No new build errors; report warnings separately | PASS (Phase 16; see evidence below) |
 | T02 | Launch Pages/Dashboard/index.aspx, hard refresh, inspect Console and Network | All 12 application JS files and 3 CSS files load; no new errors | NOT RUN |
 | T03 | Login/logout, invalid credentials and session refresh | Existing authentication and session behavior retained | NOT RUN |
 | T04 | Verify DEKI, XSD, SHIPPING and other authorized roles | Same tabs, buttons, editable fields and restrictions as baseline | NOT RUN |
@@ -174,6 +174,35 @@ Before publishing, rebuild, run IIS Express and test T02–T14 and T15–T22 usi
 - Verify both site-root and virtual-directory hosting in IIS Integrated mode. Confirm the modules configuration is allowed by the server and no new static-file/asset, authentication or request-filtering errors occur.
 - If Visual Studio retains the old start page, set Pages/Dashboard/index.aspx as Start Page; the old GET should also redirect. Review deployment-only main_scripts.js and any external clients for legacy links. Update them to canonical URLs where possible.
 - Check the new log path and migrated historical records (Phase 14), evidence uploads, Excel/PDF downloads and all existing database-backed functions. Do not mark these checks passed until actual runtime verification.
+
+## Phase 16: Final source audit and build verification
+
+Audited merged Phase 15 commit `4e7c18ee8e05dad34a8da93c9f808414c70b4438` against the merged Phase 12 baseline `c5070a2a2d95a93af8a14190a2bb4d58f10df30d`. PRs #27–30 are merged. Both recursive Git trees were complete.
+
+- [x] 680 files at the same paths have identical Git blob hashes (708 baseline blobs, 690 current blobs; 20 old paths absent, two new paths, eight same-path files changed).
+- [x] All 402 tracked evidence files and 93 generated report files are unchanged.
+- [x] All nine template/guide files, 108 vendor files, 12 application JS files, three CSS files, six feature partials, three model source files and seven Properties files are unchanged.
+- [x] 26 of 27 page files are unchanged; the only page change is the creator-credit button ID from game removal. No page code-behind or designer changed.
+- [x] All 180 explicit Content, Compile, None and EmbeddedResource file entries in MRACS.csproj resolve to tracked paths.
+- [x] The ten legacy physical endpoint aliases and their Content entries are absent. The ten canonical route targets exist. Six tracked application-root files remain.
+- [x] The workbook moved to docs/reference/ retains its original blob. Global.asax.cs was moved in Phase 13 and intentionally updated for routing in Phase 15.
+- [x] packages.config and both Web.config transforms are unchanged. Web.config changed for managed request processing; upload handler changed for private log location. No database feature implementation was changed.
+- [x] Windows rebuild: successful after the user resolved a local MRACS.csproj synchronization conflict and fast-forwarded to Phase 15.
+
+### Build evidence
+
+- [NuGet restore, December 6, 2026, 9:45 AM PHT](https://github.com/juanskieee/MRACS/issues/2#issuecomment-7449438671): success, zero warnings and errors (earlier Phase 12 baseline).
+- [Phase 12 rebuild](https://github.com/juanskieee/MRACS/issues/2#issuecomment-7449551867): success, zero warnings and errors, 5.23 seconds.
+- [Phase 13 rebuild](https://github.com/juanskieee/MRACS/issues/2#issuecomment-7449673810): success, zero warnings and errors, 4.76 seconds.
+- [Phase 15 synchronization and rebuild](https://github.com/juanskieee/MRACS/issues/2#issuecomment-7450651405): fast-forward to `4e7c18e`, Visual Studio 2022 Developer PowerShell, MSBuild 17.14.18, Debug/Any CPU, .NET Framework 4.7.2, December 6, 2026, 11:21:58 AM PHT. Zero warnings, zero errors, 6.58 seconds.
+
+T01 is passed on the basis of the earlier restore and the reported successful rebuild of the final synchronized application. No new package versions were introduced. The initial sync conflict was resolved by the user; review or back up local changes before using git restore in future.
+
+### Remaining acceptance checks
+
+T02–T22 are NOT RUN or not reported. Source integrity and successful C# compilation do not verify ASPX runtime compilation, root/legacy URL dispatch, IIS Integrated mode configuration, browser behavior, authentication, database operations, exports, or upload permissions. The Phase 14 log migration and local-settings backup are also not confirmed. Do not publish or mark the regression checklist complete on the strength of the build alone.
+
+Run the existing T02–T22 checklist with approved staging/test data and record actual results, including the old/new URL comparison and the protected log location. Inspect the deployed-only main_scripts.js and check external clients before retiring old deployed copies. The deferred OS NG timestamp feature should remain a separate task.
 
 ## Record results
 
