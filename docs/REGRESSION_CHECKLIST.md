@@ -204,6 +204,43 @@ T02–T22 are NOT RUN or not reported. Source integrity and successful C# compil
 
 Run the existing T02–T22 checklist with approved staging/test data and record actual results, including the old/new URL comparison and the protected log location. Inspect the deployed-only main_scripts.js and check external clients before retiring old deployed copies. The deferred OS NG timestamp feature should remain a separate task.
 
+## Post-deployment: preserve project and publish settings
+
+The project file retains the publish exclusions from PR #32; runtime evidence and generated reports are not individual Content items. Do not use Include In Project for these files. Keep the deployed data and its backup separate from the project. Do not re-add generated files or local publish metadata to Git. The dashboard designer fields correspond to existing server controls in the markup and are restored to the pre-publish declarations.
+
+The two machine-specific `.pubxml.user` files are now ignored and untracked, while the shared `.pubxml` profiles (including the current publish destinations) are unchanged. Back up actual local publish metadata before merging/synchronizing because Git may remove the previously tracked files. Close Visual Studio before backing up and synchronizing. In PowerShell from the repository root:
+
+```powershell
+# Back up machine-specific publish metadata outside the repository.
+$profiles = '.\MRACS\Properties\PublishProfiles'
+$backup = Join-Path $env:USERPROFILE ('MRACS-publish-settings-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+New-Item -ItemType Directory -Path $backup -ErrorAction Stop | Out-Null
+Get-ChildItem -LiteralPath $profiles -Filter '*.pubxml.user' -File |
+    Copy-Item -Destination $backup -ErrorAction Stop
+Get-ChildItem -LiteralPath $backup
+git status --short
+```
+
+Verify the copies before synchronization. If local tracked changes block Git sync, inspect them and back up the changes before restoring individual files. After merging, synchronize and restore only missing local metadata if needed:
+
+```powershell
+# Sync the merged change and confirm it succeeded before restoring settings.
+git sync
+git status --short
+# Preserve any existing destination metadata; do not overwrite it.
+Get-ChildItem -LiteralPath $backup -Filter '*.pubxml.user' -File | ForEach-Object {
+    $destination = Join-Path $profiles $_.Name
+    if (!(Test-Path -LiteralPath $destination)) {
+        Copy-Item -LiteralPath $_.FullName -Destination $destination -ErrorAction Stop
+    }
+}
+# Rebuild and check that the runtime data is not added back as project Content.
+msbuild MRACS.sln /t:Rebuild /p:Configuration=Debug
+git diff -- MRACS/MRACS.csproj MRACS/Pages/Dashboard/index.aspx.designer.cs
+```
+
+The original tracked snapshots remain in Git history. Confirm a fresh local Release publish excludes runtime data and verify the dashboard and upload controls before the next planned deployment. No production republish is required solely to remove local metadata or project file registrations.
+
 ## Record results
 
 - Tested commit:

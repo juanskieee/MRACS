@@ -10,3 +10,4 @@ node_modules/
 /MRACS/UploadLogs.txt
 /MRACS/App_Data/Logs/
 *.csproj.user
+*.pubxml.user
