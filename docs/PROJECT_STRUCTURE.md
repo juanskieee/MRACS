@@ -6,8 +6,11 @@ MRACS is an ASP.NET Web Forms application (.NET Framework 4.7.2). Keep changes c
 
 | Path | Purpose |
 | --- | --- |
-| `MRACS/*.aspx` | Existing pages and AJAX WebMethod endpoints. Keep their deployed URLs stable. |
-| `MRACS/*.aspx.cs`, `*.designer.cs` | Page code-behind and generated designer files. Keep these grouped with their pages in Visual Studio. |
+| `MRACS/Pages/Dashboard/` | Main dashboard page, code-behind and designer. |
+| `MRACS/Pages/Loads/` | Existing data-loading pages and their code-behind/designers. |
+| `MRACS/Pages/Reports/` | PDF-generation page and its code-behind/designer. |
+| `MRACS/*.aspx` | Legacy compatibility entry points and standalone test pages. |
+| `MRACS/Models/` | Existing response classes, preserving their original partial-class owners. |
 | `MRACS/Services/UploadHandler.ashx*` | Evidence upload endpoint and its single implementation. |
 | `MRACS/UploadHandler.ashx` | Compatibility entry point for the original upload URL. |
 | `MRACS/Shared/` | Reusable C# classes that are not web endpoints. Preserve namespaces when relocating existing classes. |
@@ -118,6 +121,10 @@ The standalone test pages remain at root. Verify both old and new page URLs (esp
 - `LoadModels.cs`: eight existing response models from seven load pages, including the QAT status DTO and envelope.
 
 Each model remains nested in its original `MRACS` page type through a partial class. This preserves fully qualified CLR type names, property names/types, WebMethod signatures and response contracts. Repeated names such as `databseloadclass` intentionally remain scoped to their original page rather than being merged or renamed. Existing method bodies stay in their feature or page files. Do not add new repository layers, helper classes, or model abstractions solely to fill proposed folders.
+
+## Phase 12: Final verification
+
+The planned source restructuring is implemented through Phase 11. See [REGRESSION_CHECKLIST.md](REGRESSION_CHECKLIST.md) for the final repository audit, local build commands and 22 runtime checks. Do not treat source equivalence as proof of a successful Windows build or IIS deployment. Keep the existing compatibility pages and handler until actual runtime tests pass. No new repository layers are required for this reorganization.
 
 ## Cleanup rules
 
