@@ -43,49 +43,63 @@ namespace MRACS
             {
                 con.Open();
 
-                // Keep the original counts and page filters, but send all three SELECTs in one command.
-                string where = @"
-                    WHERE
+                string countQuery = "SELECT COUNT(*) FROM [QC_DB].[dbo].[MRACS_data]";
+                SqlCommand countCmd = new SqlCommand(countQuery, con);
+                totalRecords = (int)countCmd.ExecuteScalar();
+
+                string filterCountQuery = @"
+                    SELECT COUNT(*) FROM [QC_DB].[dbo].[MRACS_data]
+                    WHERE 
+                    (lotnumber LIKE @search OR pkg LIKE @search OR device LIKE @search)
+                    AND (@lotType = '' OR lot_type = @lotType)
+                    AND (@package = '' OR pkg = @package)
+                    AND (@device = '' OR device = @device)
+                    AND (@qrSearch = '' OR lotnumber LIKE '%' + @qrSearch + '%')
+                    AND (
+                        (@startDate IS NULL OR dateadded >= @startDate) AND 
+                        (@endDate IS NULL OR dateadded <= @endDate)
+                    )";
+                SqlCommand filterCountCmd = new SqlCommand(filterCountQuery, con);
+                filterCountCmd.Parameters.Add("@search", SqlDbType.NVarChar, 255).Value = "%" + (search ?? string.Empty) + "%";
+                filterCountCmd.Parameters.Add("@lotType", SqlDbType.NVarChar, 50).Value = lotType ?? "";
+                filterCountCmd.Parameters.Add("@package", SqlDbType.NVarChar, 100).Value = package ?? "";
+                filterCountCmd.Parameters.Add("@device", SqlDbType.NVarChar, 100).Value = device ?? "";
+                filterCountCmd.Parameters.Add("@qrSearch", SqlDbType.NVarChar, 100).Value = qrSearch ?? "";
+                filterCountCmd.Parameters.Add("@startDate", SqlDbType.DateTime).Value = string.IsNullOrEmpty(startDate) ? (object)DBNull.Value : DateTime.Parse(startDate);
+                filterCountCmd.Parameters.Add("@endDate", SqlDbType.DateTime).Value = string.IsNullOrEmpty(endDate) ? (object)DBNull.Value : DateTime.Parse(endDate);
+
+                filteredRecords = (int)filterCountCmd.ExecuteScalar();
+
+                string qry = @"
+                    SELECT * FROM [QC_DB].[dbo].[MRACS_data]
+                    WHERE 
                         (lotnumber LIKE @search OR pkg LIKE @search OR device LIKE @search)
                         AND (@lotType = '' OR lot_type = @lotType)
                         AND (@package = '' OR pkg = @package)
                         AND (@device = '' OR device = @device)
                         AND (@qrSearch = '' OR lotnumber LIKE '%' + @qrSearch + '%')
                         AND (
-                            (@startDate IS NULL OR dateadded >= @startDate) AND
+                            (@startDate IS NULL OR dateadded >= @startDate) AND 
                             (@endDate IS NULL OR dateadded <= @endDate)
-                        )";
-
-                string qry = @"
-                    SELECT COUNT(*) FROM [QC_DB].[dbo].[MRACS_data];
-                    SELECT COUNT(*) FROM [QC_DB].[dbo].[MRACS_data]" + where + @";
-                    SELECT id, lotnumber, lot_type, deki_keepsampling, pkg, device,
-                           proceedby, deki_location, deki_feedback_yn, deki_ks_qty,
-                           deki_pn, deki_n, deki_remarks, dateadded
-                    FROM [QC_DB].[dbo].[MRACS_data]" + where + @"
+                        )
                     ORDER BY dateadded DESC
-                    OFFSET @start ROWS FETCH NEXT @length ROWS ONLY;";
+                    OFFSET @start ROWS FETCH NEXT @length ROWS ONLY";
 
-                var results = new DataSet();
-                using (var cmd = new SqlCommand(qry, con))
-                {
-                    cmd.Parameters.Add("@start", SqlDbType.Int).Value = start;
-                    cmd.Parameters.Add("@length", SqlDbType.Int).Value = length;
-                    cmd.Parameters.Add("@search", SqlDbType.NVarChar, 255).Value = "%" + (search ?? string.Empty) + "%";
-                    cmd.Parameters.Add("@lotType", SqlDbType.NVarChar, 50).Value = lotType ?? "";
-                    cmd.Parameters.Add("@package", SqlDbType.NVarChar, 100).Value = package ?? "";
-                    cmd.Parameters.Add("@device", SqlDbType.NVarChar, 100).Value = device ?? "";
-                    cmd.Parameters.Add("@qrSearch", SqlDbType.NVarChar, 100).Value = qrSearch ?? "";
-                    cmd.Parameters.Add("@startDate", SqlDbType.DateTime).Value = string.IsNullOrEmpty(startDate) ? (object)DBNull.Value : DateTime.Parse(startDate);
-                    cmd.Parameters.Add("@endDate", SqlDbType.DateTime).Value = string.IsNullOrEmpty(endDate) ? (object)DBNull.Value : DateTime.Parse(endDate);
+                SqlCommand cmd = new SqlCommand(qry, con);
+                cmd.Parameters.Add("@start", SqlDbType.Int).Value = start;
+                cmd.Parameters.Add("@length", SqlDbType.Int).Value = length;
+                cmd.Parameters.Add("@search", SqlDbType.NVarChar, 255).Value = "%" + (search ?? string.Empty) + "%";
+                cmd.Parameters.Add("@lotType", SqlDbType.NVarChar, 50).Value = lotType ?? "";
+                cmd.Parameters.Add("@package", SqlDbType.NVarChar, 100).Value = package ?? "";
+                cmd.Parameters.Add("@device", SqlDbType.NVarChar, 100).Value = device ?? "";
+                cmd.Parameters.Add("@qrSearch", SqlDbType.NVarChar, 100).Value = qrSearch ?? "";
 
-                    using (var adapter = new SqlDataAdapter(cmd))
-                        adapter.Fill(results);
-                }
+                cmd.Parameters.Add("@startDate", SqlDbType.DateTime).Value = string.IsNullOrEmpty(startDate) ? (object)DBNull.Value : DateTime.Parse(startDate);
+                cmd.Parameters.Add("@endDate", SqlDbType.DateTime).Value = string.IsNullOrEmpty(endDate) ? (object)DBNull.Value : DateTime.Parse(endDate);
 
-                totalRecords = (int)results.Tables[0].Rows[0][0];
-                filteredRecords = (int)results.Tables[1].Rows[0][0];
-                DataTable dt = results.Tables[2];
+                SqlDataAdapter sa = new SqlDataAdapter(cmd);
+                DataTable dt = new DataTable();
+                sa.Fill(dt);
 
                 datas = dt.AsEnumerable().Select(x => new databseloadclass
                 {

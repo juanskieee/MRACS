@@ -224,52 +224,51 @@
 
     var table1;
     function loadFilters() {
-        function populateFilter(selector, label, values) {
-            const dropdown = $(selector).empty();
-            dropdown.append($('<option>', { value: "", text: label }));
-            values.forEach(value => {
-                dropdown.append($('<option>', { value: value, text: value }));
-            });
-        }
-
-        // Keep the independent legacy requests available if the batch fails.
-        function loadFilterSeparately(method, selector, label) {
-            $.ajax({
-                type: "POST",
-                url: "../Loads/loadalldata.aspx/" + method,
-                contentType: "application/json; charset=utf-8",
-                dataType: "json",
-                success: function (response) {
-                    populateFilter(selector, label, JSON.parse(response.d));
-                }
-            });
-        }
-
-        function loadFiltersSeparately() {
-            loadFilterSeparately("GetPackages", "#package-filter1", "All Packages");
-            loadFilterSeparately("GetDevices", "#device-filter1", "All Devices");
-            loadFilterSeparately("GetLocations", "#location-filter1", "All Locations");
-        }
-
+        // Load Packages
         $.ajax({
             type: "POST",
-            url: "../Loads/loadalldata.aspx/GetFilters",
+            url: "../Loads/loadalldata.aspx/GetPackages",
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function (response) {
-                const filters = response.d;
-                if (!filters || !Array.isArray(filters.packages) ||
-                    !Array.isArray(filters.devices) || !Array.isArray(filters.locations)) {
-                    loadFiltersSeparately();
-                    return;
-                }
-
-                populateFilter("#package-filter1", "All Packages", filters.packages);
-                populateFilter("#device-filter1", "All Devices", filters.devices);
-                populateFilter("#location-filter1", "All Locations", filters.locations);
-            },
-            error: loadFiltersSeparately
+                const packages = JSON.parse(response.d);
+                $('#package-filter1').empty().append('<option value="">All Packages</option>');
+                packages.forEach(pkg => {
+                    $('#package-filter1').append(`<option value="${pkg}">${pkg}</option>`);
+                });
+            }
         });
+
+        // Load Devices
+        $.ajax({
+            type: "POST",
+            url: "../Loads/loadalldata.aspx/GetDevices",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                const devices = JSON.parse(response.d);
+                $('#device-filter1').empty().append('<option value="">All Devices</option>');
+                devices.forEach(device => {
+                    $('#device-filter1').append(`<option value="${device}">${device}</option>`);
+                });
+            }
+        });
+
+        // Load Locations
+        $.ajax({
+            type: "POST",
+            url: "../Loads/loadalldata.aspx/GetLocations",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                const locations = JSON.parse(response.d);
+                $('#location-filter1').empty().append('<option value="">All Locations</option>');
+                locations.forEach(location => {
+                    $('#location-filter1').append($('<option>', { value: location, text: location }));
+                });
+            }
+        });
+        
     }
     // Added By 13999
     // Added Clear Filters For Easy UX With Login Verification
