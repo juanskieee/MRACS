@@ -335,7 +335,7 @@
     <Compile Include="test1.aspx.designer.cs">
       <DependentUpon>test1.aspx</DependentUpon>
     </Compile>
-    <Compile Include="UploadHandler.ashx.cs">
+    <Compile Include="Services\UploadHandler.ashx.cs">
       <DependentUpon>UploadHandler.ashx</DependentUpon>
     </Compile>
   </ItemGroup>
@@ -373,6 +373,7 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <Content Include="UploadHandler.ashx" />
+    <Content Include="Services\UploadHandler.ashx" />
     <Content Include="Templates\Pdf\pnashi_template.xls" />
     <Content Include="Templates\Pdf\osng_template.xls" />
     <Content Include="Templates\Pdf\ft_template.xls" />

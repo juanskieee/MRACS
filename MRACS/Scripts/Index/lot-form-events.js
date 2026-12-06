@@ -20,7 +20,7 @@
             formData.append("current_lotno", current_lotno);
 
             $.ajax({
-                url: 'UploadHandler.ashx',
+                url: 'Services/UploadHandler.ashx',
                 type: 'POST',
                 async: false,
                 contentType: false,
