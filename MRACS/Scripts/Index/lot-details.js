@@ -10,7 +10,6 @@
             contentType: 'application/json; charset=utf-8',
             success: function (response) {
 
-                console.log("DEKI DATA:", response);
 
                 $('#txt_deki_cavity').val(response.d[0].DekiCavity);
                 $('#txt_deki_inspector').val(response.d[0].DekiInspector);
@@ -120,7 +119,6 @@
             contentType: "application/json; charset=utf-8",
             data: data,
             success: function (response) {
-                console.log(response.d);
                 $('#lot_status_lbl').text('Lot Status for ' + response.d[0].lotnumber);
 
                 p_deki = response.d[0].Pnshi_Visual_DEKI;
@@ -151,9 +149,6 @@
                 tp_deki1 = response.d[0].TP_Visual_Deki1;
                 tp_m_sat = response.d[0].TP_M_Visual_Deki;
                 load_button_vis(lot_param);
-                console.log(response.d);
-                console.log(p_deki);
-                console.log(response.d[0].Pnshi_Visual_DEKI);
             }
         });
 
@@ -202,10 +197,6 @@
             // Change the contents of another element based on the hovered item
             switch (itemName) {
                 case 'Edit Pnashi NG':
-                    console.log("The Data is " + p_deki);
-                    console.log("The Data is " + p_xray);
-                    console.log("The Data is " + p_sat);
-                    console.log("The Data is " + p_decap);
                     if (p_deki === 'DONE') {
                         c_p_deki = '<i class="fa fa-check"></i>';
                     } else {

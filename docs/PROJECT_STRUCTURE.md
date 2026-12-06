@@ -150,6 +150,10 @@ Only six tracked application-root files remain: `Global.asax`, `MRACS.csproj`, `
 
 The merged Phase 15 baseline has six tracked application-root files. The final source audit confirms 180 explicit project file references resolve and all 495 existing tracked report/evidence files are unchanged. The user successfully rebuilt the synchronized solution with zero warnings and zero errors on December 6, 2026. See [Phase 16 evidence and remaining tests](REGRESSION_CHECKLIST.md#phase-16-final-source-audit-and-build-verification). Runtime regression testing and production readiness remain open; the Phase 14 log migration and deployed-only assets still require verification. No application code changes are required by the successful source audit.
 
+## Post-deployment: dashboard console cleanup
+
+The dashboard now uses the already tracked Font Awesome 6.5.1 SVG-with-JS stylesheet and existing SVG icon script rather than the font-based stylesheet, which referenced unavailable webfonts. The unused-on-this-deployment main_scripts.js import is removed after the reported 404. Earlier phase notes about these assets describe historical audit findings. Vendor files remain unchanged. Login inputs include autocomplete hints; routine debug traces in the three affected scripts are removed while error/warning handling is retained. Verify rendering, dynamic icons and upload behavior in IIS before considering the console cleanup complete.
+
 ## Cleanup rules
 
 - Use Git history instead of keeping old copies of source files.

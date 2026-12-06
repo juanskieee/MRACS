@@ -11,7 +11,8 @@
 
     <link href="../../Scripts/Vendors/datatables/datatables.min.css" rel="stylesheet" />
     <link href="../../Scripts/Vendors/jquery-confirm/jquery-confirm.css" rel="stylesheet" />
-    <link href="../../Scripts/Vendors/fontawesome/css/all.min.css" rel="stylesheet" />
+    <%-- Use the SVG stylesheet with all.min.js; no external webfonts are needed. --%>
+    <link href="../../Scripts/Vendors/fontawesome/css/svg-with-js.min.css" rel="stylesheet" />
 
 
     <link href="../../Scripts/Vendors/lightbox/lightbox.css" rel="stylesheet" />
@@ -43,7 +44,7 @@
                         <form id="loginForm">
                             <div class="form-group">
                                 <div class="form-floating">
-                                    <input type="text" class="form-control" id="username" placeholder="ex. 12345" />
+                                    <input type="text" class="form-control" id="username" placeholder="ex. 12345" autocomplete="username" />
                                     <label for="username"><i class="fa fa-user"></i>&nbsp;Employee Number</label>
                                 </div>
 
@@ -53,7 +54,7 @@
                             <br />
                             <div class="form-group">
                                 <div class="form-floating">
-                                    <input type="password" class="form-control" id="password" placeholder="" />
+                                    <input type="password" class="form-control" id="password" placeholder="" autocomplete="current-password" />
                                     <label for="password"><i class="fa fa-key"></i>&nbsp;Password</label>
                                 </div>
 
@@ -1508,8 +1509,7 @@
     <script src="../../Scripts/Vendors/sweetalert2/sweetalert2.js"></script>
     <script src="../../Scripts/Vendors/fontawesome/js/all.min.js"></script>
     <script src="../../Scripts/Vendors/echarts/echarts.min.js"></script>
-    <script src="../../main_scripts.js"></script>
-    <script src="../../Scripts/Vendors/select2/select2.min.js"></script>
+        <script src="../../Scripts/Vendors/select2/select2.min.js"></script>
 
     <%-- <script src="../../Scripts/Vendors/lightbox/lightbox.js"></script>--%>
 
@@ -1537,13 +1537,13 @@
     </footer>
     <script src="../../Scripts/Index/index.js?v=20261206d"></script>
     <script src="../../Scripts/Index/ui-helpers.js?v=20261206d"></script>
-    <script src="../../Scripts/Index/page-events.js?v=20261206d"></script>
-    <script src="../../Scripts/Index/lot-details.js?v=20261206d"></script>
+    <script src="../../Scripts/Index/page-events.js?v=20261206e"></script>
+    <script src="../../Scripts/Index/lot-details.js?v=20261206e"></script>
     <script src="../../Scripts/Index/lot-form-events.js?v=20261206d"></script>
     <script src="../../Scripts/Index/session.js?v=20261206d"></script>
     <script src="../../Scripts/Index/lot-actions.js?v=20261206d"></script>
     <script src="../../Scripts/Index/exports.js?v=20261206d"></script>
-    <script src="../../Scripts/Index/lot-tables.js?v=20261206d"></script>
+    <script src="../../Scripts/Index/lot-tables.js?v=20261206e"></script>
     <script src="../../Scripts/Index/status-tables.js?v=20261206d"></script>
     <script src="../../Scripts/Index/analysis-edit.js?v=20261206d"></script>
     <script src="../../Scripts/Index/analysis-save.js?v=20261206d"></script>
