@@ -109,6 +109,16 @@ The Dashboard, Loads and Reports page groups live under `MRACS/Pages/`. Each pag
 
 The standalone test pages remain at root. Verify both old and new page URLs (especially old WebMethod POSTs, legacy login/session/logout POSTs, and dashboard GET with query parameters), browser network requests, generated downloads, evidence upload/retrieval, login and every role before deployment. Check untracked main_scripts.js for legacy relative paths before publishing. Actual Web Forms compilation and IIS runtime routing remain unverified here.
 
+## Phase 11: Models organization
+
+`MRACS/Models/` contains existing property-only response classes, grouped by responsibility:
+
+- `DashboardAnalysisModels.cs`: ten existing PNASHI, OS NG, FT and TP analysis detail models.
+- `DashboardModels.cs`: ten existing chart, dropdown, quantity, DEKI, lot-status and flow models.
+- `LoadModels.cs`: eight existing response models from seven load pages, including the QAT status DTO and envelope.
+
+Each model remains nested in its original `MRACS` page type through a partial class. This preserves fully qualified CLR type names, property names/types, WebMethod signatures and response contracts. Repeated names such as `databseloadclass` intentionally remain scoped to their original page rather than being merged or renamed. Existing method bodies stay in their feature or page files. Do not add new repository layers, helper classes, or model abstractions solely to fill proposed folders.
+
 ## Cleanup rules
 
 - Use Git history instead of keeping old copies of source files.

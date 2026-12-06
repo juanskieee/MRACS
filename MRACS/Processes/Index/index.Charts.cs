@@ -27,12 +27,6 @@ namespace MRACS
 {
     public partial class index
     {
-        public class chartdata
-        {
-            public string name { get; set; }
-            public string value { get; set; }
-
-        }
 
         [WebMethod]
         public static List<chartdata> GetChartData()
@@ -69,11 +63,6 @@ namespace MRACS
         }
 
 
-        public class chartdata1
-        {
-            public string name { get; set; }
-            public string value { get; set; }
-        }
 
         [WebMethod]
         public static List<chartdata1> GetChartData1()

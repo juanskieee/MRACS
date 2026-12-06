@@ -18,21 +18,6 @@ namespace MRACS
     public partial class loadalldata : System.Web.UI.Page
     {
         SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring);
-        public class databseloadclass
-        {
-            public string id { get; set; }
-            public string lotnumber { get; set; }
-            public string keepsample { get; set; }
-            public string lot_type { get; set; }
-            public string status { get; set; }
-            public string pkg { get; set; }
-            public string device { get; set; }
-            public string proceedby { get; set; }
-            public string dateadded { get; set; }
-            public string deki_location { get; set; }
-            public string dateupdated { get; set; }
-
-        }
 
         // adjust1 table (ok)
 

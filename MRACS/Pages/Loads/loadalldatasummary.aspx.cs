@@ -13,37 +13,6 @@ namespace MRACS
     public partial class loadalldatasummary : System.Web.UI.Page
     {
         SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring);
-        public class databseloadclass
-        {
-            public string  lotnumber            { get; set; }
-            public string  keepsample           { get; set; }
-            public string dateadded             { get; set; }
-            public string  status               { get; set; }
-            public string lot_type              { get; set; }
-            public string  Pnshi_Visual_DEKI    { get; set; }
-            public string  Pnshi_Xray           { get; set; }
-            public string  Pnshi_SAT            { get; set; }
-            public string  Pnshi_DECAP          { get; set; }
-            public string  OSNG_Visual_DEKI     { get; set; }
-            public string  OSNG_Xray            { get; set; }
-            public string  OSNG_Sat             { get; set; }
-            public string  OSNG_Decap           { get; set; }
-            public string  FT_A1_Visual_Deki    { get; set; }
-            public string  FT_A1_SAT            { get; set; }
-            public string  FT_A1_DECAP          { get; set; }
-            public string  FT_A2_Visual_Deki    { get; set; }
-            public string  FT_A2_SAT            { get; set; }
-            public string  FT_A2_DECAP          { get; set; }
-            public string  FT_A3_Visual_Deki    { get; set; }
-            public string  FT_A3_SAT            { get; set; }
-            public string  FT_A3_DECAP          { get; set; }
-            public string  FT_A4_Visual_Deki    { get; set; }
-            public string  FT_A4_SAT            { get; set; }
-            public string  FT_A4_DECAP          { get; set; }
-            public string  TP_Visual_Deki       { get; set; }
-            public string  TP_SAT               { get; set; }
-            public string  TP_M_Visual_Deki     { get; set; }
-        }
         public string GetData()
         {
             List<databseloadclass> datas = new List<databseloadclass>();

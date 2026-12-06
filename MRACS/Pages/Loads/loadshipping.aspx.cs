@@ -10,26 +10,6 @@ namespace MRACS
 {
     public partial class loadshipping : System.Web.UI.Page
     {
-        public class databseloadclass
-        {
-            public string lotnumber         { get; set; }
-            public string keepsample        { get; set; }
-            public string device            { get; set; }
-            public string dateadded         { get; set; }
-            public string status            { get; set; }
-            public string lot_type          { get; set; }
-            public string PNASHING          { get; set; }
-            public string OSNG              { get; set; }
-            public string FT_A1_NG          { get; set; }
-            public string FT_A2_NG          { get; set; }
-            public string FT_A3_NG          { get; set; }
-            public string FT_A4_NG          { get; set; }
-            public string FT_A5_NG          { get; set; }
-            public string TP_NG_DEKI_ONLY   { get; set; }
-            public string TP_NG_WITH_QAT    { get; set; }
-            public string TP_M_NG           { get; set; }
-            public string LOT_STATUS        { get; set; }
-        }
 
         protected void Page_Load(object sender, EventArgs e)
         {

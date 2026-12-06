@@ -19,11 +19,6 @@ namespace MRACS
             //SELECT device FROM[eMaintenanceSystemDB].[dbo].[MachineKarte_MCD] WHERE isActive = 1
         }
 
-        public class databseloadclass
-        {
-            public string device { get; set; }
- 
-        }
 
 
         public string GetData()

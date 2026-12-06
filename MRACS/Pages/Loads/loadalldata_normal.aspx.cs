@@ -15,23 +15,6 @@ namespace MRACS
     {
         SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring);
 
-        public class databseloadclass
-        {
-            public string id { get; set; }
-            public string lotnumber { get; set; }
-            public string lot_type { get; set; }
-            public string deki_keepsampling { get; set; }
-            public string pkg { get; set; }
-            public string device { get; set; }
-            public string proceedby { get; set; }
-            public string dateadded { get; set; }
-            public string dateupdated { get; set; }
-            public string withfeedback { get; set; }
-            public string qty { get; set; }
-            public string pn { get; set; }
-            public string n { get; set; }
-            public string remarks { get; set; }
-        }
 
         private const string ExportDateFormat = "yyyy-MM-dd HH:mm:ss";
 

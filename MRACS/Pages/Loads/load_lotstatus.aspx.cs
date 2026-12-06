@@ -15,36 +15,7 @@ namespace MRACS
 {
     public partial class load_lotstatus : Page
     {
-        public class LotStatusDto
-        {
-            public string lotnumber { get; set; }
-            public string keepsample { get; set; }
-            public string device { get; set; }
-            public string dateadded { get; set; }  
-            public string status { get; set; }
-            public string lot_type { get; set; }
-            public string PNASHING { get; set; }
-            public string OSNG { get; set; }
-            public string FT_A1_NG { get; set; }
-            public string FT_A2_NG { get; set; }
-            public string FT_A3_NG { get; set; }
-            public string FT_A4_NG { get; set; }
-            public string FT_A5_NG { get; set; }
-            public string TP_NG_DEKI_ONLY { get; set; }
-            public string TP_NG_WITH_QAT { get; set; }
-            public string TP_M_NG { get; set; }
-            public string deki_location { get; set; }
-        }
 
-        public class LotStatusEnvelope
-        {
-            public List<LotStatusDto> items { get; set; }
-            public int page { get; set; }
-            public int pageSize { get; set; }
-            public int recordsTotal { get; set; }      
-            public int recordsFiltered { get; set; }   
-            public bool hasMore { get; set; }
-        }
 
         protected void Page_Load(object sender, EventArgs e)
         {

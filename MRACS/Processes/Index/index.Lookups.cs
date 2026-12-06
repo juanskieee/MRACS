@@ -27,11 +27,6 @@ namespace MRACS
 {
     public partial class index
     {
-        public class pkgdropdown
-        {
-            public string floor { get; set; }
-            public string pkg   { get; set; }
-        }
 
         [WebMethod]
         public static List<pkgdropdown> pkgdropdown_func(string floor)
@@ -70,12 +65,6 @@ namespace MRACS
             return datas;
         }
 
-        public class pkgdropdown_floor
-        {
-            public string floor { get; set; }
-
-
-        }
 
         [WebMethod]
         public static List<pkgdropdown_floor> pkgdropdown_floor_func()
@@ -112,11 +101,6 @@ namespace MRACS
             return datas;
         }
 
-        public class DropdownContentsClass
-        {
-            public string id { get; set; }
-            public string defect_description { get; set; }
-        }
 
         [WebMethod]
         public static string GetDropdownContentsClass(string process, string defectType)
