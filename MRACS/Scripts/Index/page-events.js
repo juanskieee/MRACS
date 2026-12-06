@@ -1,8 +1,4 @@
     $(document).ready(function () {
-        console.log("READY");
-        console.log("fname:", fname);
-        console.log("lname:", lname);
-        console.log("session:", sessionStorage.getItem("toggleState"));
 
         function updateDefectOptions() {
             var process = $('#process-select option:selected').text();
@@ -589,7 +585,6 @@
         $("#png_imgUpload_7").dblclick(function () {
 
             imgno = "7";
-            console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -604,7 +599,6 @@
         $("#png_imgUpload_9").dblclick(function () {
 
             imgno = "9";
-            console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });
@@ -626,7 +620,6 @@
         $("#png_imgUpload_12").dblclick(function () {
 
             imgno = "12";
-            console.log("my img no: " + imgno);
             $("#fileInput" + imgno).click();
             uploadimg(imgno);
         });

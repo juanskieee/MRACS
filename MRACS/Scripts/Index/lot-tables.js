@@ -29,7 +29,6 @@
                     });
                 },
                 dataSrc: function (json) {
-                    console.log("Full response from server:", json);
 
                     if (json?.d) {
                         json.recordsTotal = json.d.recordsTotal;
@@ -234,12 +233,10 @@
                         startDate: $('#start-date').val(),
                         endDate: $('#end-date').val()
                     };
-                    console.log("Sending filters:", payload);
                     return JSON.stringify(payload);
                 },
                 dataSrc: function (json) {
 
-                    console.log("Raw response from server:", json);
 
                     if (json?.d) {
                         let parsed;
@@ -250,8 +247,6 @@
                             return [];
                         }
 
-                        // Log parsed data for debugging
-                        console.log("Parsed data:", parsed);
 
                         // Set total records for DataTables
                         json.recordsTotal = parsed.recordsTotal;

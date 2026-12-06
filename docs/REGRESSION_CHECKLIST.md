@@ -241,6 +241,18 @@ git diff -- MRACS/MRACS.csproj MRACS/Pages/Dashboard/index.aspx.designer.cs
 
 The original tracked snapshots remain in Git history. Confirm a fresh local Release publish excludes runtime data and verify the dashboard and upload controls before the next planned deployment. No production republish is required solely to remove local metadata or project file registrations.
 
+## Post-deployment: dashboard console cleanup
+
+The [reported IIS console output](https://github.com/juanskieee/MRACS/issues/2#issuecomment-7452344320) identified a missing main_scripts.js request, missing Font Awesome solid WOFF2/TTF requests, a password autocomplete warning, debug messages and a 33 ms forced-reflow diagnostic.
+
+- Remove the main_scripts.js import: it is absent from Git and returned 404 in the deployed dashboard. No tracked application script references it. Its earlier deployment-only use was not established.
+- Use the existing Font Awesome Free 6.5.1 svg-with-js.min.css with the existing all.min.js. The audited dashboard markup and all 12 tracked application scripts use icon classes, and the three application stylesheets have no Font Awesome font-family or private-use glyph references. The SVG stylesheet does not request webfonts. No vendor version change or new external dependency.
+- Add username and current-password autocomplete attributes. Remove routine console.log traces from page-events.js, lot-details.js and lot-tables.js; preserve warnings and errors. Bump only the three changed script cache keys.
+- Keep the App_Data publish exclusion: the upload handler already creates App_Data/Logs before appending a log, provided IIS has write permission. Test an approved upload rather than changing the handler on the basis of an absent directory.
+- The forced-reflow diagnostic is not a request failure. No performance change without a measured cause.
+
+Verify on the published dashboard after a hard refresh: no requests to main_scripts.js or Font Awesome webfonts, no related 404s, correct static and dynamically generated icons (including spinner, tables, buttons and modals), login/autofill, and existing lot/evidence behavior. Confirm an upload creates/appends the private log and no runtime data is republished. Genuine console errors remain visible. Browser and IIS checks are pending.
+
 ## Record results
 
 - Tested commit:
