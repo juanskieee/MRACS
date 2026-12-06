@@ -1,4 +1,4 @@
-# MRACS cleanup regression checklist
+# MRACS cleanup and restructuring regression checklist
 
 ## Audit baseline
 
@@ -15,6 +15,22 @@ Compare pre-cleanup commit `d4a6e10f3a852782be368b2a8c571034d2f389ae` with merge
 - [x] Existing Bootstrap, Font Awesome and NuGet versions retained; database and stored procedures untouched by cleanup.
 
 These are source-level checks, not proof that the application builds or runs.
+
+## Phase 12: Final restructuring source audit
+
+Audit the merged restructuring commit `653fdd44d9657e85dda1e61a4491a50450c84c09` against the original pre-cleanup baseline above. Phases 7–11 (PRs #21–25) are merged.
+
+- [x] All 509 protected runtime/configuration/settings file blobs unchanged from the pre-cleanup baseline.
+- [x] All nine template/guide files have their original Git blob hashes; five runtime template paths were relocated without modifying report logic.
+- [x] All 108 vendor files retained; 107 byte-identical and Lightbox CSS differs only in four relative image paths.
+- [x] All 12 application JavaScript files pass syntax compilation. After reversing the deliberate endpoint/asset/base-URL changes, all 4,787 active lines and 74 named function declarations match the original.
+- [x] All 2,398 original dashboard class-member lines preserved across partial classes and model files; all 27 dashboard WebMethods retained.
+- [x] All 28 response model definitions and 371 properties preserved; original partial-class owners retained.
+- [x] All eight load/report C# implementations match the original after accounting for model extraction, template paths, and the Phase 1 commented-code removal.
+- [x] All 196 explicit project file entries resolve; nine legacy ASPX directives target existing page types, and two upload handler directives target the same implementation.
+- [x] All 80 tracked dashboard asset-resolution cases pass across website-root and /MRACS virtual-directory paths. Two cases for the same previously untracked main_scripts.js remain unresolved.
+
+These are static source checks. Windows compilation, ASP.NET page compilation, IIS endpoint dispatch, browser behavior and database-backed functional tests have NOT been run.
 
 ## Local build and browser tests
 
@@ -44,7 +60,7 @@ Use a staging/test environment and approved test lots. Do not edit real producti
 | ID | Test | Expected result | Status |
 | --- | --- | --- | --- |
 | T01 | Restore and rebuild | No new build errors; report warnings separately | NOT RUN |
-| T02 | Launch index.aspx, hard refresh, inspect Console and Network | All 12 application JS files and 3 CSS files load; no new errors | NOT RUN |
+| T02 | Launch Pages/Dashboard/index.aspx, hard refresh, inspect Console and Network | All 12 application JS files and 3 CSS files load; no new errors | NOT RUN |
 | T03 | Login/logout, invalid credentials and session refresh | Existing authentication and session behavior retained | NOT RUN |
 | T04 | Verify DEKI, XSD, SHIPPING and other authorized roles | Same tabs, buttons, editable fields and restrictions as baseline | NOT RUN |
 | T05 | MRANK and NORMAL tables; search, filters, pagination and charts | Same records and UI behavior for equivalent inputs | NOT RUN |
@@ -58,15 +74,30 @@ Use a staging/test environment and approved test lots. Do not edit real producti
 | T13 | Normal and narrow viewport, chart toggle, footer and loading spinner | Existing layout, scroll, visibility and icons retained | NOT RUN |
 | T14 | Publish to approved staging site | Required files included; existing virtual-directory URLs and writable runtime folders work | NOT RUN |
 
+## Additional restructuring checks
+
+| ID | Test | Expected result | Status |
+| --- | --- | --- | --- |
+| T15 | Open old dashboard URL with query string | Redirects to new dashboard, query preserved | NOT RUN |
+| T16 | Legacy login/logout/session POSTs and old WebMethod POSTs | Same response contracts, no unintended redirect | NOT RUN |
+| T17 | New dashboard and load/report endpoints | Correct status and JSON responses, no new 404/500 errors | NOT RUN |
+| T18 | Old and new upload handler POSTs on approved test evidence | Same response and stored file path | NOT RUN |
+| T19 | Website-root and IIS virtual-directory deployment | Assets, evidence URLs and downloads resolve within application | NOT RUN |
+| T20 | Verify all five published runtime templates | Both Excel exports and three PDF templates available and functional | NOT RUN |
+| T21 | Compare model-backed JSON response fields with baseline | Same field names, types, values and response structure for equivalent inputs | NOT RUN |
+| T22 | Standalone test pages and deployed-only assets | Existing behavior retained; investigate missing assets and stale relative URLs | NOT RUN |
+
+For legacy POST tests, use the actual existing request method, session, headers and approved data; do not substitute a browser GET for a WebMethod POST.
+
 ## Deployment-only assets to verify
 
-- `MRACS/main_scripts.js`: referenced in the main page but absent from Git.
+- `MRACS/main_scripts.js`: referenced in the main page but absent from Git; inspect deployed copies for obsolete relative URLs.
 - `MRACS/styles.css`: referenced by the standalone test page but absent from Git.
-- Font Awesome CSS refers to eight untracked font files under `MRACS/downloaded_scripts/fontawesome/webfonts/` (four WOFF2 and four TTF). The existing SVG JavaScript can provide icons; verify actual icon rendering and any font request errors.
+- Font Awesome CSS refers to eight untracked font files under `MRACS/Scripts/Vendors/fontawesome/webfonts/` (four WOFF2 and four TTF). The existing SVG JavaScript can provide icons; verify actual icon rendering and any font request errors.
 - Lightbox CSS refers to untracked `MRACS/images/loading.gif`, `prev.png`, `next.png`, and `close.png`. The Lightbox script is commented out; verify whether the deployed assets are needed.
 - Existing generated reports and evidence remain tracked. Ignore rules cover new untracked runtime files only. Do not remove or untrack stored data without a verified backup and separate review.
 
-Check the deployed server and local environment before removing missing references or replacing dependencies. These gaps predate Phase 6 and were not changed by this audit.
+Check the deployed server and local environment before removing missing references or replacing dependencies. These gaps predate Phase 6; the vendor directory has since moved. The existing misspelled UploadHanlder.ashx mapping in Web.config is unchanged. Confirm deployed behavior before altering it.
 
 ## Record results
 
@@ -78,4 +109,4 @@ Check the deployed server and local environment before removing missing referenc
 - Observed differences:
 - Reviewer approval:
 
-Do not mark cleanup regression testing complete until all applicable runtime checks pass or exceptions have been explicitly reviewed. The OS NG timestamp task remains deferred until regression verification is complete.
+Do not mark cleanup or restructuring regression testing complete until all applicable runtime checks pass or exceptions have been explicitly reviewed. The OS NG timestamp task remains deferred until regression verification is complete.
