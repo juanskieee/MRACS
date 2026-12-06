@@ -107,6 +107,62 @@ The Phase 12 counts above describe the audited restructuring baseline before the
 
 Rebuild and launch the dashboard in IIS Express to confirm `Global.asax` loads the same compiled `MRACS.Global` application type. Confirm the archived workbook remains available to any manual users and no deployed workflow relies on its previous root URL. The two relocated files retain their original blob hashes; the Phase 12 counts remain historical. No endpoint compatibility aliases or runtime logs are changed in this phase.
 
+## Phase 14: Upload logs and local settings
+
+Before merging/synchronizing, stop the local IIS Express instance and back up both working files outside the repository. The following PowerShell commands are run from the repository root. Keep the backup path and use the same shell for the restore steps.
+
+```powershell
+# Back up local data/settings outside the repository.
+$backup = Join-Path $env:USERPROFILE ('MRACS-phase14-backup-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+New-Item -ItemType Directory -Path $backup -ErrorAction Stop | Out-Null
+foreach ($name in @('UploadLogs.txt', 'MRACS.csproj.user')) {
+    $source = Join-Path '.\MRACS' $name
+    if (Test-Path -LiteralPath $source) {
+        Copy-Item -LiteralPath $source -Destination $backup -ErrorAction Stop
+    }
+}
+Get-ChildItem -LiteralPath $backup
+git status --short
+```
+
+If either tracked file has local modifications, verify the backup before restoring only that tracked path to its committed version so synchronization can proceed. Do not discard unrelated changes. Close Visual Studio before synchronizing so it does not rewrite the user settings. If the old log is still being written by an application, stop that application first.
+
+After the PR is merged, synchronize and restore the backup **before restarting the application**:
+
+```powershell
+# Synchronize the merged change.
+git sync
+# Confirm synchronization succeeded and the merged change is present before restoring.
+git status --short
+git rev-parse --short HEAD
+
+# Create the private runtime directory.
+New-Item -ItemType Directory -Force -Path '.\MRACS\App_Data\Logs' -ErrorAction Stop | Out-Null
+
+# Restore each backed-up file only when the destination does not exist.
+$oldLog = Join-Path $backup 'UploadLogs.txt'
+$newLog = '.\MRACS\App_Data\Logs\UploadLogs.txt'
+if ((Test-Path -LiteralPath $oldLog) -and !(Test-Path -LiteralPath $newLog)) {
+    Copy-Item -LiteralPath $oldLog -Destination $newLog -ErrorAction Stop
+}
+$oldSettings = Join-Path $backup 'MRACS.csproj.user'
+$newSettings = '.\MRACS\MRACS.csproj.user'
+if ((Test-Path -LiteralPath $oldSettings) -and !(Test-Path -LiteralPath $newSettings)) {
+    Copy-Item -LiteralPath $oldSettings -Destination $newSettings -ErrorAction Stop
+}
+
+# Confirm the restored runtime/local files are ignored.
+git check-ignore MRACS/App_Data/Logs/UploadLogs.txt MRACS/MRACS.csproj.user
+# Rebuild after the path change.
+msbuild MRACS.sln /t:Rebuild /p:Configuration=Debug
+```
+
+If either destination already exists, preserve both copies and reconcile manually; the commands intentionally do not overwrite anything. If the backup was missed, recover the original tracked snapshots using Git history at the Phase 13 commit, but note that uncommitted local additions cannot be recovered from Git. Keep the external backup until verification is complete.
+
+For staging/production, stop or quiesce upload traffic, back up the existing root log separately, create `App_Data/Logs`, grant the application identity write permission, and copy the existing log to the new location if it does not already exist. Verify the copy before retiring the old publicly reachable log. Do not delete historical records or replace an existing destination log; reconcile both copies if needed. Use a controlled deployment, not the local Git commands, on production.
+
+Verify with approved test evidence: both existing upload endpoints return the same success response and save evidence to the same directory; each successful upload appends a new line to the relocated log, existing log lines are preserved, and direct HTTP access to App_Data log files is denied. Check IIS permissions, browser errors and the log timestamp. The original tracked log/settings snapshots remain in Git history; untracking does not erase that history. No production migration or Windows/IIS test has been performed by the source change.
+
 ## Record results
 
 - Tested commit:

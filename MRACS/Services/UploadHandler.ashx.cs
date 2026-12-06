@@ -57,8 +57,10 @@ namespace MRACS
                     string filePath = Path.Combine(uploadPath, sanitizedName);
                     file.SaveAs(filePath);
 
-                    // Log the upload
-                    string logPath = context.Server.MapPath("~/UploadLogs.txt");
+                    // Store logs under App_Data so they are not served as public files.
+                    string logDirectory = context.Server.MapPath("~/App_Data/Logs/");
+                    Directory.CreateDirectory(logDirectory);
+                    string logPath = Path.Combine(logDirectory, "UploadLogs.txt");
                     File.AppendAllText(logPath, $"[{DateTime.Now}] Uploaded: {filePath}\n");
 
                     context.Response.ContentType = "text/plain";

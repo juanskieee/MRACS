@@ -8,4 +8,5 @@ node_modules/
 /MRACS/Output/
 /MRACS/Uploaded_Evidence/
 /MRACS/UploadLogs.txt
+/MRACS/App_Data/Logs/
 *.csproj.user
