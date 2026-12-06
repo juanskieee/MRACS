@@ -95,7 +95,7 @@ namespace MRACS
             switch (flow.ToLower())
             {
                 case "pnashi":
-                    workbook = ExcelFile.Load(HttpContext.Current.Server.MapPath("~/Templates/pnashi_template.xls"));
+                    workbook = ExcelFile.Load(HttpContext.Current.Server.MapPath("~/Templates/Pdf/pnashi_template.xls"));
                     worksheet = workbook.Worksheets[0];
 
                     worksheet.Cells["B12"].Value = dt.Rows[0]["pkg"];
@@ -147,7 +147,7 @@ namespace MRACS
                     break;
 
                 case "osng":
-                    workbook = ExcelFile.Load(HttpContext.Current.Server.MapPath("~/Templates/osng_template.xls"));
+                    workbook = ExcelFile.Load(HttpContext.Current.Server.MapPath("~/Templates/Pdf/osng_template.xls"));
                     worksheet = workbook.Worksheets[0];
 
                     worksheet.Cells["B12"].Value = dt.Rows[0]["pkg"];
@@ -202,7 +202,7 @@ namespace MRACS
                 case "fta4":
                 case "fta5":
                     string flow1 = "ft_a" + flow.Substring(3);
-                    workbook = ExcelFile.Load(HttpContext.Current.Server.MapPath("~/Templates/ft_template.xls"));
+                    workbook = ExcelFile.Load(HttpContext.Current.Server.MapPath("~/Templates/Pdf/ft_template.xls"));
                     worksheet = workbook.Worksheets[0];
 
                     worksheet.Cells["A4"].Value = $"({flow.ToUpper()} Defect Analysis)";
