@@ -1,0 +1,50 @@
+# Load query performance — phase 1
+
+Baseline: ce3a414b7e8d4cb6a4c3117b9a0cb08d802a9beb (PR #35 merged). Goal: materially reduce response time while preserving the intended rows, field values, filters, order, counts, paging, status definitions, and live-data behavior. A 100x improvement is a target, not a measured result. No SQL Server access or execution plans are available in this review.
+
+## Audit and sequence
+
+| Endpoint | Observed code | Next step |
+|---|---|---|
+| MRACS / loadalldata.GetData | sp_GetLatestMRACSStatus, three result sets | Inspect deployed procedure and actual plan; preserve all three result sets |
+| NORMAL / loadalldata_normal.GetData | Three commands per page; SELECT * | Phase 1: one batch and 14 required columns, preserve both counts and mapping |
+| QAT WIP / load_lotstatus.GetDataLazy | TOP 10000 before filtering, offset and extra row, existing fixed 10000 count contract | Inspect base object, indexes and plan; preserve window/filter ordering |
+| Done / loadalldata_done.GetDone | Window aggregates before paging; recordsTotal currently equals filtered count on nonempty page | Inspect plan; do not silently alter count contract or eligibility |
+| Shipping / loadshipping.GetShipping | Similar window aggregates and offset | Inspect plan; retain shipping-only predicates and counts |
+| Shipping priority / loadshipping.GetPrioLots | Joins and ROW_NUMBER for most recent lot row | Review indexes and join cardinality; preserve selection and ordering |
+| Summary / loadalldatasummary.GetData | Unpaged query against MRACS_Summary | Verify consumers and actual view definition before changing scope |
+| Special devices / load_special_device.GetData | Active DeviceName rows from eMaintenanceSystemDB | Review plan, actual callers and duplicate/null behavior |
+| Filter dropdowns | Repeated distinct/group-by package/device/location queries | Review index coverage and actual call frequency; no stale cache |
+
+Excel exports remain out of scope for this first change. Dashboard charts, individual lot lookups and edit requests should be profiled after list endpoints. Do not replace contains search with prefix/exact search, add NOLOCK, remove count queries, lower limits, or cache live lot status merely to improve timing.
+
+## Phase 1 implementation
+
+NORMAL GetData executes a batch containing the original unfiltered COUNT, the original filtered COUNT and the same filtered ordered page. A DataSet collects three result sets in one database command. The page selects exactly the 14 columns referenced by the existing 14 property assignments. The input parameter types, values, date comparisons (including the existing inclusive end timestamp), offset, page length, JSON wrapper, null handling and mapping are unchanged. No database schema/index changes. The counts still execute separately inside the batch; SQL work is not reduced threefold simply because command round trips are reduced. Existing equal-date ordering remains unspecified; compare tied rows carefully.
+
+Static checks: identical normalized predicates, identical parameter bindings, exact projection coverage and unchanged mapping. Actual compilation, SQL timing, SQL plan and response comparison pending.
+
+## Before and after benchmark
+
+1. Use a non-production test environment or a read-only production workload with authorization. Save the baseline response/timing before merging/deploying this PR. Compare with the same database snapshot or a quiet stable test database, same browser/app pool and network. Do not clear SQL Server caches or restart production for benchmarking.
+2. Browser DevTools > Network > Fetch/XHR. Disable browser cache; open each table. Record endpoint, POST payload (filters, page, page size), HTTP status, returned row count, recordsTotal and recordsFiltered, response bytes and Timing (waiting/TTFB and total). For special devices/summary record array size. Do not post actual employee/lot data, credentials, raw HAR files or database definitions in a public issue.
+3. Test default 10 rows, 50 and 100 rows where supported, page 2, selective exact-looking lot search (preserve contains semantics), no-match search, date range and device/package/floor filters where supported. Keep QAT's existing 10k window semantics. Include empty pages, null fields, dates and tied dates.
+4. Repeat identical requests once to warm up, then 10 measured times for each important scenario, sequentially. Compare median and slowest observed request (or p95 with a larger sample). Check all returned fields and ordered rows against baseline, allowing unspecified tie ordering only. If any real difference or slowdown, investigate before deploying.
+5. For database diagnosis run the read-only metadata script in docs/sql/load-query-inventory.sql. Obtain the actual query execution plan and SET STATISTICS IO/TIME output in a test environment for the actual deployed statement/procedure and identical representative parameters. Do not run DDL until existing indexes, underlying views, data types, selectivity and plans have been reviewed.
+6. Calculate measured speedup = baseline median / new median. Example: 2,000 ms to 20 ms = 100x. Report the observed numbers, not an estimate. Network and rendering overhead may prevent a 100x end-to-end gain even if a particular SQL plan improves 100x.
+
+| Endpoint / scenario | Baseline median ms | Candidate median ms | Logical reads before / after | Rows and values identical? |
+|---|---:|---:|---|---|
+| NORMAL default 10 rows | Pending | Pending | Pending | Pending |
+| NORMAL search / filters | Pending | Pending | Pending | Pending |
+| NORMAL page 2 / empty | Pending | Pending | Pending | Pending |
+| MRACS main | Pending | Pending | Pending | Pending |
+| QAT WIP | Pending | Pending | Pending | Pending |
+| Done Lots | Pending | Pending | Pending | Pending |
+| Shipping | Pending | Pending | Pending | Pending |
+| Shipping priority | Pending | Pending | Pending | Pending |
+| Summary / special devices / dropdowns | Pending | Pending | Pending | Pending |
+
+## Deployment gate
+
+After baseline capture, merge and sync; rebuild Release. Publish to staging using the existing protected profile. Verify identical responses and actual timings. Only then deploy the candidate to IIS using the normal backup procedure. Preserve Uploaded_Evidence, Output, App_Data and production configuration. Revert the PR if results differ. Proceed to SQL/index optimization after baseline data and plan review.
