@@ -269,8 +269,8 @@ namespace MRACS
 
                 // Updated By 13999: Export filtered MRANK records
                 string query = @"
-        SELECT *
-        FROM [QC_DB].[dbo].[MRACS_Data]
+        SELECT " + MracsExportColumns.OriginalData + @"
+        FROM [QC_DB].[dbo].[MRACS_Data] AS D
         WHERE status <> 'SHIPPING'
             AND lot_type = 'MRANK'
             AND (@pkgFilter = '' OR pkg = @pkgFilter)

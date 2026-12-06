@@ -254,7 +254,7 @@ namespace MRACS
             }
 
             const string sql = @"
-            SELECT D.*,
+            SELECT " + MracsExportColumns.OriginalData + @",
                    V.LOT_STATUS AS QAT_LOT_STATUS,
                    V.PNASHING AS QAT_PNASHING,
                    V.OSNG AS QAT_OSNG,
