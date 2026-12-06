@@ -18,6 +18,27 @@ MRACS is an ASP.NET Web Forms application (.NET Framework 4.7.2). Keep changes c
 
 Keep Web.config, Global.asax, project and package files in their current locations. Do not create empty architecture layers or move routes simply to reduce the number of root files.
 
+## Main-page JavaScript
+
+The former monolithic `index.js` is split into classic browser scripts in `MRACS/Processes/Index/`. They share the existing global state and are loaded in the order below, after the existing third-party scripts. Keep this order in `index.aspx`; do not add `async`, `defer` or `type="module"` to individual scripts. Register every new script as Content in `MRACS.csproj` so it is deployed.
+
+| File (load order) | Responsibility |
+| --- | --- |
+| `index.js` | Shared state, initial UI and priority/logout helpers |
+| `ui-helpers.js` | Charts, validation, PDF and dropdown helpers |
+| `page-events.js` | Document-ready initialization and event handlers |
+| `lot-details.js` | Lot lookup and flow status details |
+| `lot-form-events.js` | Evidence upload, QR scanning and form events |
+| `session.js` | Role permissions, priority action and login |
+| `lot-actions.js` | Add/edit operations and filter controls |
+| `exports.js` | Excel export functions |
+| `lot-tables.js` | MRANK and normal lot tables and edit form |
+| `status-tables.js` | QAT WIP, Done Lots and shipping tables |
+| `analysis-edit.js` | Quantity editing and analysis detail forms |
+| `analysis-save.js` | Evidence retrieval, analysis saves and DEKI update events |
+
+Debug the relevant file directly in browser DevTools. The main document-ready callback stays intact in `page-events.js` because its local helpers and event handlers share scope. This split preserves the original code and registration order; avoid moving individual handlers across scopes without tests.
+
 ## Cleanup rules
 
 - Use Git history instead of keeping old copies of source files.

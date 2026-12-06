@@ -215,6 +215,17 @@
     <Content Include="index.aspx" />
     <Content Include="Processes\Index\index.css" />
     <Content Include="Processes\Index\index.js" />
+    <Content Include="Processes\Index\ui-helpers.js" />
+    <Content Include="Processes\Index\page-events.js" />
+    <Content Include="Processes\Index\lot-details.js" />
+    <Content Include="Processes\Index\lot-form-events.js" />
+    <Content Include="Processes\Index\session.js" />
+    <Content Include="Processes\Index\lot-actions.js" />
+    <Content Include="Processes\Index\exports.js" />
+    <Content Include="Processes\Index\lot-tables.js" />
+    <Content Include="Processes\Index\status-tables.js" />
+    <Content Include="Processes\Index\analysis-edit.js" />
+    <Content Include="Processes\Index\analysis-save.js" />
     <Content Include="loadalldata_normal.aspx" />
     <Content Include="loadshipping.aspx" />
     <Content Include="loadalldata_done.aspx" />

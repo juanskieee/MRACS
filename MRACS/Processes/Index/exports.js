@@ -1,0 +1,283 @@
+    function downloadNormalFilteredExcel() {
+        //Added By 13999
+        //Added Login Verification
+        if (!fname && !lname) {
+            Swal.fire({
+            icon: "info",
+            title: "Uh-oh..",
+            text: "You need to login first to access this!"
+        });
+            return;
+        }
+
+        const lotType = $('#lottype-filter').val() || '';
+        const package = $('#package-filter').val() || '';
+        const device = $('#device-filter').val() || '';
+        const qrSearch = $('#txt_lotslipqr_search1').val() || '';
+        const startDate = $('#start-date').val() || '';
+        const endDate = $('#end-date').val() || '';
+
+        $.ajax({
+            type: "POST",
+            url: "loadalldata_normal.aspx/ExportToExcel",
+            data: JSON.stringify({
+                lotType: lotType,
+                package: package,
+                device: device,
+                qrSearch: qrSearch,
+                startDate: startDate,
+                endDate: endDate
+            }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                const filePath = response.d;
+                if (filePath) {
+                    window.location.href = filePath;
+                } else {
+                    Swal.fire({
+                        icon: "warning",
+                        title: "Export Failed",
+                        text: "No file was generated."
+                    });
+                }
+            },
+            error: function (xhr, status, error) {
+                Swal.fire({
+                    icon: "error",
+                    title: "Export Error",
+                    text: xhr.responseText || error
+                });
+            }
+        });
+    }
+
+
+    // Updated By 13999
+    // Added SweetAlert Date Range Selection For Excel Export
+    async function downloadFilteredExcel() {
+
+        // Added By 13999
+        // Verify user is logged in before allowing export
+        if (!fname && !lname) {
+            Swal.fire({
+                icon: "info",
+                title: "Uh-oh..",
+                text: "You need to login first to access this!"
+            });
+            return;
+        }
+
+        // Existing filter values from QAT page
+        // Updated By 13999: Included in export filtering
+        const pkg = $('#package-filter1').val();
+        const device = $('#device-filter1').val();
+        const location = $('#location-filter1').val();
+
+        // Updated By 13999
+        // Prompt user to select a date range before exporting
+        // This prevents exporting the entire MRACS_Data table,
+        // which may cause SQL timeout due to excessive records
+        const { value: dates } = await Swal.fire({
+            title: 'Select Export Date Range',
+            html: `
+                <div style="
+                    display:flex;
+                    flex-direction:column;
+                    align-items:flex-start;
+                    gap:8px;
+                    width:100%;
+                ">
+                    <label for="swal-start-date">
+                        Start Date
+                    </label>
+
+                    <input
+                        id="swal-start-date"
+                        type="date"
+                        class="swal2-input"
+                        style="margin:0;width:100%;"
+                    />
+
+                    <label for="swal-end-date">
+                        End Date
+                    </label>
+
+                    <input
+                        id="swal-end-date"
+                        type="date"
+                        class="swal2-input"
+                        style="margin:0;width:100%;"
+                    />
+                </div>
+            `,
+            focusConfirm: false,
+            showCancelButton: true,
+            confirmButtonText: 'Export',
+            preConfirm: () => {
+                const startDate = document.getElementById('swal-start-date').value;
+                const endDate = document.getElementById('swal-end-date').value;
+
+                if (!startDate || !endDate) {
+                    Swal.showValidationMessage(
+                        'Please select Start Date and End Date'
+                    );
+                    return false;
+                }
+
+                return { startDate, endDate };
+            }
+        });
+
+        // Updated By 13999
+        // User clicked Cancel
+        if (!dates)
+            return;
+
+        // Updated By 13999
+        // Display loading indicator while generating export file
+        Swal.fire({
+            title: 'Generating Export...',
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
+        $.ajax({
+
+            type: "POST",
+
+            // Updated By 13999
+            // Call server-side export method
+            url: "loadalldata.aspx/ExportFilteredToExcel",
+
+            // Updated By 13999
+            // Send page filters and user-selected date range
+            data: JSON.stringify({
+                pkgFilter: pkg,
+                deviceFilter: device,
+                locationFilter: location,
+                startDate: dates.startDate,
+                endDate: dates.endDate
+            }),
+
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+
+            success: function (response) {
+
+                // Updated By 13999
+                // Close loading dialog
+                Swal.close();
+
+                // Updated By 13999
+                // Export successfully generated
+                const fileUrl = response.d;
+
+                Swal.fire({
+                    icon: "success",
+                    title: "Export Complete",
+                    text: "Your file is ready."
+                });
+
+                // Updated By 13999
+                // Download file without opening a new browser tab
+                window.location.href = fileUrl;
+            },
+
+            error: function (xhr, status, error) {
+
+                // Updated By 13999
+                // Close loading dialog before displaying error
+                Swal.close();
+
+                // Updated By 13999
+                // Display server-side export errors
+                Swal.fire({
+                    icon: "error",
+                    title: "Download Failed",
+                    text: xhr.responseText || error
+                });
+            }
+        });
+    }
+
+    // Export all matching QAT WIP and Done Lots, not just the current table page.
+    async function downloadQatFilteredExcel() {
+        if (!fname && !lname) {
+            Swal.fire({
+                icon: "info",
+                title: "Uh-oh..",
+                text: "You need to login first to access this!"
+            });
+            return;
+        }
+
+        const location = getFloorFilter('#qat-floor-filter');
+        const { value: dates } = await Swal.fire({
+            title: 'Select Export Date Range',
+            html: `
+                <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;">
+                    <label for="qat-export-start-date">Start Date</label>
+                    <input id="qat-export-start-date" type="date" class="swal2-input" style="margin:0;width:100%;" />
+                    <label for="qat-export-end-date">End Date</label>
+                    <input id="qat-export-end-date" type="date" class="swal2-input" style="margin:0;width:100%;" />
+                </div>`,
+            focusConfirm: false,
+            showCancelButton: true,
+            confirmButtonText: 'Export',
+            preConfirm: () => {
+                const startDate = document.getElementById('qat-export-start-date').value;
+                const endDate = document.getElementById('qat-export-end-date').value;
+                if (!startDate || !endDate || startDate > endDate) {
+                    Swal.showValidationMessage('Please select a valid Start Date and End Date.');
+                    return false;
+                }
+                return { startDate, endDate };
+            }
+        });
+
+        if (!dates)
+            return;
+
+        Swal.fire({
+            title: 'Generating Export...',
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: () => Swal.showLoading()
+        });
+
+        $.ajax({
+            type: "POST",
+            url: "load_lotstatus.aspx/ExportQatToExcel",
+            data: JSON.stringify({
+                locationFilter: location,
+                startDate: dates.startDate,
+                endDate: dates.endDate
+            }),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (response) {
+                Swal.close();
+                Swal.fire({
+                    icon: "success",
+                    title: "Export Complete",
+                    text: "Your file is ready."
+                });
+                window.location.href = response.d;
+            },
+            error: function (xhr, status, error) {
+                Swal.close();
+                Swal.fire({
+                    icon: "error",
+                    title: "Download Failed",
+                    text: xhr.responseJSON?.Message || error || "Unable to generate the report."
+                });
+            }
+        });
+    }
+

@@ -1540,6 +1540,17 @@
         </div>
         <div>&nbsp;</div>
     </footer>
-    <script src="Processes/Index/index.js?v=20261206"></script>
+    <script src="Processes/Index/index.js?v=20261206b"></script>
+    <script src="Processes/Index/ui-helpers.js?v=20261206b"></script>
+    <script src="Processes/Index/page-events.js?v=20261206b"></script>
+    <script src="Processes/Index/lot-details.js?v=20261206b"></script>
+    <script src="Processes/Index/lot-form-events.js?v=20261206b"></script>
+    <script src="Processes/Index/session.js?v=20261206b"></script>
+    <script src="Processes/Index/lot-actions.js?v=20261206b"></script>
+    <script src="Processes/Index/exports.js?v=20261206b"></script>
+    <script src="Processes/Index/lot-tables.js?v=20261206b"></script>
+    <script src="Processes/Index/status-tables.js?v=20261206b"></script>
+    <script src="Processes/Index/analysis-edit.js?v=20261206b"></script>
+    <script src="Processes/Index/analysis-save.js?v=20261206b"></script>
 </body>
 </html>
