@@ -214,6 +214,8 @@
     <Content Include="Global.asax" />
     <Content Include="index.aspx" />
     <Content Include="Processes\Index\index.css" />
+    <Content Include="Processes\Index\layout.css" />
+    <Content Include="Processes\Index\components.css" />
     <Content Include="Processes\Index\index.js" />
     <Content Include="Processes\Index\ui-helpers.js" />
     <Content Include="Processes\Index\page-events.js" />

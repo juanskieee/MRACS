@@ -1,0 +1,176 @@
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+#tab_deki,
+#tab_addlot {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+#tab_deki > .row,
+#tab_addlot > .row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
+    align-items: stretch;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+#tab_deki .card,
+#tab_addlot .card {
+    border: 0;
+    border-radius: 6px;
+}
+
+#tab_deki > .row > .col:not(.mychart),
+#tab_addlot > .row > .col:not(.mychart) {
+    flex: 1 1 auto;
+    width: auto !important;
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+    overflow: hidden;
+}
+
+#tab_deki > .row > .col:not(.mychart) > .card,
+#tab_addlot > .row > .col:not(.mychart) > .card {
+    overflow: hidden;
+}
+
+#filter-container,
+#filter-container1 {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+#filter-container > select,
+#filter-container1 > select,
+#filter-container > input,
+#filter-container1 > input,
+#filter-container > .form-floating,
+#filter-container1 > .form-floating {
+    flex: 1 1 150px;
+    width: auto !important;
+    min-width: 140px;
+}
+
+#filter-container > div:last-child,
+#filter-container1 > div:last-child {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+#filter-container .btn,
+#filter-container1 .btn {
+    min-height: 40px;
+    white-space: normal;
+    min-width: 120px;
+}
+
+.status-filter-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 8px;
+}
+
+.status-filter-toolbar > .card {
+    margin: 0;
+}
+
+.floor-filter-control {
+    display: flex;
+    align-items: center;
+    flex: 0 0 220px;
+    width: 220px;
+    margin-left: auto;
+}
+
+.floor-filter-control .form-select {
+    width: 100%;
+}
+
+.dataTables_wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.dataTables_scroll,
+.dataTables_scrollHead,
+.dataTables_scrollBody {
+    max-width: 100%;
+}
+
+.dataTables_scrollBody {
+    overflow-x: auto !important;
+}
+
+.dataTables_scrollBody.single-row-result {
+    overflow-y: hidden !important;
+}
+
+table.dataTable {
+    width: 100% !important;
+}
+
+#mytbl4 {
+    min-width: 1500px;
+}
+
+.mychart {
+    flex: 0 0 420px;
+    width: 420px !important;
+    max-width: 420px;
+    min-width: 320px;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.mychart .card {
+    height: 100%;
+    min-height: 520px;
+    overflow: hidden;
+}
+
+#main,
+#main1 {
+    width: 100% !important;
+    height: 500px !important;
+    min-height: 420px;
+}
+
+@media (max-width: 1200px) {
+    #tab_deki > .row,
+    #tab_addlot > .row {
+        flex-wrap: wrap;
+    }
+
+    .mychart {
+        flex: 1 1 100%;
+        width: 100% !important;
+        max-width: none;
+    }
+
+    #filter-container > div:last-child,
+    #filter-container1 > div:last-child {
+        margin-left: 0;
+    }
+
+    .floor-filter-control {
+        align-self: flex-end;
+        flex-basis: 220px;
+        width: 220px;
+    }
+}
+
