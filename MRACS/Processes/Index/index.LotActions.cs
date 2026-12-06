@@ -27,10 +27,6 @@ namespace MRACS
 {
     public partial class index
     {
-        public class edit_qty_class
-        {
-            public string qty { get; set; }
-        }
 
         [WebMethod]
         public static List<edit_qty_class> edit_qty_func(string lotnumber, string keepsample, string status)

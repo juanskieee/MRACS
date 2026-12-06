@@ -330,6 +330,9 @@
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
     <Compile Include="Shared\StatusEvaluator.cs" />
+    <Compile Include="Models\DashboardAnalysisModels.cs" />
+    <Compile Include="Models\DashboardModels.cs" />
+    <Compile Include="Models\LoadModels.cs" />
     <Compile Include="test.aspx.cs">
       <DependentUpon>test.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
