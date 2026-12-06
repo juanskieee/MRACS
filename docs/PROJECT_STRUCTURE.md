@@ -130,6 +130,10 @@ The planned source restructuring is implemented through Phase 11. See [REGRESSIO
 
 The two standalone games (`test.aspx` and `test1.aspx`) and their code-behind/designer files are removed at the user's request, including their six project entries. The dashboard creator-credit footer remains visually unchanged; its former `btn-game` ID is renamed to `creator-credit`. Check any deployed-only `main_scripts.js` for obsolete game bindings. The nine legacy page aliases and one upload alias remain in place until runtime compatibility is verified. The original Phase 12 audit is a historical baseline, not a new audit of this change.
 
+## Phase 13: Root file organization
+
+Keep the `Global.asax` application directive at the application root. Its existing code-behind is now `Shared/Global.asax.cs`, with the same `MRACS.Global` type and unchanged method body. Update the directive and explicit Compile entry together. The unclassified `Book2 1 - Reworked.xlsx` workbook is retained byte-for-byte in `docs/reference/` outside the web application. It was not a project item, and indexed source searches found no reference; its actual business purpose and external/manual use remain unverified. It is not an active report template and has not been deleted. Verify external/manual file references before deploying this change. No application endpoints or runtime paths change in this phase.
+
 ## Cleanup rules
 
 - Use Git history instead of keeping old copies of source files.

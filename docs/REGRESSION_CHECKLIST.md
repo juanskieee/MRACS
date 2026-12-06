@@ -103,6 +103,10 @@ Check the deployed server and local environment before removing missing referenc
 
 The Phase 12 counts above describe the audited restructuring baseline before the requested removal of the two games. The six game project entries and files are intentionally removed. Rebuild and verify T02 and T22 on the new commit, including that neither game is published and the creator-credit footer still renders. If deploying over an existing site, explicitly retire old game files from the published site using the normal deployment procedure.
 
+## Phase 13: Root file organization
+
+Rebuild and launch the dashboard in IIS Express to confirm `Global.asax` loads the same compiled `MRACS.Global` application type. Confirm the archived workbook remains available to any manual users and no deployed workflow relies on its previous root URL. The two relocated files retain their original blob hashes; the Phase 12 counts remain historical. No endpoint compatibility aliases or runtime logs are changed in this phase.
+
 ## Record results
 
 - Tested commit:
