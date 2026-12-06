@@ -3,3 +3,9 @@ bin/
 obj/
 packages/
 node_modules/
+
+# Local/runtime data (never add new generated or uploaded files)
+/MRACS/Output/
+/MRACS/Uploaded_Evidence/
+/MRACS/UploadLogs.txt
+*.csproj.user
