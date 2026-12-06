@@ -67,6 +67,14 @@ The `MRACS.index` Web Forms page remains a single partial class. `index.aspx.cs`
 
 No SQL or save logic is rewritten by this split. The long analysis-save method remains intact to preserve its existing branching and error handling. All partial files are explicitly included as Compile items in MRACS.csproj.
 
+## Browser dependencies and deployment assets
+
+The main page loads Bootstrap 5.3.3 minified CSS and the bundled JavaScript once, and Font Awesome 6.5.1 minified CSS and JavaScript once. Keep both Font Awesome CSS and JS because the current markup uses icons and SVG replacement. Do not load unminified copies alongside minified copies. Keep the standalone Popper import for compatibility with deployment-only scripts until those are reviewed. Existing third-party files remain available for debugging and the standalone test pages.
+
+The favicon uses a relative URL so it resolves at the application root or under an IIS virtual directory. The favicon and all three runtime XLS templates used by GeneratePdf.aspx.cs are registered as Content in MRACS.csproj.
+
+Known deployment question: `main_scripts.js` is referenced in index.aspx but is not tracked in Git. `styles.css` is also referenced by the standalone test page but not tracked. Keep these references until their actual deployment usage can be verified. No changes to existing library versions, NuGet references, or runtime data.
+
 ## Cleanup rules
 
 - Use Git history instead of keeping old copies of source files.

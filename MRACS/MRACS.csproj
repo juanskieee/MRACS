@@ -129,6 +129,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="default.png" />
+    <Content Include="mracs_icon.ico" />
     <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-grid.css" />
     <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-grid.min.css" />
     <Content Include="downloaded_scripts\bootstrap-5.3.3-dist\css\bootstrap-grid.rtl.css" />
@@ -373,6 +374,8 @@
     </None>
     <Content Include="UploadHandler.ashx" />
     <Content Include="Templates\pnashi_template.xls" />
+    <Content Include="Templates\osng_template.xls" />
+    <Content Include="Templates\ft_template.xls" />
     <Content Include="Templates\PNASHTEMPLATE.xls" />
     <Content Include="Templates\MRACS Data Template.xlsx" />
     <Content Include="Templates\QAT XSD Data Template.xlsx" />
