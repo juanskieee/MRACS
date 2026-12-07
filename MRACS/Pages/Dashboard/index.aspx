@@ -260,6 +260,12 @@
                                                         <label for="txt_lotno">Lot Number</label>
                                                     </div>
                                                 </div>
+                                                <div class="col p-1 d-none" id="deki_dateupdated_container">
+                                                    <div class="form-floating">
+                                                        <output class="form-control bg-light text-nowrap" id="deki_dateupdated">N/A</output>
+                                                        <label for="deki_dateupdated">Date Updated</label>
+                                                    </div>
+                                                </div>
                                             </div>
                                             <div class="visually-hidden">
                                                 <input type="text" class="form-control data-input" id="txt_proccesedby" name="txt_proccesedby" placeholder="Lot slip QR here" />
@@ -655,10 +661,18 @@
                             <div class="pinashi_container">
                                 <div class="row">
                                     <div class="col-md-5">
-                                        <div class="p-1">
-                                            <div class="form-floating">
-                                                <input type="text" class="form-control data-input" id="txt_png_lotnumber" name="txt_png_lotnumber" readonly placeholder="ex. 123" value="0" />
-                                                <label for="txt_png_lotnumber">Lotnumber</label>
+                                        <div class="row g-0">
+                                            <div class="col-6 p-1">
+                                                <div class="form-floating">
+                                                    <input type="text" class="form-control data-input" id="txt_png_lotnumber" name="txt_png_lotnumber" readonly placeholder="ex. 123" value="0" />
+                                                    <label for="txt_png_lotnumber">Lotnumber</label>
+                                                </div>
+                                            </div>
+                                            <div class="col-6 p-1">
+                                                <div class="form-floating">
+                                                    <output class="form-control bg-light text-nowrap" id="analysis_dateupdated">N/A</output>
+                                                    <label for="analysis_dateupdated">Date Updated</label>
+                                                </div>
                                             </div>
                                         </div>
                                         <div id="pnash_deki_user">
