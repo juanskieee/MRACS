@@ -5,7 +5,7 @@
         var method;
 
         url = 'index.aspx/addlot';
-        data = JSON.stringify($("#frm_addlot").serializeJSON());
+        data = JSON.stringify($("#frm_addlot").find(":input").serializeJSON());
         method = 'POST';
 
         $.ajax({
@@ -70,7 +70,7 @@
         var method;
 
         url = 'index.aspx/update_addlot_func';
-        data = JSON.stringify($("#frm_addlot").serializeJSON());
+        data = JSON.stringify($("#frm_addlot").find(":input").serializeJSON());
         method = 'POST';
 
         $.ajax({
@@ -128,7 +128,7 @@
         var method;
 
         url = 'index.aspx/edit_lot_flow';
-        data = JSON.stringify($("#frm_editlot").serializeJSON());
+        data = JSON.stringify($("#frm_editlot").find(":input").serializeJSON());
         method = 'POST';
 
         $.ajax({

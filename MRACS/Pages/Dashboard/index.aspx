@@ -41,7 +41,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <form id="loginForm">
+                        <div id="loginForm">
                             <div class="form-group">
                                 <div class="form-floating">
                                     <input type="text" class="form-control" id="username" placeholder="ex. 12345" autocomplete="username" />
@@ -63,7 +63,7 @@
                             <input type="password" class="form-control" id="password" placeholder="Password"/>--%>
                             </div>
 
-                        </form>
+                        </div>
                     </div>
                     <div class="modal-footer" style="background-color: #26648E; color: white">
                         <button type="button" class="btn" style="background-color: #4F8FC0; color: white" data-bs-dismiss="modal"><i class="fa fa-close"></i>Close</button>
@@ -168,7 +168,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <form id="frm_addlot">
+                        <div id="frm_addlot">
                             <h1 class="fs-5">Lot info <span style="color: crimson; font-style: italic">(REQUIRED)</span></h1>
                             <br />
                             <div class="addlot_container">
@@ -184,12 +184,12 @@
                                                     <h6>TYPE OF LOT</h6>
                                                     <div id="txt_lot_type" class="radio-container">
                                                         <div>
-                                                            <input type="radio" id="lotType1" name="lotType" value="1">
+                                                            <input type="radio" id="lotType1" name="lotType" value="1" />
                                                             <label for="lotType1">NORMAL</label>
                                                         </div>
 
                                                         <div>
-                                                            <input type="radio" id="lotType2" name="lotType" value="2">
+                                                            <input type="radio" id="lotType2" name="lotType" value="2" />
                                                             <label for="lotType2">MRANK</label>
                                                         </div>
                                                     </div>
@@ -199,12 +199,12 @@
                                                     <h6>WITH FEEDBACK?</h6>
                                                     <div id="txt_fb" class="radio-container">
                                                         <div>
-                                                            <input type="radio" id="fb1" name="feedback" value="1">
+                                                            <input type="radio" id="fb1" name="feedback" value="1" />
                                                             <label for="fb1">NO</label>
                                                         </div>
 
                                                         <div>
-                                                            <input type="radio" id="fb2" name="feedback" value="2">
+                                                            <input type="radio" id="fb2" name="feedback" value="2" />
                                                             <label for="fb2">YES</label>
                                                         </div>
                                                     </div>
@@ -243,20 +243,20 @@
                                             <div class="row hstack">
                                                 <div class=" col p-1">
                                                     <div class="form-floating">
-                                                        <input type="text" class="form-control data-input" readonly id="txt_pkg" name="txt_pkg" placeholder="" />
+                                                        <input type="text" class="form-control data-input" readonly="readonly" id="txt_pkg" name="txt_pkg" placeholder="" />
                                                         <label for="txt_pkg">Package</label>
                                                     </div>
                                                 </div>
                                                 <div class=" col p-1">
                                                     <div class="form-floating">
-                                                        <input type="text" class="form-control data-input" readonly id="txt_device" name="txt_device" placeholder="" />
+                                                        <input type="text" class="form-control data-input" readonly="readonly" id="txt_device" name="txt_device" placeholder="" />
                                                         <label for="txt_device">Device</label>
                                                     </div>
                                                 </div>
 
                                                 <div class=" col p-1">
                                                     <div class="form-floating">
-                                                        <input type="text" class="form-control data-input" readonly id="txt_lotno" name="txt_lotno" placeholder="" />
+                                                        <input type="text" class="form-control data-input" readonly="readonly" id="txt_lotno" name="txt_lotno" placeholder="" />
                                                         <label for="txt_lotno">Lot Number</label>
                                                     </div>
                                                 </div>
@@ -519,8 +519,8 @@
 
                                 </div>
 
-                                <asp:FileUpload ID="fileInput28" multiple accept="image/*" runat="server" Style="display: none" />
-                                <asp:FileUpload ID="fileInput29" multiple accept="image/*" runat="server" Style="display: none" />
+                                <asp:FileUpload ID="fileInput28" AllowMultiple="true" accept="image/*" runat="server" Style="display: none" />
+                                <asp:FileUpload ID="fileInput29" AllowMultiple="true" accept="image/*" runat="server" Style="display: none" />
 
                                 <hr />
 
@@ -558,7 +558,7 @@
                                     <input type="text" class="form-control data-input" id="tp_m_checkbox_t" name="tp_m_checkbox_t" />
                                 </div>
                             </div>
-                        </form>
+                        </div>
                     </div>
                     <div class="container visually-hidden" id="required_forms">
                         <h1 class="fs-5">Select required forms <span style="color: crimson; font-style: italic"></span></h1>
@@ -657,14 +657,14 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <form id="frm_editpinashi">
+                        <div id="frm_editpinashi">
                             <div class="pinashi_container">
                                 <div class="row">
                                     <div class="col-md-5">
                                         <div class="row g-0">
                                             <div class="col-6 p-1">
                                                 <div class="form-floating">
-                                                    <input type="text" class="form-control data-input" id="txt_png_lotnumber" name="txt_png_lotnumber" readonly placeholder="ex. 123" value="0" />
+                                                    <input type="text" class="form-control data-input" id="txt_png_lotnumber" name="txt_png_lotnumber" readonly="readonly" placeholder="ex. 123" value="0" />
                                                     <label for="txt_png_lotnumber">Lotnumber</label>
                                                 </div>
                                             </div>
@@ -903,13 +903,13 @@
                                     </div>
                                 </div>
                             </div>
-                        </form>
-                        <asp:FileUpload ID="fileInput1" multiple accept="image/*" runat="server" Style="display: none" />
-                        <asp:FileUpload ID="fileInput2" multiple accept="image/*" runat="server" Style="display: none" />
-                        <asp:FileUpload ID="fileInput3" multiple accept="image/*" runat="server" Style="display: none" />
-                        <asp:FileUpload ID="fileInput4" multiple accept="image/*" runat="server" Style="display: none" />
-                        <asp:FileUpload ID="fileInput5" multiple accept="image/*" runat="server" Style="display: none" />
-                        <asp:FileUpload ID="fileInput6" multiple accept="image/*" runat="server" Style="display: none" />
+                        </div>
+                        <asp:FileUpload ID="fileInput1" AllowMultiple="true" accept="image/*" runat="server" Style="display: none" />
+                        <asp:FileUpload ID="fileInput2" AllowMultiple="true" accept="image/*" runat="server" Style="display: none" />
+                        <asp:FileUpload ID="fileInput3" AllowMultiple="true" accept="image/*" runat="server" Style="display: none" />
+                        <asp:FileUpload ID="fileInput4" AllowMultiple="true" accept="image/*" runat="server" Style="display: none" />
+                        <asp:FileUpload ID="fileInput5" AllowMultiple="true" accept="image/*" runat="server" Style="display: none" />
+                        <asp:FileUpload ID="fileInput6" AllowMultiple="true" accept="image/*" runat="server" Style="display: none" />
                     </div>
                     <div class="modal-footer" style="background-color: #26648E; color: white">
                         <button type="button" class="btn" style="background-color: #4F8FC0; color: white" data-bs-dismiss="modal" id="btn_close_pinashi">Close</button>
@@ -929,18 +929,18 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <form id="frm_editlot">
+                        <div id="frm_editlot">
                             <h1 class="fs-5">Lot info</h1>
                             <br />
                             <div class="addlot_container">
                                 <div class="vstack gap-3 align-content-center">
                                     <div class="hstack gap-3">
-                                        <%--<div class="p-1"><input type="text" class="form-control data-input" readonly id="txt_device" name="txt_device" placeholder="Device"/></div>--%>
+                                        <%--<div class="p-1"><input type="text" class="form-control data-input" readonly="readonly" id="txt_device" name="txt_device" placeholder="Device"/></div>--%>
                                     </div>
                                     <div class="hstack gap-3">
                                         <div class="p-1">
                                             <div class="form-floating position-relative">
-                                                <input type="text" class="form-control data-input" id="txt_lotno_edit" name="txt_lotno" placeholder="Use lot slip QCODE">
+                                                <input type="text" class="form-control data-input" id="txt_lotno_edit" name="txt_lotno" placeholder="Use lot slip QCODE" />
                                                 <label for="txt_lotno_edit">LotSlip or Chigiri QR</label>
                                                 <button type="button" id="clear-search1" class="btn btn-secondary position-absolute top-50 end-0 translate-middle-y" style="border: none; background: transparent; display: none; color: black"><i class="fa fa-xmark"></i></button>
                                             </div>
@@ -984,7 +984,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </form>
+                        </div>
                         <div class="container">
                             <h1 class="fs-5">Select required forms</h1>
                             <br />
@@ -1081,32 +1081,32 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <form id="frm_edit_qty">
+                        <div id="frm_edit_qty">
                             <h1 class="fs-5"></h1>
                             <br />
                             <div class="add_qty_container">
                                 <div class="vstack gap-3 align-content-center">
                                     <div class="hstack gap-3">
-                                        <%--<div class="p-1"><input type="text" class="form-control data-input" readonly id="txt_device" name="txt_device" placeholder="Device"/></div>--%>
+                                        <%--<div class="p-1"><input type="text" class="form-control data-input" readonly="readonly" id="txt_device" name="txt_device" placeholder="Device"/></div>--%>
                                     </div>
                                     <div class="hstack gap-3">
                                         <div class="p-1">
                                             <div class="form-floating">
-                                                <input type="text" class="form-control data-input" id="txt_lotno_qty" name="txt_lotno_qty" readonly placeholder="" maxlength="10" />
+                                                <input type="text" class="form-control data-input" id="txt_lotno_qty" name="txt_lotno_qty" readonly="readonly" placeholder="" maxlength="10" />
                                                 <label for="txt_lotno">Lot Number</label>
                                             </div>
                                         </div>
 
                                         <div class="p-1">
                                             <div class="form-floating">
-                                                <input type="text" class="form-control data-input" id="txt_keepsample_qty" name="txt_keepsample_qty" readonly placeholder="" />
+                                                <input type="text" class="form-control data-input" id="txt_keepsample_qty" name="txt_keepsample_qty" readonly="readonly" placeholder="" />
                                                 <label for="txt_keepsample_qty">Keep Sampling</label>
                                             </div>
                                         </div>
 
                                         <div class="p-1">
                                             <div class="form-floating">
-                                                <input type="text" class="form-control data-input" id="txt_status_qty" name="txt_status_qty" readonly placeholder="" />
+                                                <input type="text" class="form-control data-input" id="txt_status_qty" name="txt_status_qty" readonly="readonly" placeholder="" />
                                                 <label for="txt_status_qty">Flow</label>
                                             </div>
                                         </div>
@@ -1121,7 +1121,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </form>
+                        </div>
                     </div>
                     <div class="modal-footer" style="background-color: #26648E; color: white">
                         <button type="button" class="btn" style="background-color: #4F8FC0; color: white" data-bs-dismiss="modal" id="btn_close_qty">Close</button>
@@ -1240,7 +1240,7 @@
 
         <div class="d-flex justify-content-end p-2">
             <div class="form-check form-switch" id="chartSwitchContainer"> <!-- Id Added By 13999 To Hide Chart Switch Button On Pages It Wasn't Needed-->
-                <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault">
+                <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckDefault" />
                 <label class="form-check-label" for="flexSwitchCheckDefault"><b><i class="fa fa-chart-pie"></i>Chart</b> &nbsp;&nbsp;&nbsp;&nbsp;</label>
             </div>
         </div>
@@ -1272,7 +1272,7 @@
                                 </select>
                                 &nbsp;&nbsp;
                                 <div class="form-floating position-relative w-25">
-                                    <input type="text" class="form-control data-input" id="txt_lotslipqr_search1" name="txt_lotslipqr_search1" placeholder="Use lot slip QCODE">
+                                    <input type="text" class="form-control data-input" id="txt_lotslipqr_search1" name="txt_lotslipqr_search1" placeholder="Use lot slip QCODE" />
                                     <label for="txt_lotslipqr_search1">LotSlip or Chigiri QR</label>
                                     <button type="button" id="clear-search2" class="btn btn-secondary position-absolute top-50 end-0 translate-middle-y" style="border: none; background: transparent; display: none; color: black"><i class="fa fa-xmark"></i></button>
                                 </div>
@@ -1281,7 +1281,7 @@
                                 &nbsp;&nbsp;
                                 <input type="datetime-local" class="form-control w-25" id="end-date" />
                                 <div>
-                                    <button onclick="downloadNormalFilteredExcel()" class="btn btn-success">
+                                    <button type="button" onclick="downloadNormalFilteredExcel()" class="btn btn-success">
                                         <i class="fa fa-download"></i>Export to Excel
                                     </button>
                                 </div>
@@ -1324,7 +1324,7 @@
                                 </select>
                                 &nbsp;&nbsp;
                                 <div class="form-floating position-relative w-25">
-                                    <input type="text" class="form-control data-input" id="txt_lotslipqr_search" name="txt_lotslipqr_search" placeholder="Use lot slip QCODE">
+                                    <input type="text" class="form-control data-input" id="txt_lotslipqr_search" name="txt_lotslipqr_search" placeholder="Use lot slip QCODE" />
                                     <label for="txt_lotslipqr_search">LotSlip or Chigiri QR</label>
                                     <button type="button" id="clear-search" class="btn btn-secondary position-absolute top-50 end-0 translate-middle-y" style="border: none; background: transparent; display: none; color: black"><i class="fa fa-xmark"></i></button>
                                 </div>
@@ -1332,7 +1332,7 @@
                                     <i class="fa fa-filter-circle-xmark"></i> Clear Filters
                                 </button>
                                 <div>
-                                    <button onclick="downloadFilteredExcel()" class="btn btn-success">
+                                    <button type="button" onclick="downloadFilteredExcel()" class="btn btn-success">
                                         <i class="fa fa-download"></i>Export to Excel
                                     </button>
                                 </div>
@@ -1530,7 +1530,7 @@
     <footer style="text-align: center">
 
         <div class="button-container">
-            <button class="brutalist-button openai button-1" id="creator-credit">
+            <button type="button" class="brutalist-button openai button-1" id="creator-credit">
                 <div class="openai-logo">
                     <svg height="32" id="svg4152" class="openai-icon" version="1.1" viewBox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:svg="http://www.w3.org/2000/svg">
                         <defs id="defs4154" />
@@ -1553,13 +1553,13 @@
     <script src="../../Scripts/Index/ui-helpers.js?v=20261206d"></script>
     <script src="../../Scripts/Index/page-events.js?v=20261206e"></script>
     <script src="../../Scripts/Index/lot-details.js?v=20261206e"></script>
-    <script src="../../Scripts/Index/lot-form-events.js?v=20261206f"></script>
+    <script src="../../Scripts/Index/lot-form-events.js?v=20261207b"></script>
     <script src="../../Scripts/Index/session.js?v=20261206d"></script>
-    <script src="../../Scripts/Index/lot-actions.js?v=20261207a"></script>
+    <script src="../../Scripts/Index/lot-actions.js?v=20261207b"></script>
     <script src="../../Scripts/Index/exports.js?v=20261206d"></script>
     <script src="../../Scripts/Index/lot-tables.js?v=20261206e"></script>
     <script src="../../Scripts/Index/status-tables.js?v=20261206d"></script>
     <script src="../../Scripts/Index/analysis-edit.js?v=20261206d"></script>
-    <script src="../../Scripts/Index/analysis-save.js?v=20261206d"></script>
+    <script src="../../Scripts/Index/analysis-save.js?v=20261207b"></script>
 </body>
 </html>

@@ -236,7 +236,8 @@
         //get_lot_status_DONE();
     });
 
-    $('#frm_addlot').on('submit', function (event) {
+    // MRACS uses AJAX for every save; never submit the outer Web Forms form.
+    $('#form1').on('submit', function (event) {
         event.preventDefault();
         event.stopImmediatePropagation();
         return false;
