@@ -15,6 +15,16 @@ namespace MRACS
             string dashboard = "~/Pages/Dashboard/index.aspx";
             bool isGetOrHead = Request.HttpMethod == "GET" || Request.HttpMethod == "HEAD";
 
+            // Time only filter requests, including ASP.NET response serialization and pipeline work.
+            string method = Request.PathInfo.ToLowerInvariant();
+            if (Request.HttpMethod == "POST" &&
+                (path == "~/loadalldata.aspx" || path == "~/pages/loads/loadalldata.aspx") &&
+                (method == "/getfilters" || method == "/getpackages" ||
+                 method == "/getdevices" || method == "/getlocations"))
+            {
+                Context.Items["MRACS.FilterRequestTimer"] = System.Diagnostics.Stopwatch.StartNew();
+            }
+
             // Redirect the home page to its real URL so relative scripts and assets resolve.
             if ((path == "~/" || path == "~" || path == "~/index.aspx") &&
                 isGetOrHead && string.IsNullOrEmpty(Request.PathInfo))
@@ -69,5 +79,21 @@ namespace MRACS
 
             Context.RewritePath(VirtualPathUtility.ToAbsolute(target), Request.PathInfo, query, true);
         }
+        protected void Application_EndRequest(object sender, EventArgs e)
+        {
+            var timer = Context.Items["MRACS.FilterRequestTimer"] as System.Diagnostics.Stopwatch;
+            if (timer == null)
+                return;
+
+            string timing = "request;dur=" + timer.Elapsed.TotalMilliseconds.ToString("0.###",
+                System.Globalization.CultureInfo.InvariantCulture);
+            // Some handlers may already have sent their headers; never modify them afterwards.
+            if (!Response.HeadersWritten)
+                Response.AppendHeader("Server-Timing", timing);
+
+            System.Diagnostics.Trace.TraceInformation("MRACS filter request: {0}; HTTP {1}",
+                timing, Response.StatusCode);
+        }
+
     }
 }
