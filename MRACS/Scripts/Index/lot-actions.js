@@ -224,51 +224,41 @@
 
     var table1;
     function loadFilters() {
-        // Load Packages
-        $.ajax({
-            type: "POST",
-            url: "../Loads/loadalldata.aspx/GetPackages",
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            success: function (response) {
-                const packages = JSON.parse(response.d);
-                $('#package-filter1').empty().append('<option value="">All Packages</option>');
-                packages.forEach(pkg => {
-                    $('#package-filter1').append(`<option value="${pkg}">${pkg}</option>`);
-                });
-            }
-        });
+        const started = performance.now();
 
-        // Load Devices
         $.ajax({
             type: "POST",
-            url: "../Loads/loadalldata.aspx/GetDevices",
+            url: "../Loads/loadalldata.aspx/GetFilters",
             contentType: "application/json; charset=utf-8",
             dataType: "json",
-            success: function (response) {
-                const devices = JSON.parse(response.d);
-                $('#device-filter1').empty().append('<option value="">All Devices</option>');
-                devices.forEach(device => {
-                    $('#device-filter1').append(`<option value="${device}">${device}</option>`);
-                });
-            }
-        });
+            success: function (response, status, xhr) {
+                const parseStart = performance.now();
+                const filters = JSON.parse(response.d);
+                const parseMs = performance.now() - parseStart;
+                const renderStart = performance.now();
 
-        // Load Locations
-        $.ajax({
-            type: "POST",
-            url: "../Loads/loadalldata.aspx/GetLocations",
-            contentType: "application/json; charset=utf-8",
-            dataType: "json",
-            success: function (response) {
-                const locations = JSON.parse(response.d);
-                $('#location-filter1').empty().append('<option value="">All Locations</option>');
-                locations.forEach(location => {
-                    $('#location-filter1').append($('<option>', { value: location, text: location }));
+                // Use DOM serialization to safely escape values, then replace each select once.
+                function optionsHtml(values, allLabel) {
+                    const options = [new Option(allLabel, "").outerHTML];
+                    values.forEach(value => options.push(new Option(value, value).outerHTML));
+                    return options.join("");
+                }
+
+                $('#package-filter1').html(optionsHtml(filters.Packages, "All Packages"));
+                $('#device-filter1').html(optionsHtml(filters.Devices, "All Devices"));
+                $('#location-filter1').html(optionsHtml(filters.Locations, "All Locations"));
+
+                console.info("MRACS filters", {
+                    serverTiming: xhr.getResponseHeader("Server-Timing"),
+                    parseMs: Number(parseMs.toFixed(2)),
+                    renderMs: Number((performance.now() - renderStart).toFixed(2)),
+                    totalMs: Number((performance.now() - started).toFixed(2))
                 });
+            },
+            error: function (xhr) {
+                console.error("MRACS filter loading failed. Reload the page to retry. HTTP " + xhr.status);
             }
         });
-        
     }
     // Added By 13999
     // Added Clear Filters For Easy UX With Login Verification

@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Linq;
 using System.Web;
 using System.Web.Services;
@@ -114,76 +115,113 @@ namespace MRACS
             }
         }
 
+        // Keep the old endpoints for compatibility and like-for-like timing comparisons.
         [WebMethod]
         public static string GetPackages()
         {
-            var packages = new List<string>();
-
-            using (SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring))
-            using (SqlCommand cmd = new SqlCommand(
-                "SELECT pkg FROM [QC_DB].[dbo].[MRACS_pkg_tbl] WITH (NOLOCK) WHERE pkg IS NOT NULL GROUP BY pkg ORDER BY pkg", con))
-            {
-                con.Open();
-
-                using (SqlDataReader reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        if (reader["pkg"] != DBNull.Value)
-                            packages.Add((string)reader["pkg"]); // ✅ faster than ToString()
-                    }
-                }
-            }
-
-            return JsonConvert.SerializeObject(packages);
+            return GetSingleFilter("packages",
+                "SELECT pkg FROM [QC_DB].[dbo].[MRACS_pkg_tbl] WITH (NOLOCK) WHERE pkg IS NOT NULL GROUP BY pkg ORDER BY pkg");
         }
 
         [WebMethod]
         public static string GetDevices()
         {
-            var devices = new List<string>();
-
-            using (SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring))
-            using (SqlCommand cmd = new SqlCommand(
-                @"SELECT device 
-          FROM dbo.MRACS_data WITH (NOLOCK) 
-          WHERE device IS NOT NULL 
-          GROUP BY device 
-          ORDER BY device", con))
-            {
-                con.Open();
-
-                using (SqlDataReader reader = cmd.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        devices.Add(reader.GetString(0)); // ✅ fastest access
-                    }
-                }
-            }
-
-            return JsonConvert.SerializeObject(devices);
+            return GetSingleFilter("devices",
+                "SELECT device FROM dbo.MRACS_data WITH (NOLOCK) WHERE device IS NOT NULL GROUP BY device ORDER BY device");
         }
 
         [WebMethod]
         public static string GetLocations()
         {
-            List<string> locations = new List<string>();
+            return GetSingleFilter("locations",
+                "SELECT DISTINCT floor FROM [QC_DB].[dbo].[MRACS_pkg_tbl] WHERE floor IS NOT NULL ORDER BY floor");
+        }
 
-            using (SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring))
+        [WebMethod]
+        public static string GetFilters()
+        {
+            var total = Stopwatch.StartNew();
+            var timings = new List<string>();
+
+            List<string> packages, devices, locations;
+            using (var connection = new SqlConnection(Properties.Settings.Default.connectionstring))
             {
-                con.Open();
-                string query = "SELECT DISTINCT floor FROM [QC_DB].[dbo].[MRACS_pkg_tbl] WHERE floor IS NOT NULL ORDER BY floor";
-                SqlCommand cmd = new SqlCommand(query, con);
-                SqlDataReader reader = cmd.ExecuteReader();
+                var timer = Stopwatch.StartNew();
+                connection.Open();
+                AddFilterTiming(timings, "connection", timer);
 
+                // Same sources, null filtering, ordering and NOLOCK behavior as the original endpoints.
+                packages = ReadFilterValues(connection,
+                    "SELECT DISTINCT pkg FROM [QC_DB].[dbo].[MRACS_pkg_tbl] WITH (NOLOCK) WHERE pkg IS NOT NULL ORDER BY pkg",
+                    "packages", timings);
+                devices = ReadFilterValues(connection,
+                    "SELECT DISTINCT device FROM dbo.MRACS_data WITH (NOLOCK) WHERE device IS NOT NULL ORDER BY device",
+                    "devices", timings);
+                locations = ReadFilterValues(connection,
+                    "SELECT DISTINCT floor FROM [QC_DB].[dbo].[MRACS_pkg_tbl] WHERE floor IS NOT NULL ORDER BY floor",
+                    "locations", timings);
+
+            }
+
+            return SerializeFilters(new { Packages = packages, Devices = devices, Locations = locations },
+                timings, total, "GetFilters");
+        }
+
+        private static string GetSingleFilter(string name, string query)
+        {
+            var total = Stopwatch.StartNew();
+            var timings = new List<string>();
+            List<string> values;
+
+            using (var connection = new SqlConnection(Properties.Settings.Default.connectionstring))
+            {
+                var timer = Stopwatch.StartNew();
+                connection.Open();
+                AddFilterTiming(timings, "connection", timer);
+                values = ReadFilterValues(connection, query, name, timings);
+            }
+
+            return SerializeFilters(values, timings, total, name);
+        }
+
+        private static List<string> ReadFilterValues(SqlConnection connection, string query,
+            string name, List<string> timings)
+        {
+            var values = new List<string>();
+            var timer = Stopwatch.StartNew();
+            using (var command = new SqlCommand(query, connection))
+            using (var reader = command.ExecuteReader())
+            {
                 while (reader.Read())
                 {
-                    locations.Add(reader["floor"].ToString());
+                    if (!reader.IsDBNull(0))
+                        values.Add(name == "locations" ? reader.GetValue(0).ToString() : reader.GetString(0));
                 }
             }
 
-            return JsonConvert.SerializeObject(locations);
+            // Include reading/materializing the result, not just ExecuteReader().
+            AddFilterTiming(timings, name, timer);
+            return values;
+        }
+
+        private static void AddFilterTiming(List<string> timings, string name, Stopwatch timer)
+        {
+            timings.Add(name + ";dur=" + timer.Elapsed.TotalMilliseconds.ToString("0.###",
+                System.Globalization.CultureInfo.InvariantCulture));
+        }
+
+        private static string SerializeFilters(object data, List<string> timings, Stopwatch total, string endpoint)
+        {
+            var timer = Stopwatch.StartNew();
+            string json = JsonConvert.SerializeObject(data);
+            AddFilterTiming(timings, "json", timer);
+            AddFilterTiming(timings, "method", total);
+
+            // ASP.NET serializes the outer d wrapper after this method returns.
+            string timing = string.Join(", ", timings);
+            HttpContext.Current.Response.AppendHeader("Server-Timing", timing);
+            System.Diagnostics.Trace.TraceInformation("MRACS filter {0}: {1}", endpoint, timing);
+            return json;
         }
 
         // Updated By 13999: Export using Excel template
