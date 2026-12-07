@@ -234,6 +234,7 @@
         }
         else {
 
+            $('#analysis_dateupdated').text('N/A');
             $.ajax({
                 url: 'index.aspx/get_pnashi_data',
                 type: 'POST',
@@ -264,6 +265,7 @@
                     $('#txt_png_xray_n').val(data.d[0].png_xray_n);
 
                     $('#txt_png_lotnumber').val(data.d[0].lotnumber);
+                    $('#analysis_dateupdated').text(data.d[0].dateupdated || 'N/A');
 
                     $('#txt_png_analysisby').val(empno);
 
@@ -315,6 +317,7 @@
         }
         else {
 
+            $('#analysis_dateupdated').text('N/A');
             $.ajax({
                 url: 'index.aspx/get_ong_data',
                 type: 'POST',
@@ -348,6 +351,7 @@
                     $('#txt_png_xray_n').val(data.d[0].ong_xray_n);
 
                     $('#txt_png_lotnumber').val(data.d[0].lotnumber);
+                    $('#analysis_dateupdated').text(data.d[0].dateupdated || 'N/A');
 
                     $('#txt_png_analysisby').val(empno);
 
@@ -405,6 +409,7 @@
         }
         else {
 
+            $('#analysis_dateupdated').text('N/A');
             $.ajax({
                 url: 'index.aspx/get_ft_a1_data',
                 type: 'POST',
@@ -430,6 +435,7 @@
 
 
                     $('#txt_png_lotnumber').val(data.d[0].lotnumber);
+                    $('#analysis_dateupdated').text(data.d[0].dateupdated || 'N/A');
 
                     $('#txt_png_analysisby').val(empno);
 
@@ -481,6 +487,7 @@
             });
         }
         else {
+            $('#analysis_dateupdated').text('N/A');
             $.ajax({
                 url: 'index.aspx/get_ft_a2_data',
                 type: 'POST',
@@ -501,6 +508,7 @@
                     $('#txt_png_v_pn').val(data.d[0].ft_a2_v_pn);
                     $('#txt_png_v_n').val(data.d[0].ft_a2_v_n);
                     $('#txt_png_lotnumber').val(data.d[0].lotnumber);
+                    $('#analysis_dateupdated').text(data.d[0].dateupdated || 'N/A');
                     $('#txt_png_analysisby').val(empno);
                     $('#txt_png_updated_by').val(empno);
 
@@ -548,6 +556,7 @@
             });
         }
         else {
+            $('#analysis_dateupdated').text('N/A');
             $.ajax({
                 url: 'index.aspx/get_ft_a3_data',
                 type: 'POST',
@@ -568,6 +577,7 @@
                     $('#txt_png_v_pn').val(data.d[0].ft_a3_v_pn);
                     $('#txt_png_v_n').val(data.d[0].ft_a3_v_n);
                     $('#txt_png_lotnumber').val(data.d[0].lotnumber);
+                    $('#analysis_dateupdated').text(data.d[0].dateupdated || 'N/A');
                     $('#txt_png_analysisby').val(empno);
                     $('#txt_png_updated_by').val(empno);
 
@@ -617,6 +627,7 @@
             });
         }
         else {
+            $('#analysis_dateupdated').text('N/A');
             $.ajax({
                 url: 'index.aspx/get_ft_a4_data',
                 type: 'POST',
@@ -637,6 +648,7 @@
                     $('#txt_png_v_pn').val(data.d[0].ft_a4_v_pn);
                     $('#txt_png_v_n').val(data.d[0].ft_a4_v_n);
                     $('#txt_png_lotnumber').val(data.d[0].lotnumber);
+                    $('#analysis_dateupdated').text(data.d[0].dateupdated || 'N/A');
                     $('#txt_png_analysisby').val(empno);
                     $('#txt_png_updated_by').val(empno);
 
@@ -688,6 +700,7 @@
             });
         }
         else {
+            $('#analysis_dateupdated').text('N/A');
             $.ajax({
                 url: 'index.aspx/get_ft_a5_data',
                 type: 'POST',
@@ -708,6 +721,7 @@
                     $('#txt_png_v_pn').val(data.d[0].ft_a5_v_pn);
                     $('#txt_png_v_n').val(data.d[0].ft_a5_v_n);
                     $('#txt_png_lotnumber').val(data.d[0].lotnumber);
+                    $('#analysis_dateupdated').text(data.d[0].dateupdated || 'N/A');
                     $('#txt_png_analysisby').val(empno);
                     $('#txt_png_updated_by').val(empno);
 
@@ -758,6 +772,7 @@
             });
         }
         else {
+            $('#analysis_dateupdated').text('N/A');
             $.ajax({
                 url: 'index.aspx/get_tp_data',
                 type: 'POST',
@@ -777,6 +792,7 @@
                     $('#txt_png_v_pn').val(data.d[0].tp_v_pn);
                     $('#txt_png_v_n').val(data.d[0].tp_v_n);
                     $('#txt_png_lotnumber').val(data.d[0].lotnumber);
+                    $('#analysis_dateupdated').text(data.d[0].dateupdated || 'N/A');
                     $('#txt_png_analysisby').val(empno);
                     $('#txt_png_updated_by').val(empno);
 
@@ -826,6 +842,7 @@
             });
         }
         else {
+            $('#analysis_dateupdated').text('N/A');
             $.ajax({
                 url: 'index.aspx/get_tp1_data',
                 type: 'POST',
@@ -842,6 +859,7 @@
                     $('#txt_png_v_pn').val(data.d[0].tp_v_pn1);
                     $('#txt_png_v_n').val(data.d[0].tp_v_n1);
                     $('#txt_png_lotnumber').val(data.d[0].lotnumber);
+                    $('#analysis_dateupdated').text(data.d[0].dateupdated || 'N/A');
                     $('#txt_png_analysisby').val(empno);
                     $('#txt_png_updated_by').val(empno);
 
@@ -892,6 +910,7 @@
             });
         }
         else {
+            $('#analysis_dateupdated').text('N/A');
             $.ajax({
                 url: 'index.aspx/get_tpm_data',
                 type: 'POST',
@@ -908,6 +927,7 @@
                     $('#txt_png_v_pn').val(data.d[0].tpm_v_pn);
                     $('#txt_png_v_n').val(data.d[0].tpm_v_n);
                     $('#txt_png_lotnumber').val(data.d[0].lotnumber);
+                    $('#analysis_dateupdated').text(data.d[0].dateupdated || 'N/A');
                     $('#txt_png_analysisby').val(empno);
                     $('#txt_png_updated_by').val(empno);
 
