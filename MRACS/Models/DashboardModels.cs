@@ -61,7 +61,8 @@ namespace MRACS
             public string DekiRemarks   { get; set; }
             public string DekiRankMode  { get; set; }
             public int DekiRecordedBy   { get; set; }
-            public DateTime DekiTimeRecorded { get; set; }
+            public DateTime? DekiTimeRecorded { get; set; }
+            public string DateUpdated { get; set; }
             public string DekiFb        { get; set; }
             public string DekiIssued    { get; set; }
             public string DekiTrs       { get; set; }
