@@ -177,7 +177,7 @@
     });
     function update_pnashi_data() {
         var url = 'index.aspx/update_pnashi_data';
-        var data = JSON.stringify($("#frm_editpinashi").serializeJSON());
+        var data = JSON.stringify($("#frm_editpinashi").find(":input").serializeJSON());
         var method = 'POST';
 
         $.ajax({
