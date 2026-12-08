@@ -345,6 +345,26 @@ namespace MRACS
                         cmd.ExecuteReader())
                     {
                         int columnCount = reader.FieldCount;
+                        const int TemplateColumnCount = 226;
+                        if (columnCount != 216 && columnCount != TemplateColumnCount)
+                            throw new InvalidOperationException("MRACS export column count does not match the template.");
+
+                        // Map SQL names to the formatted Excel headers once, before reading rows.
+                        var templateColumns = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+                        for (int col = 0; col < TemplateColumnCount; col++)
+                        {
+                            string header = Convert.ToString(worksheet.Cells[HeaderRow, col].Value);
+                            templateColumns.Add(header.Replace(" ", "").Replace("_", ""), col);
+                        }
+
+                        var exportColumns = new int[columnCount];
+                        for (int col = 0; col < columnCount; col++)
+                        {
+                            string name = reader.GetName(col);
+                            if (!templateColumns.TryGetValue(name.Replace("_", "").Replace(" ", ""), out exportColumns[col]))
+                                throw new InvalidOperationException("MRACS export column missing from template: " + name);
+                        }
+
                         var values = new object[columnCount];
 
                         // Read one row at a time without buffering the entire report.
@@ -360,7 +380,7 @@ namespace MRACS
                                 if (values[col] == DBNull.Value)
                                     continue;
 
-                                row.Cells[col].Value = values[col];
+                                row.Cells[exportColumns[col]].Value = values[col];
                             }
 
                             currentRow++;
@@ -377,7 +397,7 @@ namespace MRACS
                                 HeaderRow,
                                 0,
                                 lastRow,
-                                columnCount - 1);
+                                TemplateColumnCount - 1);
 
                         range.Filter();
 
@@ -386,7 +406,7 @@ namespace MRACS
                         if (currentRow > DataStartRow)
                         {
                             var dataRange = worksheet.Cells.GetSubrangeAbsolute(
-                                DataStartRow, 0, currentRow - 1, columnCount - 1);
+                                DataStartRow, 0, currentRow - 1, TemplateColumnCount - 1);
 
                             worksheet.ConditionalFormatting
                                 .AddFormula(dataRange.Name, "MOD(ROW(),2)=0")
