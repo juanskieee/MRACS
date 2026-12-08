@@ -260,12 +260,6 @@
                                                         <label for="txt_lotno">Lot Number</label>
                                                     </div>
                                                 </div>
-                                                <div class="col p-1 d-none" id="deki_dateupdated_container">
-                                                    <div class="form-floating">
-                                                        <output class="form-control bg-light text-nowrap" id="deki_dateupdated">N/A</output>
-                                                        <label for="deki_dateupdated">Date Updated</label>
-                                                    </div>
-                                                </div>
                                             </div>
                                             <div class="visually-hidden">
                                                 <input type="text" class="form-control data-input" id="txt_proccesedby" name="txt_proccesedby" placeholder="Lot slip QR here" />
@@ -661,18 +655,10 @@
                             <div class="pinashi_container">
                                 <div class="row">
                                     <div class="col-md-5">
-                                        <div class="row g-0">
-                                            <div class="col-6 p-1">
-                                                <div class="form-floating">
-                                                    <input type="text" class="form-control data-input" id="txt_png_lotnumber" name="txt_png_lotnumber" readonly="readonly" placeholder="ex. 123" value="0" />
-                                                    <label for="txt_png_lotnumber">Lotnumber</label>
-                                                </div>
-                                            </div>
-                                            <div class="col-6 p-1">
-                                                <div class="form-floating">
-                                                    <output class="form-control bg-light text-nowrap" id="analysis_dateupdated">N/A</output>
-                                                    <label for="analysis_dateupdated">Date Updated</label>
-                                                </div>
+                                        <div class="p-1">
+                                            <div class="form-floating">
+                                                <input type="text" class="form-control data-input" id="txt_png_lotnumber" name="txt_png_lotnumber" readonly="readonly" placeholder="ex. 123" value="0" />
+                                                <label for="txt_png_lotnumber">Lotnumber</label>
                                             </div>
                                         </div>
                                         <div id="pnash_deki_user">
@@ -1552,14 +1538,14 @@
     <script src="../../Scripts/Index/index.js?v=20261206d"></script>
     <script src="../../Scripts/Index/ui-helpers.js?v=20261206d"></script>
     <script src="../../Scripts/Index/page-events.js?v=20261208a"></script>
-    <script src="../../Scripts/Index/lot-details.js?v=20261206e"></script>
-    <script src="../../Scripts/Index/lot-form-events.js?v=20261208a"></script>
+    <script src="../../Scripts/Index/lot-details.js?v=20261208b"></script>
+    <script src="../../Scripts/Index/lot-form-events.js?v=20261208b"></script>
     <script src="../../Scripts/Index/session.js?v=20261206d"></script>
     <script src="../../Scripts/Index/lot-actions.js?v=20261207b"></script>
     <script src="../../Scripts/Index/exports.js?v=20261206d"></script>
     <script src="../../Scripts/Index/lot-tables.js?v=20261208a"></script>
     <script src="../../Scripts/Index/status-tables.js?v=20261206d"></script>
-    <script src="../../Scripts/Index/analysis-edit.js?v=20261206d"></script>
+    <script src="../../Scripts/Index/analysis-edit.js?v=20261208b"></script>
     <script src="../../Scripts/Index/analysis-save.js?v=20261207b"></script>
 </body>
 </html>

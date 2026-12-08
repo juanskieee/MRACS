@@ -5,7 +5,6 @@ namespace MRACS
         public class get_pinashi_detais
         {
             public string lotnumber         { get; set; }
-            public string dateupdated { get; set; }
             public string png_actqty        { get; set; }
             public string png_v_pn          { get; set; }
             public string png_v_n           { get; set; }
@@ -30,7 +29,6 @@ namespace MRACS
         public class get_osng_detais
         {
            public string lotnumber      { get; set; }
-            public string dateupdated { get; set; }
            public string ong_actqty     { get; set; }
            public string ong_v_pn       { get; set; }
            public string ong_v_n        { get; set; }
@@ -55,7 +53,6 @@ namespace MRACS
         public class get_fa_a1_detais
         {
            public string lotnumber          { get; set; }
-            public string dateupdated { get; set; }
            public string ft_a1_actqty       { get; set; }
            public string ft_a1_v_pn         { get; set; }
            public string ft_a1_v_n          { get; set; }
@@ -78,7 +75,6 @@ namespace MRACS
         public class get_ft_a2_detais
         {
            public string lotnumber          { get; set; }
-            public string dateupdated { get; set; }
            public string ft_a2_actqty       { get; set; }
            public string ft_a2_v_pn         { get; set; }
            public string ft_a2_v_n          { get; set; }
@@ -101,7 +97,6 @@ namespace MRACS
         public class get_ft_a3_detais
         {
             public string lotnumber         { get; set; }
-            public string dateupdated { get; set; }
             public string ft_a3_actqty      { get; set; }
             public string ft_a3_v_pn        { get; set; }
             public string ft_a3_v_n         { get; set; }
@@ -124,7 +119,6 @@ namespace MRACS
         public class get_ft_a4_detais
         {
             public string lotnumber         { get; set; }
-            public string dateupdated { get; set; }
             public string ft_a4_actqty      { get; set; }
             public string ft_a4_v_pn        { get; set; }
             public string ft_a4_v_n         { get; set; }
@@ -147,7 +141,6 @@ namespace MRACS
         public class get_ft_a5_detais
         {
             public string lotnumber         { get; set; }
-            public string dateupdated { get; set; }
             public string ft_a5_actqty      { get; set; }
             public string ft_a5_v_pn        { get; set; }
             public string ft_a5_v_n         { get; set; }
@@ -170,7 +163,6 @@ namespace MRACS
         public class get_tp_detais
         {
             public string lotnumber     { get; set; }
-            public string dateupdated { get; set; }
             public string tp_actqty     { get; set; }
             public string tp_v_pn       { get; set; }
             public string tp_v_n        { get; set; }
@@ -191,7 +183,6 @@ namespace MRACS
         public class get_tp1_detais
         {
             public string lotnumber     { get; set; }
-            public string dateupdated { get; set; }
             public string tp_actqty1    { get; set; }
             public string tp_v_pn1      { get; set; }
             public string tp_v_n1       { get; set; }
@@ -210,7 +201,6 @@ namespace MRACS
         public class get_tpm_detais
         {
             public string lotnumber         { get; set; }
-            public string dateupdated { get; set; }
             public string tpm_actqty        { get; set; }   
             public string tpm_v_pn          { get; set; }
             public string tpm_v_n           { get; set; }

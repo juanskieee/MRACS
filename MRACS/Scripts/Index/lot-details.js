@@ -20,8 +20,6 @@
                 $('#txt_deki_tr').val(response.d[0].DekiTrs);
                 $('#txt_device').val(response.d[0].device);
                 $('#txt_lotno').val(response.d[0].lotnumber);
-                $('#deki_dateupdated').text(response.d[0].DateUpdated || 'N/A');
-                $('#deki_dateupdated_container').removeClass('d-none');
                 $('#txt_lotslipqr').val(response.d[0].qrdata);
                 $('#txt_pkg').val(response.d[0].pkg);
                 $('#txt_pkg').val(response.d[0].pkg);
