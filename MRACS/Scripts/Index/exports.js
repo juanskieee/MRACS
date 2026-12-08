@@ -137,7 +137,7 @@
         // Updated By 13999
         // Display loading indicator while generating export file
         Swal.fire({
-            title: 'Generating Export...',
+            title: 'Generating',
             allowOutsideClick: false,
             allowEscapeKey: false,
             showConfirmButton: false,
@@ -244,7 +244,7 @@
             return;
 
         Swal.fire({
-            title: 'Generating Export...',
+            title: 'Generating',
             allowOutsideClick: false,
             allowEscapeKey: false,
             showConfirmButton: false,
