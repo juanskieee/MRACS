@@ -1,6 +1,6 @@
 # MRACS timestamp rollout: phases 1–6
 
-Baseline: `9d68e2197a9c4b5c809bd29e5f8c0dc5d5201e2c`; schema reference `MRACS/Scripts/script.sql` (2026-12-08 export). **Do not execute the full schema export against production.** This PR is Phase 1 only. No executable migration, production changes, or app changes.
+Baseline: `9d68e2197a9c4b5c809bd29e5f8c0dc5d5201e2c`; schema reference `MRACS/Scripts/script.sql` (2026-12-08 export). **Do not execute the full schema export against production.** Phase 1 merged and production metadata reviewed; Phase 2 test setup is prepared. No executable migration, production changes, or app changes.
 
 ## Target behavior
 
@@ -12,7 +12,7 @@ Baseline: `9d68e2197a9c4b5c809bd29e5f8c0dc5d5201e2c`; schema reference `MRACS/Sc
 - No historical backfill or default on new columns. Existing `last_update` stays datetime. Use a consistently defined local server clock, verify server time zone; normalize precision before assigning both columns.
 - DEKI and XSD saves share the respective form timestamp. No new fields inside edit forms; dashboard/report placement is Phase 6, to be confirmed.
 
-## Phase 1 — Read-only preflight (this PR)
+## Phase 1 — Read-only preflight (reviewed)
 
 Run `MRACS/Scripts/Database/Timestamps/01_preflight.sql` in a fresh SSMS window connected to the intended database after authorization. It reads metadata, not table data. Short lock timeout and low deadlock priority protect competing work but do not eliminate blocking. If a query times out or metadata is unavailable, stop and ask the DBA; do not retry in a loop. Share relevant results privately, not credentials or unrelated data.
 
@@ -52,4 +52,4 @@ Retain master Date Updated column, display dedicated dates in separate columns a
 
 ## Rollout status
 
-Phase 1 script ready for authorized execution; live results not available to this PR. Phases 2–6 depend on actual preflight and isolated test outcomes. No live database execution or production deployment has occurred.
+Phase 1 merged and read-only production metadata reviewed ([results](https://github.com/juanskieee/MRACS/issues/2#issuecomment-7507166128)). All 13 columns absent; 35 procedure definitions match the schema export after whitespace normalization. Phase 2 instructions and guarded test-only baseline script are prepared; see [test environment checklist](TIMESTAMP_TEST_ENVIRONMENT.md). No test restore or baseline execution has been verified. Phases 3–6 remain gated. No production schema or application deployment has occurred.
