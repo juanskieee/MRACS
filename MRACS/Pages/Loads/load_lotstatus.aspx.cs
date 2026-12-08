@@ -231,7 +231,6 @@ namespace MRACS
 
             const int HeaderRow = 6;
             const int DataStartRow = HeaderRow + 1;
-            const int OriginalDataColumnCount = 216;
             const int OriginalColumnCount = 227;
             const int TemplateColumnCount = 237;
 
@@ -321,42 +320,25 @@ namespace MRACS
                     var values = new object[columnCount];
                     int statusColumn = reader.GetOrdinal("QAT_LOT_STATUS");
 
-                    var exportColumns = new int[columnCount];
+                    // Both sheets have identical headers. Keep the template's readable names.
+                    var templateColumns = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+                    for (int col = 0; col < TemplateColumnCount; col++)
+                    {
+                        string header = Convert.ToString(worksheets[0].Cells[HeaderRow, col].Value);
+                        templateColumns.Add(header.Replace(" ", "").Replace("_", ""), col);
+                    }
 
+                    var exportColumns = new int[columnCount];
                     for (int col = 0; col < columnCount; col++)
                     {
-                        int exportColumn = col;
+                        string name = reader.GetName(col);
+                        if (!templateColumns.TryGetValue(name.Replace("_", "").Replace(" ", ""), out exportColumns[col]))
+                            throw new InvalidOperationException("QAT export column missing from template: " + name);
 
-                        if (col == statusColumn)
-                            exportColumn = 2;
-                        // The template appends the new dates after the original QAT flags.
-                        else if (col >= OriginalDataColumnCount && col < statusColumn)
-                            exportColumn = OriginalColumnCount + col - OriginalDataColumnCount;
-                        else if (col > statusColumn)
-                            exportColumn -= columnCount - OriginalColumnCount;
-                        else if (col >= 2 && col < statusColumn)
-                            exportColumn++;
-
-                        exportColumns[col] = exportColumn;
-
-                        string header = reader.GetName(col);
-                        bool isDate = reader.GetFieldType(col) == typeof(DateTime);
-
-                        foreach (var sheet in worksheets)
+                        if (reader.GetFieldType(col) == typeof(DateTime))
                         {
-                            string templateHeader =
-                                Convert.ToString(sheet.Cells[HeaderRow, exportColumn].Value);
-
-                            if (!string.Equals(
-                                    templateHeader.Replace(" ", "_"),
-                                    header,
-                                    StringComparison.OrdinalIgnoreCase))
-                            {
-                                sheet.Cells[HeaderRow, exportColumn].Value = header;
-                            }
-
-                            if (isDate)
-                                sheet.Columns[exportColumn].Style.NumberFormat = "yyyy-mm-dd hh:mm:ss";
+                            foreach (var sheet in worksheets)
+                                sheet.Columns[exportColumns[col]].Style.NumberFormat = "yyyy-mm-dd hh:mm:ss";
                         }
                     }
 
@@ -396,14 +378,14 @@ namespace MRACS
                         if (lastRow > HeaderRow)
                         {
                             sheet.Cells
-                                .GetSubrangeAbsolute(HeaderRow, 0, lastRow, columnCount - 1)
+                                .GetSubrangeAbsolute(HeaderRow, 0, lastRow, TemplateColumnCount - 1)
                                 .Filter();
 
                             var dataRange = sheet.Cells.GetSubrangeAbsolute(
                                 DataStartRow,
                                 0,
                                 lastRow,
-                                columnCount - 1);
+                                TemplateColumnCount - 1);
 
                             sheet.ConditionalFormatting
                                 .AddFormula(dataRange.Name, "MOD(ROW(),2)=0")
