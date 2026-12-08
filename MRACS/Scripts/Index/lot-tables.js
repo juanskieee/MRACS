@@ -83,16 +83,16 @@
                 <i class="fa fa-pen-to-square"></i>
             </button>
             <ul class="dropdown-menu">
-                <li><button class="dropdown-item my-btn-1" onclick="get_pnashi_data('${row.lotnumber}', 'PNASHI NG')">Edit Pnashi NG</button></li>
-                <li><button class="dropdown-item my-btn-2" onclick="get_ong_data('${row.lotnumber}', 'OS NG')">Edit OS NG</button></li>
-                <li><button class="dropdown-item my-btn-3" onclick="get_ft_a1_data('${row.lotnumber}', 'FT A1')">Edit FT A1 NG</button></li>
-                <li><button class="dropdown-item my-btn-4" onclick="get_ft_a2_data('${row.lotnumber}', 'FT A2')">Edit FT A2 NG</button></li>
-                <li><button class="dropdown-item my-btn-5" onclick="get_ft_a3_data('${row.lotnumber}', 'FT A3')">Edit FT A3 NG</button></li>
-                <li><button class="dropdown-item my-btn-6" onclick="get_ft_a4_data('${row.lotnumber}', 'FT A4')">Edit FT A4 NG</button></li>
-                <li><button class="dropdown-item my-btn-7" onclick="get_ft_a5_data('${row.lotnumber}', 'FT A5')">Edit FT A5 NG</button></li>
-                <li><button class="dropdown-item my-btn-8" onclick="get_tp1_data('${row.lotnumber}', 'TP NG')">Edit TP NG DEKI</button></li>
-                <li><button class="dropdown-item my-btn-9" onclick="get_tp_data('${row.lotnumber}', 'TP NG')">Edit TP NG with QAT</button></li>
-                <li><button class="dropdown-item my-btn-10" onclick="get_tpm_data('${row.lotnumber}', 'MECHA TP')">Edit TP MECHA</button></li>
+                <li><button type="button" class="dropdown-item my-btn-1" onclick="get_pnashi_data('${row.lotnumber}', 'PNASHI NG')">Edit Pnashi NG</button></li>
+                <li><button type="button" class="dropdown-item my-btn-2" onclick="get_ong_data('${row.lotnumber}', 'OS NG')">Edit OS NG</button></li>
+                <li><button type="button" class="dropdown-item my-btn-3" onclick="get_ft_a1_data('${row.lotnumber}', 'FT A1')">Edit FT A1 NG</button></li>
+                <li><button type="button" class="dropdown-item my-btn-4" onclick="get_ft_a2_data('${row.lotnumber}', 'FT A2')">Edit FT A2 NG</button></li>
+                <li><button type="button" class="dropdown-item my-btn-5" onclick="get_ft_a3_data('${row.lotnumber}', 'FT A3')">Edit FT A3 NG</button></li>
+                <li><button type="button" class="dropdown-item my-btn-6" onclick="get_ft_a4_data('${row.lotnumber}', 'FT A4')">Edit FT A4 NG</button></li>
+                <li><button type="button" class="dropdown-item my-btn-7" onclick="get_ft_a5_data('${row.lotnumber}', 'FT A5')">Edit FT A5 NG</button></li>
+                <li><button type="button" class="dropdown-item my-btn-8" onclick="get_tp1_data('${row.lotnumber}', 'TP NG')">Edit TP NG DEKI</button></li>
+                <li><button type="button" class="dropdown-item my-btn-9" onclick="get_tp_data('${row.lotnumber}', 'TP NG')">Edit TP NG with QAT</button></li>
+                <li><button type="button" class="dropdown-item my-btn-10" onclick="get_tpm_data('${row.lotnumber}', 'MECHA TP')">Edit TP MECHA</button></li>
             </ul>
         </div>`;
                     }

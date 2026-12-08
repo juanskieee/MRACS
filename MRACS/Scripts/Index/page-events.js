@@ -89,8 +89,11 @@
             $('#clear-search1').toggle(this.value.length > 0);
         });
 
-        $('#txt_lotno_edit').on('keypress', function (event) {
-            if (event.which === 13) {
+        $('#txt_lotno_edit').on('keydown', function (event) {
+            if (event.key === 'Enter' || event.which === 13) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                if (event.repeat || !$('#mdl_editlotlbl').hasClass('show') || $('#mdl_addlotlbl').is(':visible')) return;
                 var lotqrdata = $(this).val();
                 var lotno;
 
@@ -115,6 +118,9 @@
 
 
         $('#open_mdleditlot').click(function () {
+            // Do not open Edit Flow on top of an active Add/Edit Lot modal.
+            if ($('#mdl_addlotlbl').is(':visible')) return;
+
             $('.form-check-input').prop('checked', false);
 
             if (!fname && !lname) {
@@ -262,7 +268,7 @@
                                 ? 'btn btn-success'
                                 : 'btn btn-secondary';
 
-                            return '<button class="' + btnClass + '" ' + disabled +
+                            return '<button type="button" class="' + btnClass + '" ' + disabled +
                                 ' onclick="showRemoveModal(\'' + row.lotnumber + '\')">' +
                                 'Remove</button>';
                         }

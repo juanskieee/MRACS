@@ -94,8 +94,12 @@
         }
     });
 
-    $('#txt_lotslipqr').on('keypress', function (event) {
-        if (event.which === 13) {
+    $('#txt_lotslipqr').on('keydown', function (event) {
+        if (event.key === 'Enter' || event.which === 13) {
+            // A scanner's Enter must not activate another button in the shared server form.
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            if (event.repeat || !$('#mdl_addlotlbl').hasClass('show')) return;
             var lotqrdata = $(this).val();
             if (lotqrdata.length === 252) {
 
@@ -187,6 +191,13 @@
         lotno = lotqrdata.substring(30, 40);
 
     }
+
+    // Bootstrap finishes its focus trap after the modal transition.
+    $('#mdl_addlotlbl').on('shown.bs.modal', function () {
+        if (!$('#btn_addlot').hasClass('visually-hidden')) {
+            $('#txt_lotslipqr').focus();
+        }
+    });
 
     $('#open_mdladdlot').click(function () {
 
