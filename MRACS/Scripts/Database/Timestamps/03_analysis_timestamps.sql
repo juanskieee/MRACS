@@ -14,11 +14,11 @@ SET QUOTED_IDENTIFIER ON;
 
 DECLARE @ExpectedServer sysname = N'REPLACE_WITH_VERIFIED_SERVER';
 DECLARE @Action varchar(8) = 'REVIEW'; -- APPLY or ROLLBACK
-IF @ExpectedServer = N'REPLACE_WITH_VERIFIED_SERVER'
+IF @ExpectedServer IS NULL OR @ExpectedServer = N'REPLACE_WITH_VERIFIED_SERVER'
    OR ISNULL(CONVERT(sysname, SERVERPROPERTY('ServerName')), N'') <> @ExpectedServer
    OR ISNULL(@@SERVERNAME, N'') <> @ExpectedServer
    OR DB_NAME() <> N'QC_DB'
-   OR @Action NOT IN ('APPLY', 'ROLLBACK')
+   OR @Action IS NULL OR @Action NOT IN ('APPLY', 'ROLLBACK')
     THROW 51000, 'Stop: verify server, QC_DB and action before running.', 1;
 
 IF @@TRANCOUNT <> 0
@@ -1551,7 +1551,7 @@ BEGIN TRY
                        OR TYPE_NAME(c.user_type_id) <> 'datetime' OR c.is_nullable <> 1)
         THROW 51004, 'Rollback requires the ten intact timestamp columns.', 1;
 
-    -- Verify every procedure before the first schema write. Ignore formatting whitespace only.
+    -- Verify every procedure before the first schema write. Allow line-ending and outer whitespace differences only.
     DECLARE procedure_check CURSOR LOCAL FAST_FORWARD FOR
         SELECT Name, OriginalDefinition, OriginalAssignment, UpdatedAssignment FROM @Procedures ORDER BY Name;
     OPEN procedure_check;
@@ -1565,13 +1565,20 @@ BEGIN TRY
         SET @Expected = CASE WHEN @Action = 'APPLY' THEN @Original ELSE @Updated END;
 
         -- SQL Server can store the ALTER header after a previous deployment.
-        SET @Current = REPLACE(@Current, @AlterHeader, @Header);
+        SET @Current = REPLACE(REPLACE(@Current, @AlterHeader, @Header), CHAR(13), '');
+        SET @Expected = REPLACE(@Expected, CHAR(13), '');
+
+        -- Normalize line endings and outer whitespace only, not SQL string contents.
+        WHILE LEFT(@Current, 1) IN (CHAR(9), CHAR(10), ' ')
+            SET @Current = SUBSTRING(@Current, 2, LEN(@Current + N'.') - 1);
+        WHILE RIGHT(@Current, 1) IN (CHAR(9), CHAR(10), ' ')
+            SET @Current = LEFT(@Current, LEN(@Current + N'.') - 2);
+
         IF @Current IS NULL OR @Updated = @Original
            OR NOT EXISTS (SELECT 1 FROM sys.sql_modules
                           WHERE object_id = OBJECT_ID(N'dbo.' + @Name)
                             AND uses_ansi_nulls = 1 AND uses_quoted_identifier = 1)
-           OR REPLACE(REPLACE(REPLACE(REPLACE(@Current, CHAR(13), ''), CHAR(10), ''), CHAR(9), ''), ' ', '') COLLATE Latin1_General_100_BIN2
-              <> REPLACE(REPLACE(REPLACE(REPLACE(@Expected, CHAR(13), ''), CHAR(10), ''), CHAR(9), ''), ' ', '') COLLATE Latin1_General_100_BIN2
+           OR @Current COLLATE Latin1_General_100_BIN2 <> @Expected COLLATE Latin1_General_100_BIN2
         BEGIN
             SET @Error = N'Procedure changed or not visible: dbo.' + @Name + N'. Review live definition before deployment.';
             THROW 51005, @Error, 1;
