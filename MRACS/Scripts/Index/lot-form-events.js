@@ -213,8 +213,6 @@
         } else {
             $('#btn_addlot').removeClass('visually-hidden');
             $('#btn_addlot_update').addClass('visually-hidden');
-            $('#deki_dateupdated').text('N/A');
-            $('#deki_dateupdated_container').addClass('d-none');
             $('#mdl_addlotlbl').modal('show');
 
             if ($('#txt_lotno').val() === '') {
