@@ -54,7 +54,7 @@ BEGIN TRY
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_FT_A1_MRACS_DEKI_VIS]
+ALTER PROCEDURE [dbo].[sp_UPDATE_FT_A1_MRACS_DEKI_VIS]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -105,7 +105,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_FT_A1_MRACS_XSD]
+ALTER PROCEDURE [dbo].[sp_UPDATE_FT_A1_MRACS_XSD]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -176,7 +176,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_FT_A2_MRACS_DEKI_VIS]
+ALTER PROCEDURE [dbo].[sp_UPDATE_FT_A2_MRACS_DEKI_VIS]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -227,7 +227,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_FT_A2_MRACS_XSD]
+ALTER PROCEDURE [dbo].[sp_UPDATE_FT_A2_MRACS_XSD]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -297,7 +297,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_FT_A3_MRACS_DEKI_VIS]
+ALTER PROCEDURE [dbo].[sp_UPDATE_FT_A3_MRACS_DEKI_VIS]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -348,7 +348,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_FT_A3_MRACS_XSD]
+ALTER PROCEDURE [dbo].[sp_UPDATE_FT_A3_MRACS_XSD]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -415,7 +415,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_FT_A4_MRACS_DEKI_VIS]
+ALTER PROCEDURE [dbo].[sp_UPDATE_FT_A4_MRACS_DEKI_VIS]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -466,7 +466,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_FT_A4_MRACS_XSD]
+ALTER PROCEDURE [dbo].[sp_UPDATE_FT_A4_MRACS_XSD]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -536,7 +536,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_FT_A5_MRACS_DEKI_VIS]
+ALTER PROCEDURE [dbo].[sp_UPDATE_FT_A5_MRACS_DEKI_VIS]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -587,7 +587,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_FT_A5_MRACS_XSD]
+ALTER PROCEDURE [dbo].[sp_UPDATE_FT_A5_MRACS_XSD]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -657,7 +657,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_OSNG_MRACS]
+ALTER PROCEDURE [dbo].[sp_UPDATE_OSNG_MRACS]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -708,7 +708,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_OSNG_MRACS_DECAP]
+ALTER PROCEDURE [dbo].[sp_UPDATE_OSNG_MRACS_DECAP]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -759,7 +759,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_OSNG_MRACS_DEKI_VIS]
+ALTER PROCEDURE [dbo].[sp_UPDATE_OSNG_MRACS_DEKI_VIS]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -810,7 +810,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_OSNG_MRACS_SAT]
+ALTER PROCEDURE [dbo].[sp_UPDATE_OSNG_MRACS_SAT]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -861,7 +861,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_OSNG_MRACS_XRAY]
+ALTER PROCEDURE [dbo].[sp_UPDATE_OSNG_MRACS_XRAY]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -912,7 +912,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_OSNG_MRACS_XSD]
+ALTER PROCEDURE [dbo].[sp_UPDATE_OSNG_MRACS_XSD]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -981,7 +981,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_PNASHING_MRACS]
+ALTER PROCEDURE [dbo].[sp_UPDATE_PNASHING_MRACS]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -1032,7 +1032,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_PNASHING_MRACS_DECAP]
+ALTER PROCEDURE [dbo].[sp_UPDATE_PNASHING_MRACS_DECAP]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -1083,7 +1083,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_PNASHING_MRACS_DEKI_VIS]
+ALTER PROCEDURE [dbo].[sp_UPDATE_PNASHING_MRACS_DEKI_VIS]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -1134,7 +1134,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_PNASHING_MRACS_SAT]
+ALTER PROCEDURE [dbo].[sp_UPDATE_PNASHING_MRACS_SAT]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -1185,7 +1185,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_PNASHING_MRACS_XRAY]
+ALTER PROCEDURE [dbo].[sp_UPDATE_PNASHING_MRACS_XRAY]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -1236,7 +1236,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_PNASHING_MRACS_XSD]
+ALTER PROCEDURE [dbo].[sp_UPDATE_PNASHING_MRACS_XSD]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -1304,7 +1304,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_TP_MRACS_DEKI_VIS]
+ALTER PROCEDURE [dbo].[sp_UPDATE_TP_MRACS_DEKI_VIS]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -1355,7 +1355,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_TP_MRACS_XSD]
+ALTER PROCEDURE [dbo].[sp_UPDATE_TP_MRACS_XSD]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -1422,7 +1422,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_TP1_MRACS_DEKI_VIS]
+ALTER PROCEDURE [dbo].[sp_UPDATE_TP1_MRACS_DEKI_VIS]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
@@ -1490,7 +1490,7 @@ END';
 -- Create date: 7/6/2024
 -- Description:	nakalagay na sa name
 -- =============================================
-CREATE PROCEDURE [dbo].[sp_UPDATE_TPM_MRACS_DEKI_VIS]
+ALTER PROCEDURE [dbo].[sp_UPDATE_TPM_MRACS_DEKI_VIS]
 	-- Add the parameters for the stored procedure here
 	@lotnumber as varchar(10),
 	@status as varchar(10),
