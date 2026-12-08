@@ -231,7 +231,9 @@ namespace MRACS
 
             const int HeaderRow = 6;
             const int DataStartRow = HeaderRow + 1;
-            const int TemplateColumnCount = 227;
+            const int OriginalDataColumnCount = 216;
+            const int OriginalColumnCount = 227;
+            const int TemplateColumnCount = 237;
 
             var nextRows = new[] { DataStartRow, DataStartRow };
 
@@ -309,7 +311,8 @@ namespace MRACS
                 {
                     int columnCount = reader.FieldCount;
 
-                    if (columnCount != TemplateColumnCount)
+                    // The new template also works before the ten database columns are added.
+                    if (columnCount != OriginalColumnCount && columnCount != TemplateColumnCount)
                     {
                         throw new InvalidOperationException(
                             "QAT export column count does not match the template. Update the template before exporting.");
@@ -326,6 +329,11 @@ namespace MRACS
 
                         if (col == statusColumn)
                             exportColumn = 2;
+                        // The template appends the new dates after the original QAT flags.
+                        else if (col >= OriginalDataColumnCount && col < statusColumn)
+                            exportColumn = OriginalColumnCount + col - OriginalDataColumnCount;
+                        else if (col > statusColumn)
+                            exportColumn -= columnCount - OriginalColumnCount;
                         else if (col >= 2 && col < statusColumn)
                             exportColumn++;
 
