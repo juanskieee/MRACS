@@ -1,55 +1,25 @@
-# MRACS timestamp rollout: phases 1–6
+# MRACS analysis timestamps — focused rollout
 
-Baseline: `9d68e2197a9c4b5c809bd29e5f8c0dc5d5201e2c`; schema reference `MRACS/Scripts/script.sql` (2026-12-08 export). **Do not execute the full schema export against production.** This PR is Phase 1 only. No executable migration, production changes, or app changes.
+Supersedes the broader 13-column plan and Phase 2 PR #48. Production preflight: [Dec 8 results](https://github.com/juanskieee/MRACS/issues/2#issuecomment-7507166128). Baseline e5e138e. Only the ten analysis forms are in scope. No dashboard or modal changes, no new fields for Lot Details, Quantity, Flow or Add Lot; their existing behavior stays untouched.
 
-## Target behavior
+## Database
 
-- Preserve `dateadded`, `deki_time_recorded`, all existing inspection timestamps and business rules.
-- `last_update` is the master date of the latest successful save/edit (including Add Lot, Lot Details, every analysis, Quantity and Flow).
-- Each save sets its dedicated timestamp and master date using one server-side timestamp in the same transaction. Failed/no-match saves and reads/exports do not change dates.
-- Add 12 nullable `datetime2(0)` fields in `dbo.MRACS_data`: deki_dateupdated, png_dateupdated, ong_dateupdated, ft_a1_dateupdated through ft_a5_dateupdated, tp_dateupdated, tp_dateupdated1, tpm_dateupdated, qty_dateupdated.
-- Add `flow_dateupdated datetime2(0) NULL` in `dbo.MRACS_required_forms`. Flow is lot-level; the master timestamp must cover the affected lot even when flags are stored separately.
-- No historical backfill or default on new columns. Existing `last_update` stays datetime. Use a consistently defined local server clock, verify server time zone; normalize precision before assigning both columns.
-- DEKI and XSD saves share the respective form timestamp. No new fields inside edit forms; dashboard/report placement is Phase 6, to be confirmed.
+Ten nullable DATETIME columns appended to MRACS_data in this order: png_dateupdated, ong_dateupdated, ft_a1_dateupdated, ft_a2_dateupdated, ft_a3_dateupdated, ft_a4_dateupdated, ft_a5_dateupdated, tp_dateupdated, tp_dateupdated1, tpm_dateupdated. Existing last_update remains the master for successful analysis saves, written with the same existing DateTime.Now-derived parameter. No backfill, defaults, trigger, new procedure, index or required_forms change.
 
-## Phase 1 — Read-only preflight (this PR)
+`MRACS/Scripts/Database/Timestamps/03_analysis_timestamps.sql` includes APPLY and ROLLBACK, with explicit server/action selection, a transaction, lock timeout and definition drift checks. It extends 18 existing analysis save procedures with one dedicated assignment each. Eight legacy PNASHI/OS NG procedures already reference the proposed dedicated columns despite their absence; add the matching master assignment to these as well to avoid inconsistent timestamps if legacy callers resume. Existing predicates, signatures, role logic and inspection fields are unchanged. Do not run the full schema export on production. The TP DEKI XSD backend branch has an existing QAT procedure parameter mismatch; the frontend normally chooses DEKI for TP DEKI, and this feature does not change that unsupported path.
 
-Run `MRACS/Scripts/Database/Timestamps/01_preflight.sql` in a fresh SSMS window connected to the intended database after authorization. It reads metadata, not table data. Short lock timeout and low deadlock priority protect competing work but do not eliminate blocking. If a query times out or metadata is unavailable, stop and ask the DBA; do not retry in a loop. Share relevant results privately, not credentials or unrelated data.
+## Excel exports
 
-Verify against the Dec 8 export, including any procedures changed since export. Confirm VIEW DEFINITION visibility, DB permissions, trigger and synonym results, and any existing proposed columns. Have DBA review SQL Agent jobs, external applications, dynamic SQL, cross-database dependencies, positional INSERT statements and SELECT * consumers. The script does not prove external caller coverage.
+MRACS Data: accept original 216 or new 226 columns. QAT WIP and Done Lots: accept original 227 or new 237 columns, preserve every original output position (QAT status remains beside original status), append the ten new dates at the end. Both exports populate date headers, date number format and matching master-header style/width at runtime; original .xlsx assets remain unchanged. Blank SQL NULL stays blank. Normal CSV and PDF unchanged. Existing streaming and conditional formatting retained.
 
-### Source-confirmed risks to resolve before migration
+## Deployment order
 
-1. `sp_INSERT_LOT_MRACS` explicitly inserts NULL into last_update; initialize master and DEKI timestamps on Add Lot. Both `sp_UPDATE_DEKI_MRACS` and `sp_UPDATE_LOT_MRACS` currently only set deki_time_recorded.
-2. Active analysis procedures share last_update parameters. Legacy PNASHI/OS NG variants also reference nonexistent png_dateupdated/ong_dateupdated; adding columns could reactivate formerly failing legacy writes. Review all callers before adding columns.
-3. Current TP DEKI XSD branch calls the TP QAT procedure with extra `@tp_v_pn1/@tp_v_n1` parameters absent in exported procedure; it uses QAT status and fields. Confirm supported UI roles and live signature; do not mislabel a QAT write or silently change business logic.
-4. Analysis UPDATE predicates often use lotnumber alone, while Edit Lot Details and Quantity have narrower predicates. id is the primary key, lotnumber is not unique. On isolated test data, determine intended row scope with multiple rows per lot; preserve existing result writes unless separately approved. Master date must reflect latest successful lot edit on dashboard: current sp_GetLatestMRACSStatus selects latest created row by dateadded/id. Evaluate explicit lot-level propagation vs MAX(last_update) projection without changing which row represents the lot.
-5. Edit Lot Flow writes MRACS_required_forms; Edit Lot Details can also update that table. Establish whether flow_dateupdated should track initial creation and flag updates inside Add/Edit Lot Details or only explicit Edit Flow. Explicit flow saves must update master atomically, with no timestamp if no matching lot.
-6. Quantity updates status to SHIPPING using lotnumber, keep sampling and prior status. Existing C# direct UPDATE and legacy quantity procedure both need coverage review. Other writes (shipping priority list) are separate entities; decide whether they count as lot saves.
-7. The current app contains hardcoded QC_DB names and other configuration. Changing only the database name on the production instance is not a safe test. Verify all connection strings, upload paths, synonyms and external connections.
+1. Test the compatible app against the old schema on a separate authorized SQL Server instance with QC_DB restored; hardcoded database names make a differently named DB on the live instance unsafe. Check workbook contents/positions and timings. Verify external positional INSERT and SELECT * consumers and legacy procedure callers with DBA.
+2. Back up current procedures/database with authorized DBA. Deploy the compatible export app to production BEFORE schema change; verify old-schema MRACS and QAT exports. Do not deploy the SQL script automatically.
+3. Test APPLY on the isolated restore; set @ExpectedServer to the exact verified server, @Action = 'APPLY'. Execute entire script. Check columns, all supported DEKI/XSD saves, repeated edits, failed validation, multiple records, unaffected fields, correct dates and exports. Measure before/after on equal workload.
+4. Only after test/DBA approval, run APPLY on live in approved window. Lock timeout reduces but does not eliminate blocking. All changes are transactional. Review any drift error; do not bypass guards. Keep the production app compatible with both schemas.
+5. If rollback is necessary, run same script with @Action = 'ROLLBACK' after verifying procedure definitions and server; restore original save procedure bodies, keep new columns and captured dates. Do not roll back to the pre-compatibility export application while the columns exist. Legacy procedures restored to their original bodies may still be callable because the new columns remain; review external usage with DBA.
 
-## Phase 2 — Isolated testing (gate)
+## Verification
 
-DBA-provided authorized backup, preferably restored on separate SQL Server instance with database name QC_DB. Use a login that cannot connect to production, restricted network access, nonproduction uploads and masked/test data as required. Verify server identity and database name. Backup/restore and restore validation must be performed by authorized personnel; no production access from this PR.
-
-On test only: check duplicate lotnumber / lotnumber+keep sampling+status groups, null date values, procedure callers and row scope; record baseline timings for saves and dashboard. Do not run full-table duplicate/backfill scans on live without DBA approval. Keep backup of original procedure definitions and permissions.
-
-## Phase 3 — Add nullable columns (gated)
-
-Review additive migration with short lock timeout, explicit environment check, transaction and schema assertions. Test old application with new schema, views, exports and any external callers; avoid mass updates or default constraints. Even nullable ALTER TABLE needs Sch-M lock. Deploy production only in DBA-approved window after test and rollback rehearsal.
-
-## Phase 4 — Update saves (gated)
-
-Use explicit assignments in existing procedure UPDATE/INSERT statements, preserve signatures and predicates. Update direct Quantity SQL, and atomically update Flow + master. Review transactional boundary for multi-step Add/Edit Lot Details: both lot and required-form operations must succeed or roll back. Verify each old caller; avoid broad triggers, new dependencies, unrelated fixes. Rehearse application rollback and original procedure restoration, retaining added columns and captured data. Deploy database-compatible changes before dependent application changes.
-
-## Phase 5 — Verification (gated)
-
-Run every form save, DEKI and XSD paths where supported, repeated edits, invalid input, no-match, failed transaction, multi-row lot, concurrent saves, null existing records, add/edit/quantity/flow, rollback, QR warning, login, ongoing/done/shipping, Excel/PDF exports. Compare all business outputs and before/after timing on equal workloads. Verify only intended dedicated fields change, master reflects latest successful save, dateadded unchanged, historical null preserved. Check SQL blocking/log growth on test. No production validation until DBA approval.
-
-## Phase 6 — Dashboard/reports (gated)
-
-Retain master Date Updated column, display dedicated dates in separate columns according to approved UI/report placement, not edit dialogs. Keep existing sort/filter/paging semantics and export templates unless explicitly approved. Validate accurate lot-level master projection and benchmark load/export. Do not change indexes as part of this feature without measured need.
-
-## Rollout status
-
-Phase 1 script ready for authorized execution; live results not available to this PR. Phases 2–6 depend on actual preflight and isolated test outcomes. No live database execution or production deployment has occurred.
+SQL static checks only in PR; Windows MSBuild, GemBox workbook rendering, SQL Server execution, actual performance and production deployment are pending. Confirm no changes to dashboard/modal/JS/save C#, existing filters, exported headers/order, inspection completion dates or QR warning. Historical timestamps remain NULL until save. Preserve existing row scope (analysis procedures currently update by lotnumber); no change to business logic. The new columns reflect writes to the same rows as existing analysis updates.
