@@ -231,7 +231,6 @@ namespace MRACS
 
             const int HeaderRow = 6;
             const int DataStartRow = HeaderRow + 1;
-            const int OriginalDataColumnCount = 216;
             const int TemplateColumnCount = 227;
 
             var nextRows = new[] { DataStartRow, DataStartRow };
@@ -310,16 +309,7 @@ namespace MRACS
                 {
                     int columnCount = reader.FieldCount;
 
-                    var timestampColumns = new[]
-                    {
-                        "png_dateupdated", "ong_dateupdated",
-                        "ft_a1_dateupdated", "ft_a2_dateupdated", "ft_a3_dateupdated",
-                        "ft_a4_dateupdated", "ft_a5_dateupdated",
-                        "tp_dateupdated", "tp_dateupdated1", "tpm_dateupdated"
-                    };
-                    bool hasTimestamps = columnCount == TemplateColumnCount + timestampColumns.Length;
-
-                    if (columnCount != TemplateColumnCount && !hasTimestamps)
+                    if (columnCount != TemplateColumnCount)
                     {
                         throw new InvalidOperationException(
                             "QAT export column count does not match the template. Update the template before exporting.");
@@ -327,21 +317,6 @@ namespace MRACS
 
                     var values = new object[columnCount];
                     int statusColumn = reader.GetOrdinal("QAT_LOT_STATUS");
-                    int masterColumn = reader.GetOrdinal("last_update") + 1; // QAT status occupies column 2.
-
-                    if (statusColumn != OriginalDataColumnCount + (hasTimestamps ? timestampColumns.Length : 0))
-                        throw new InvalidOperationException("Unexpected QAT export column order.");
-
-                    if (hasTimestamps)
-                    {
-                        for (int i = 0; i < timestampColumns.Length; i++)
-                        {
-                            int col = OriginalDataColumnCount + i;
-                            if (!string.Equals(reader.GetName(col), timestampColumns[i], StringComparison.OrdinalIgnoreCase)
-                                || reader.GetFieldType(col) != typeof(DateTime))
-                                throw new InvalidOperationException("Unexpected QAT timestamp column: " + reader.GetName(col));
-                        }
-                    }
 
                     var exportColumns = new int[columnCount];
 
@@ -351,10 +326,6 @@ namespace MRACS
 
                         if (col == statusColumn)
                             exportColumn = 2;
-                        else if (hasTimestamps && col >= OriginalDataColumnCount && col < statusColumn)
-                            exportColumn = TemplateColumnCount + col - OriginalDataColumnCount;
-                        else if (hasTimestamps && col > statusColumn)
-                            exportColumn -= timestampColumns.Length;
                         else if (col >= 2 && col < statusColumn)
                             exportColumn++;
 
@@ -374,13 +345,6 @@ namespace MRACS
                                     StringComparison.OrdinalIgnoreCase))
                             {
                                 sheet.Cells[HeaderRow, exportColumn].Value = header;
-                            }
-
-                            if (hasTimestamps && exportColumn >= TemplateColumnCount)
-                            {
-                                // Append timestamps after the original QAT columns, preserving their positions.
-                                sheet.Columns[exportColumn].Width = sheet.Columns[masterColumn].Width;
-                                sheet.Cells[HeaderRow, exportColumn].Style = sheet.Cells[HeaderRow, masterColumn].Style;
                             }
 
                             if (isDate)

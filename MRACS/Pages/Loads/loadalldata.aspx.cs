@@ -345,38 +345,6 @@ namespace MRACS
                         cmd.ExecuteReader())
                     {
                         int columnCount = reader.FieldCount;
-                        const int OriginalColumnCount = 216;
-                        var timestampColumns = new[]
-                        {
-                            "png_dateupdated", "ong_dateupdated",
-                            "ft_a1_dateupdated", "ft_a2_dateupdated", "ft_a3_dateupdated",
-                            "ft_a4_dateupdated", "ft_a5_dateupdated",
-                            "tp_dateupdated", "tp_dateupdated1", "tpm_dateupdated"
-                        };
-
-                        // Keep the original template usable before and after the additive migration.
-                        if (columnCount != OriginalColumnCount &&
-                            columnCount != OriginalColumnCount + timestampColumns.Length)
-                            throw new InvalidOperationException("MRACS export columns do not match the template.");
-
-                        if (columnCount > OriginalColumnCount)
-                        {
-                            int masterColumn = reader.GetOrdinal("last_update");
-                            for (int i = 0; i < timestampColumns.Length; i++)
-                            {
-                                int col = OriginalColumnCount + i;
-                                if (!string.Equals(reader.GetName(col), timestampColumns[i], StringComparison.OrdinalIgnoreCase)
-                                    || reader.GetFieldType(col) != typeof(DateTime))
-                                    throw new InvalidOperationException("Unexpected MRACS timestamp column: " + reader.GetName(col));
-
-                                // Extend only the new columns; inherit the existing date header style.
-                                worksheet.Columns[col].Width = worksheet.Columns[masterColumn].Width;
-                                worksheet.Columns[col].Style.NumberFormat = "yyyy-mm-dd hh:mm:ss";
-                                worksheet.Cells[HeaderRow, col].Style = worksheet.Cells[HeaderRow, masterColumn].Style;
-                                worksheet.Cells[HeaderRow, col].Value = timestampColumns[i];
-                            }
-                        }
-
                         var values = new object[columnCount];
 
                         // Read one row at a time without buffering the entire report.
