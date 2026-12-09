@@ -34,3 +34,7 @@ All nine rows have the same timestamp values.
 The TSV is an archive of the exact posted data, not an executable seed script or a database backup. It contains internal employee-number fields; keep it within the private repository and authorized reviewers. Do not alter original timestamps, represent synthetic records as actual inspection results, or restore the rows into production merely for documentation.
 
 No live database change was performed by archiving this evidence. Confirm the currently renamed lot and corresponding required-forms records with the DBA before any eventual authorized cleanup; the old cleanup script targets the original lot number and should not be reused unchanged.
+
+## Future cleanup
+
+Use [cleanup-test-lot.sql](cleanup-test-lot.sql) only after authorized approval to remove the temporary live fixture. It defaults to a read-only preview, checks both the renamed and original lot numbers, matches all nine archived IDs and test markers, and requires the operator to confirm the exact required-forms row ID. Review any dependencies first; it refuses unexpected shipping records or a mismatched fixture. No evidence file is deleted. The script is statically reviewed but has not been run against SQL Server. Do not execute it now if the test lot is still needed.
