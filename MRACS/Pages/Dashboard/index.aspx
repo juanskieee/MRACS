@@ -1253,12 +1253,23 @@
                     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                         <div class="modal-content">
                             <div class="modal-header" style="background-color:#26648E;color:white;">
-                                <h5 class="modal-title" id="deki-overdue-title">Overdue lots | BD450M2EFJ-H</h5>
+                                <h5 class="modal-title" id="deki-overdue-title">Overdue Lots | Device: BD450M2EFJ-H</h5>
                                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
                             <div class="modal-body">
-                                <div id="deki-overdue-note" class="border border-bottom-0 bg-body-tertiary px-3 py-2">
-                                    <p class="mb-0"><i class="fa-solid fa-triangle-exclamation text-warning-emphasis me-2" aria-hidden="true"></i>Overdue OS NG / FT NG lead cut residue inspection (80X magnification)</p>
+                                <div id="deki-overdue-note"
+                                    class="d-flex align-items-start gap-3 mb-2 border border-warning-subtle border-start border-4 rounded-end bg-warning-subtle px-3 py-3">
+                                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-warning text-dark flex-shrink-0"
+                                          style="width: 2.5rem; height: 2.5rem;">
+                                        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                                    </span>
+
+                                    <div class="min-w-0">
+                                        <p class="fw-semibold mb-1">OS NG / FT NG lead cut residue inspection (80X magnification)</p>
+                                        <p class="small text-body-secondary mb-0">
+                                            Pending more than 7 days since initial registration.
+                                        </p>
+                                    </div>
                                 </div>
                                 <div class="table-responsive border" role="region" aria-labelledby="deki-overdue-title" tabindex="0">
                                     <table class="table table-striped table-hover align-middle mb-0" aria-describedby="deki-overdue-note">
@@ -1274,8 +1285,7 @@
                                     </table>
                                 </div>
                             </div>
-                            <div class="modal-footer justify-content-between">
-                                <p class="mb-0 small text-body-secondary">Pending more than 7 days since initial registration.</p>
+                            <div class="modal-footer">
                                 <button type="button" class="btn" style="background-color:#4F8FC0;color:white;" data-bs-dismiss="modal">Close</button>
                             </div>
                         </div>
