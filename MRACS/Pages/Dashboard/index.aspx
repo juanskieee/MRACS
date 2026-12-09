@@ -1234,17 +1234,13 @@
         <div class="p-2">
             <%-- deki tab --%>
             <div id="tab_deki">
-                <div id="deki-overdue-warning" class="alert alert-warning d-none mb-2" role="status">
+                <div id="deki-overdue-warning" class="alert alert-warning d-none mb-2 py-2 px-3">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                        <div>
-                            <strong><i class="fa fa-triangle-exclamation me-1"></i>Overdue Special Lots</strong>
-                            <div id="deki-overdue-message"></div>
-                            <small>Required OS NG and FT NG keep-sampling records, more than 7 days from first registration.</small>
-                        </div>
+                        <span id="deki-overdue-message" class="fw-semibold" role="status"></span>
                         <div>
                             <button type="button" id="deki-overdue-view" class="btn btn-sm d-none"
                                 style="background-color:#26648E;color:white;"
-                                data-bs-toggle="modal" data-bs-target="#deki-overdue-modal">View Lots</button>
+                                data-bs-toggle="modal" data-bs-target="#deki-overdue-modal">View lots</button>
                             <button type="button" id="deki-overdue-retry" class="btn btn-sm btn-outline-dark d-none"
                                 onclick="refreshDekiOverdueLots()">Retry</button>
                         </div>
@@ -1254,14 +1250,17 @@
                     <div class="modal-dialog modal-lg modal-dialog-scrollable">
                         <div class="modal-content">
                             <div class="modal-header" style="background-color:#26648E;color:white;">
-                                <h5 class="modal-title" id="deki-overdue-title">Overdue Special Lots — BD450M2EFJ-H</h5>
+                                <h5 class="modal-title" id="deki-overdue-title">Overdue lots — BD450M2EFJ-H</h5>
                                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
                             <div class="modal-body">
-                                <p class="small">NEED OS NG &amp; FTNG LEAD CUT RESIDUE INSPECTION @ 80X MAGNIFICATION</p>
+                                <p class="mb-2">Need OS NG &amp; FTNG lead cut residue inspection @ 80X magnification.</p>
+                                <p class="small text-body-secondary mb-3">Lots missing OS NG or FT NG more than 7 days after first registration.</p>
                                 <div class="table-responsive">
-                                    <table class="table table-sm table-striped align-middle">
-                                        <thead><tr><th>Lot Number</th><th>First Registered</th><th>Lot Age</th><th>Missing Keep Sampling</th></tr></thead>
+                                    <table class="table table-sm align-middle mb-0">
+                                        <thead class="table-light">
+                                            <tr><th scope="col" class="text-start">Lot number</th><th scope="col" class="text-start">First registered</th><th scope="col" class="text-end">Age</th><th scope="col" class="text-start">Missing keep sampling</th></tr>
+                                        </thead>
                                         <tbody id="deki-overdue-rows"></tbody>
                                     </table>
                                 </div>
@@ -1574,7 +1573,7 @@
         <div>&nbsp;</div>
     </footer>
     <script src="../../Scripts/Index/index.js?v=20261209d"></script>
-    <script src="../../Scripts/Index/ui-helpers.js?v=20261209d"></script>
+    <script src="../../Scripts/Index/ui-helpers.js?v=20261209e"></script>
     <script src="../../Scripts/Index/page-events.js?v=20261208a"></script>
     <script src="../../Scripts/Index/lot-details.js?v=20261208b"></script>
     <script src="../../Scripts/Index/lot-form-events.js?v=20261208b"></script>
