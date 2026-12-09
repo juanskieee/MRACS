@@ -1173,7 +1173,7 @@
 
                         <button type="button" id="deki-overdue-view" class="btn position-relative d-none" style="background-color:#FFE3B3;color:black;"
                             data-bs-toggle="modal" data-bs-target="#deki-overdue-modal" aria-label="Overdue lots">
-                            <i class="fa-solid fa-clock" aria-hidden="true"></i> Overdue
+                            <i class="fa-regular fa-clock" aria-hidden="true"></i> Overdue
                             <span id="deki-overdue-count" class="position-absolute top-0 end-0 translate-middle-y badge rounded-pill bg-danger d-none" aria-hidden="true" style="min-width:1.5rem;">0</span>
                         </button>
 
