@@ -489,7 +489,7 @@
                 $('#deki-overdue-view').toggleClass('d-none', lots.length === 0);
                 $('#deki-overdue-warning').toggleClass('d-none', lots.length === 0);
 
-                $('#deki-overdue-message').text(lots.length + ' overdue lot(s) — BD450M2EFJ-H with missing OS NG or FT NG.');
+                $('#deki-overdue-message').text(lots.length + (lots.length === 1 ? ' overdue lot' : ' overdue lots') + ' — BD450M2EFJ-H, missing OS NG or FT NG.');
 
                 lots.forEach(function (lot) {
                     const missing = [];
@@ -498,10 +498,10 @@
 
                     // Use text nodes for database values, never interpolate them into HTML.
                     const row = $('<tr>');
-                    $('<td>').text(lot.lotNumber).appendTo(row);
-                    $('<td>').text(lot.firstRegistered).appendTo(row);
-                    $('<td>').text(lot.ageDays + ' days').appendTo(row);
-                    $('<td>').text(missing.join(', ')).appendTo(row);
+                    $('<td>').addClass('text-start').text(lot.lotNumber).appendTo(row);
+                    $('<td>').addClass('text-start').text(lot.firstRegistered).appendTo(row);
+                    $('<td>').addClass('text-end').text(lot.ageDays + ' days').appendTo(row);
+                    $('<td>').addClass('text-start').text(missing.join(', ')).appendTo(row);
                     rows.append(row);
                 });
 
@@ -512,7 +512,7 @@
                 if (status === 'abort' || department !== 'DEKI') return;
                 $('#deki-overdue-rows').empty();
                 if ($('#deki-overdue-modal').hasClass('show')) $('#deki-overdue-modal').modal('hide');
-                $('#deki-overdue-message').text('Unable to check overdue special lots. Please retry.');
+                $('#deki-overdue-message').text('Unable to check overdue special lots.');
                 $('#deki-overdue-view').addClass('d-none');
                 $('#deki-overdue-retry').removeClass('d-none');
                 $('#deki-overdue-warning').removeClass('d-none');
