@@ -1266,10 +1266,15 @@
                                     <i class="fa-solid fa-info-circle me-1"></i>
                                     Pending more than 7 days since initial registration.
                                 </p>
-                                <div class="table-responsive">
-                                    <table class="table table-sm align-middle mb-0">
-                                        <thead class="table-light">
-                                            <tr><th scope="col" class="text-start">Lot number</th><th scope="col" class="text-start">First registered</th><th scope="col" class="text-center">Age</th><th scope="col" class="text-start">Missing keep sampling</th></tr>
+                                <div class="table-responsive border" role="region" aria-labelledby="deki-overdue-title" tabindex="0">
+                                    <table class="table table-striped table-hover align-middle mb-0">
+                                        <thead style="--bs-table-bg:#26648E;--bs-table-color:#fff;--bs-table-border-color:#26648E;">
+                                            <tr>
+                                                <th scope="col" class="text-start">Lot number</th>
+                                                <th scope="col" class="text-start">First registered</th>
+                                                <th scope="col" class="text-center">Age</th>
+                                                <th scope="col" class="text-start">Missing keep sampling</th>
+                                            </tr>
                                         </thead>
                                         <tbody id="deki-overdue-rows"></tbody>
                                     </table>
