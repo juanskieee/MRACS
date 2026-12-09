@@ -453,7 +453,79 @@
         rankLoaded = true;
     }
 
+    // This warning belongs only to the DEKI session, not the ALL role.
+    let dekiOverdueRequest = null;
+
+    function clearDekiOverdueWarning() {
+        if (dekiOverdueRequest) dekiOverdueRequest.abort();
+        $('#deki-overdue-warning').addClass('d-none');
+        $('#deki-overdue-rows').empty();
+        if ($('#deki-overdue-modal').hasClass('show')) $('#deki-overdue-modal').modal('hide');
+    }
+
+    function refreshDekiOverdueLots() {
+        if (department !== 'DEKI') {
+            clearDekiOverdueWarning();
+            return;
+        }
+
+        if (dekiOverdueRequest) dekiOverdueRequest.abort();
+
+        dekiOverdueRequest = $.ajax({
+            url: '../Loads/loadalldata_normal.aspx/GetOverdueSpecialLots',
+            type: 'POST',
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'json',
+            data: '{}',
+            success: function (response) {
+                if (department !== 'DEKI' || !response.d || !response.d.authorized) {
+                    clearDekiOverdueWarning();
+                    return;
+                }
+
+                const lots = response.d.lots;
+                const rows = $('#deki-overdue-rows').empty();
+                $('#deki-overdue-retry').addClass('d-none');
+                $('#deki-overdue-view').toggleClass('d-none', lots.length === 0);
+                $('#deki-overdue-warning').toggleClass('d-none', lots.length === 0);
+
+                $('#deki-overdue-message').text(lots.length + ' overdue lot(s) — BDB450M2EFJ-H with missing OS NG or FT NG.');
+
+                lots.forEach(function (lot) {
+                    const missing = [];
+                    if (lot.missingOsNg) missing.push('OS NG');
+                    if (lot.missingFtNg) missing.push('FT NG');
+
+                    // Use text nodes for database values, never interpolate them into HTML.
+                    const row = $('<tr>');
+                    $('<td>').text(lot.lotNumber).appendTo(row);
+                    $('<td>').text(lot.firstRegistered).appendTo(row);
+                    $('<td>').text(lot.ageDays + ' days').appendTo(row);
+                    $('<td>').text(missing.join(', ')).appendTo(row);
+                    rows.append(row);
+                });
+
+                if (lots.length === 0 && $('#deki-overdue-modal').hasClass('show'))
+                    $('#deki-overdue-modal').modal('hide');
+            },
+            error: function (xhr, status) {
+                if (status === 'abort' || department !== 'DEKI') return;
+                $('#deki-overdue-rows').empty();
+                if ($('#deki-overdue-modal').hasClass('show')) $('#deki-overdue-modal').modal('hide');
+                $('#deki-overdue-message').text('Unable to check overdue special lots. Please retry.');
+                $('#deki-overdue-view').addClass('d-none');
+                $('#deki-overdue-retry').removeClass('d-none');
+                $('#deki-overdue-warning').removeClass('d-none');
+                console.error('Unable to check overdue DEKI lots.');
+            },
+            complete: function () {
+                dekiOverdueRequest = null;
+            }
+        });
+    }
+
     function loadNormalOnce() {
+        refreshDekiOverdueLots();
         if (normalLoaded) return;
         get_all_normal(); // loadalldata_normal
         loadDevicesDropdown();

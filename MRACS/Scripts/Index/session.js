@@ -1,5 +1,6 @@
     var isdisabled;
     function user_permission(param_department) {
+        if (param_department !== 'DEKI') clearDekiOverdueWarning();
         //RESTRICTION WIP
         if (param_department === 'DEKI') {
             isdisabled = "no";
@@ -239,7 +240,7 @@
                     fname = response.fname;
                     lname = response.lname;
                     empno = response.empno;
-                    department = response.process;
+                    department = response.department;
                     $('#txt_empno').text(empno);
                     $('#txt_name').text(fname + ' ' + lname);
                     $('#user_avatar').text(                     // Added By 13999 To Show First And Last Name Initials
@@ -247,7 +248,7 @@
                         lname.charAt(0).toUpperCase()
                     );    
                     $('#txt_dept').text(department);
-                    user_permission(response.process);
+                    user_permission(response.department);
 
                     $('#btn_show_loginmodal').text("Logout");
                     $('#staticBackdrop').modal('hide');
