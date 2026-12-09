@@ -1254,7 +1254,7 @@
                     <div class="modal-dialog modal-lg modal-dialog-scrollable">
                         <div class="modal-content">
                             <div class="modal-header" style="background-color:#26648E;color:white;">
-                                <h5 class="modal-title" id="deki-overdue-title">Overdue Special Lots — BDB450M2EFJ-H</h5>
+                                <h5 class="modal-title" id="deki-overdue-title">Overdue Special Lots — BD450M2EFJ-H</h5>
                                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
                             <div class="modal-body">

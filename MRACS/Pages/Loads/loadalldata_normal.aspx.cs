@@ -170,7 +170,7 @@ ORDER BY FirstRegistered, lotnumber;";
             using (SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring))
             using (SqlCommand cmd = new SqlCommand(query, con))
             {
-                cmd.Parameters.Add("@Device", SqlDbType.VarChar, 20).Value = "BDB450M2EFJ-H";
+                cmd.Parameters.Add("@Device", SqlDbType.VarChar, 20).Value = "BD450M2EFJ-H";
                 con.Open();
 
                 using (SqlDataReader reader = cmd.ExecuteReader())

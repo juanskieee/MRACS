@@ -145,7 +145,7 @@
             "BV1HB045EFJ-C", "BV1LE080EFJ-C", "BV1LE250EFJ-C"];
 
         // This Chigiri device requires an additional lead cut residue inspection.
-        if (device === "BDB450M2EFJ-H") {
+        if (device === "BD450M2EFJ-H") {
             return Swal.fire({
                 icon: "warning",
                 title: "WARNING!!!",
