@@ -1173,7 +1173,7 @@
 
                         <button type="button" id="deki-overdue-view" class="btn position-relative d-none" style="background-color:#FFE3B3;color:black;"
                             data-bs-toggle="modal" data-bs-target="#deki-overdue-modal" aria-label="Overdue lots">
-                            Overdue
+                            <i class="fa-solid fa-clock" aria-hidden="true"></i> Overdue
                             <span id="deki-overdue-count" class="position-absolute top-0 end-0 translate-middle-y badge rounded-pill bg-danger d-none" aria-hidden="true" style="min-width:1.5rem;">0</span>
                         </button>
 
@@ -1272,7 +1272,9 @@
                                                 <th scope="col" class="text-start">Missing keep sampling</th>
                                             </tr>
                                         </thead>
-                                        <tbody id="deki-overdue-rows"></tbody>
+                                        <tbody id="deki-overdue-rows">
+                                            <tr><td colspan="4" class="text-center text-body-secondary py-3">Checking overdue lots...</td></tr>
+                                        </tbody>
                                     </table>
                                 </div>
                             </div>
@@ -1585,11 +1587,11 @@
         <div>&nbsp;</div>
     </footer>
     <script src="../../Scripts/Index/index.js?v=20261209d"></script>
-    <script src="../../Scripts/Index/ui-helpers.js?v=20261209h"></script>
+    <script src="../../Scripts/Index/ui-helpers.js?v=20261209i"></script>
     <script src="../../Scripts/Index/page-events.js?v=20261208a"></script>
     <script src="../../Scripts/Index/lot-details.js?v=20261208b"></script>
     <script src="../../Scripts/Index/lot-form-events.js?v=20261208b"></script>
-    <script src="../../Scripts/Index/session.js?v=20261209f"></script>
+    <script src="../../Scripts/Index/session.js?v=20261209g"></script>
     <script src="../../Scripts/Index/lot-actions.js?v=20261209d"></script>
     <script src="../../Scripts/Index/exports.js?v=20261206d"></script>
     <script src="../../Scripts/Index/lot-tables.js?v=20261208a"></script>

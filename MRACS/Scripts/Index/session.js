@@ -3,6 +3,7 @@
         if (param_department !== 'DEKI') clearDekiOverdueWarning();
         //RESTRICTION WIP
         if (param_department === 'DEKI') {
+            $('#deki-overdue-view').removeClass('d-none');
             isdisabled = "no";
             $('#open_mdladdlot').removeClass('disabled').prop('disabled', false);
             $('#open_deki').removeClass('visually-hidden');
