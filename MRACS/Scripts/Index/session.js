@@ -1,5 +1,5 @@
     var isdisabled;
-    function user_permission(param_department) {
+    function user_permission(param_department, skipDekiLoad) {
         if (param_department !== 'DEKI') clearDekiOverdueWarning();
         //RESTRICTION WIP
         if (param_department === 'DEKI') {
@@ -14,7 +14,8 @@
             $('#tab_deki').removeClass('visually-hidden');
             $('#tab_addlot').addClass('visually-hidden');
 
-            loadNormalOnce();
+            // Login reloads the page; session restore will load DEKI data.
+            if (!skipDekiLoad) loadNormalOnce();
             //@@@@@@@@@@@@@@@@@@@@@-------------PNASHI visual insp
             var elements1 = $('#pnash_deki_user').find('input');
             var elements2 = $('#pnash_xray_user').find('input');
@@ -248,7 +249,7 @@
                         lname.charAt(0).toUpperCase()
                     );    
                     $('#txt_dept').text(department);
-                    user_permission(response.department);
+                    user_permission(response.department, true);
 
                     $('#btn_show_loginmodal').text("Logout");
                     $('#staticBackdrop').modal('hide');
