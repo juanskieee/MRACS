@@ -1171,6 +1171,12 @@
                 <div class="col">
                     <div class="p-2 hstack justify-content-end gap-2">
 
+                        <button type="button" id="deki-overdue-view" class="btn position-relative d-none" style="background-color:#26648E;color:white;"
+                            data-bs-toggle="modal" data-bs-target="#deki-overdue-modal" aria-label="Overdue lots">
+                            Overdue
+                            <span id="deki-overdue-count" class="position-absolute top-0 end-0 translate-middle-y badge rounded-pill bg-danger d-none" aria-hidden="true" style="min-width:1.5rem;">0</span>
+                        </button>
+
                         <!-- Add Lot -->
                         <button type="button" class="btn edit-btn-deki" style="background-color:#FFE3B3;color:black;" id="open_mdladdlot">
                             <i class="fa-solid fa-plus"></i>
@@ -1234,21 +1240,6 @@
         <div class="p-2">
             <%-- deki tab --%>
             <div id="tab_deki">
-                <div id="deki-overdue-warning" class="alert alert-warning d-none mb-2 py-2 px-3">
-                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                        <div class="d-flex align-items-center gap-2">
-                            <i class="fa fa-triangle-exclamation" aria-hidden="true"></i>
-                            <span id="deki-overdue-message" class="fw-semibold" role="status"></span>
-                        </div>
-                        <div>
-                            <button type="button" id="deki-overdue-view" class="btn btn-sm d-none"
-                                style="background-color:#26648E;color:white;"
-                                data-bs-toggle="modal" data-bs-target="#deki-overdue-modal">View lots</button>
-                            <button type="button" id="deki-overdue-retry" class="btn btn-sm btn-outline-dark d-none"
-                                onclick="refreshDekiOverdueLots()">Retry</button>
-                        </div>
-                    </div>
-                </div>
                 <div class="modal fade" id="deki-overdue-modal" tabindex="-1" aria-labelledby="deki-overdue-title" aria-hidden="true">
                     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                         <div class="modal-content">
@@ -1286,6 +1277,7 @@
                                 </div>
                             </div>
                             <div class="modal-footer">
+                                <button type="button" id="deki-overdue-retry" class="btn btn-outline-secondary d-none" onclick="refreshDekiOverdueLots()">Retry</button>
                                 <button type="button" class="btn" style="background-color:#4F8FC0;color:white;" data-bs-dismiss="modal">Close</button>
                             </div>
                         </div>
@@ -1593,7 +1585,7 @@
         <div>&nbsp;</div>
     </footer>
     <script src="../../Scripts/Index/index.js?v=20261209d"></script>
-    <script src="../../Scripts/Index/ui-helpers.js?v=20261209g"></script>
+    <script src="../../Scripts/Index/ui-helpers.js?v=20261209h"></script>
     <script src="../../Scripts/Index/page-events.js?v=20261208a"></script>
     <script src="../../Scripts/Index/lot-details.js?v=20261208b"></script>
     <script src="../../Scripts/Index/lot-form-events.js?v=20261208b"></script>
