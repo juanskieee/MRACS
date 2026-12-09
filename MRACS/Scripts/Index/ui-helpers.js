@@ -500,7 +500,7 @@
                     const row = $('<tr>');
                     $('<td>').addClass('text-start').text(lot.lotNumber).appendTo(row);
                     $('<td>').addClass('text-start').text(lot.firstRegistered).appendTo(row);
-                    $('<td>').addClass('text-end').text(lot.ageDays + ' days').appendTo(row);
+                    $('<td>').addClass('text-center').text(lot.ageDays + ' days').appendTo(row);
                     $('<td>').addClass('text-start').text(missing.join(', ')).appendTo(row);
                     rows.append(row);
                 });
@@ -525,11 +525,12 @@
     }
 
     function loadNormalOnce() {
+        if (!normalLoaded) {
+            get_all_normal(); // loadalldata_normal
+            loadDevicesDropdown();
+            normalLoaded = true;
+        }
         refreshDekiOverdueLots();
-        if (normalLoaded) return;
-        get_all_normal(); // loadalldata_normal
-        loadDevicesDropdown();
-        normalLoaded = true;
     }
 
 

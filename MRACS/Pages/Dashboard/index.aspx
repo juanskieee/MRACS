@@ -1236,7 +1236,10 @@
             <div id="tab_deki">
                 <div id="deki-overdue-warning" class="alert alert-warning d-none mb-2 py-2 px-3">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-                        <span id="deki-overdue-message" class="fw-semibold" role="status"></span>
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fa fa-triangle-exclamation" aria-hidden="true"></i>
+                            <span id="deki-overdue-message" class="fw-semibold" role="status"></span>
+                        </div>
                         <div>
                             <button type="button" id="deki-overdue-view" class="btn btn-sm d-none"
                                 style="background-color:#26648E;color:white;"
@@ -1247,7 +1250,7 @@
                     </div>
                 </div>
                 <div class="modal fade" id="deki-overdue-modal" tabindex="-1" aria-labelledby="deki-overdue-title" aria-hidden="true">
-                    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                         <div class="modal-content">
                             <div class="modal-header" style="background-color:#26648E;color:white;">
                                 <h5 class="modal-title" id="deki-overdue-title">Overdue lots — BD450M2EFJ-H</h5>
@@ -1259,7 +1262,7 @@
                                 <div class="table-responsive">
                                     <table class="table table-sm align-middle mb-0">
                                         <thead class="table-light">
-                                            <tr><th scope="col" class="text-start">Lot number</th><th scope="col" class="text-start">First registered</th><th scope="col" class="text-end">Age</th><th scope="col" class="text-start">Missing keep sampling</th></tr>
+                                            <tr><th scope="col" class="text-start">Lot number</th><th scope="col" class="text-start">First registered</th><th scope="col" class="text-center">Age</th><th scope="col" class="text-start">Missing keep sampling</th></tr>
                                         </thead>
                                         <tbody id="deki-overdue-rows"></tbody>
                                     </table>
@@ -1573,11 +1576,11 @@
         <div>&nbsp;</div>
     </footer>
     <script src="../../Scripts/Index/index.js?v=20261209d"></script>
-    <script src="../../Scripts/Index/ui-helpers.js?v=20261209e"></script>
+    <script src="../../Scripts/Index/ui-helpers.js?v=20261209f"></script>
     <script src="../../Scripts/Index/page-events.js?v=20261208a"></script>
     <script src="../../Scripts/Index/lot-details.js?v=20261208b"></script>
     <script src="../../Scripts/Index/lot-form-events.js?v=20261208b"></script>
-    <script src="../../Scripts/Index/session.js?v=20261209d"></script>
+    <script src="../../Scripts/Index/session.js?v=20261209f"></script>
     <script src="../../Scripts/Index/lot-actions.js?v=20261209d"></script>
     <script src="../../Scripts/Index/exports.js?v=20261206d"></script>
     <script src="../../Scripts/Index/lot-tables.js?v=20261208a"></script>
