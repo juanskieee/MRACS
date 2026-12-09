@@ -1258,7 +1258,7 @@
                             </div>
                             <div class="modal-body">
                                 <div id="deki-overdue-note" class="border border-bottom-0 bg-body-tertiary px-3 py-2">
-                                    <p class="mb-1">Overdue OS NG / FT NG lead cut residue inspection (80X magnification)</p>
+                                    <p class="mb-0"><i class="fa-solid fa-triangle-exclamation text-warning-emphasis me-2" aria-hidden="true"></i>Overdue OS NG / FT NG lead cut residue inspection (80X magnification)</p>
                                 </div>
                                 <div class="table-responsive border" role="region" aria-labelledby="deki-overdue-title" tabindex="0">
                                     <table class="table table-striped table-hover align-middle mb-0" aria-describedby="deki-overdue-note">
@@ -1274,7 +1274,7 @@
                                     </table>
                                 </div>
                             </div>
-                            <div class="modal-footer">
+                            <div class="modal-footer justify-content-between">
                                 <p class="mb-0 small text-body-secondary">Pending more than 7 days since initial registration.</p>
                                 <button type="button" class="btn" style="background-color:#4F8FC0;color:white;" data-bs-dismiss="modal">Close</button>
                             </div>
