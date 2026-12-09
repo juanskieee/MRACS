@@ -51,6 +51,7 @@ function confirmLogout() {
             lname = "";
             empno = "";
             department = "";
+            clearDekiOverdueWarning();
 
             $('#txt_empno').text("Empno");
             $('#txt_name').text("Name");

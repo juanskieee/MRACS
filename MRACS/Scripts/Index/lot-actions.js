@@ -41,6 +41,7 @@
                         showConfirmButton: false
                     });
                     resetAddLotEncodingFields();
+                    refreshDekiOverdueLots();
 
                     if ($.fn.DataTable.isDataTable('#mytbl4')) {
                         $('#mytbl4').DataTable().ajax.reload(null, false);
@@ -93,6 +94,7 @@
                 }
 
                 else if (response.d == 'UPDATED') {
+                    refreshDekiOverdueLots();
 
                     $('#open_mdladdlot').modal('hide');
                     Swal.fire({

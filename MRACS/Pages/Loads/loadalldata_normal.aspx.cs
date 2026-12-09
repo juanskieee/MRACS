@@ -131,6 +131,67 @@ namespace MRACS
         }
 
        
+        [WebMethod(EnableSession = true)]
+        public static object GetOverdueSpecialLots()
+        {
+            var session = HttpContext.Current.Session;
+            if (session == null || session["empno"] == null ||
+                !string.Equals(Convert.ToString(session["department"]), "DEKI", StringComparison.Ordinal))
+                return new { authorized = false };
+
+            var lots = new List<object>();
+
+            // Check every record of the device's lot, not only the current table page.
+            // Editing a record must not reset the clock; use the first registration.
+            const string query = @"
+DECLARE @Now datetime = GETDATE();
+
+WITH SpecialLots AS
+(
+    SELECT lotnumber,
+           MIN(dateadded) AS FirstRegistered,
+           MAX(CASE WHEN deki_keepsampling = 'OS NG' THEN 1 ELSE 0 END) AS HasOsNg,
+           MAX(CASE WHEN deki_keepsampling = 'FT NG' THEN 1 ELSE 0 END) AS HasFtNg,
+           MAX(CASE WHEN status = 'SHIPPING' THEN 1 ELSE 0 END) AS IsShipped
+    FROM [QC_DB].[dbo].[MRACS_data]
+    WHERE device = @Device
+      AND lotnumber IS NOT NULL AND lotnumber <> ''
+    GROUP BY lotnumber
+)
+SELECT lotnumber, FirstRegistered,
+       DATEDIFF_BIG(SECOND, FirstRegistered, @Now) / 86400 AS AgeDays,
+       HasOsNg, HasFtNg
+FROM SpecialLots
+WHERE FirstRegistered < DATEADD(DAY, -7, @Now)
+  AND IsShipped = 0
+  AND (HasOsNg = 0 OR HasFtNg = 0)
+ORDER BY FirstRegistered, lotnumber;";
+
+            using (SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring))
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                cmd.Parameters.Add("@Device", SqlDbType.VarChar, 20).Value = "BDB450M2EFJ-H";
+                con.Open();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        lots.Add(new
+                        {
+                            lotNumber = reader.GetString(0).Trim(),
+                            firstRegistered = reader.GetDateTime(1).ToString(ExportDateFormat),
+                            ageDays = reader.GetInt64(2),
+                            missingOsNg = reader.GetInt32(3) == 0,
+                            missingFtNg = reader.GetInt32(4) == 0
+                        });
+                    }
+                }
+            }
+
+            return new { authorized = true, lots };
+        }
+
         [System.Web.Services.WebMethod]
         public static string GetPackages()
         {
