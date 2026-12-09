@@ -1253,12 +1253,19 @@
                     <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
                         <div class="modal-content">
                             <div class="modal-header" style="background-color:#26648E;color:white;">
-                                <h5 class="modal-title" id="deki-overdue-title">Overdue lots — BD450M2EFJ-H</h5>
+                                <h5 class="modal-title" id="deki-overdue-title">Overdue lots | BD450M2EFJ-H</h5>
                                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
                             <div class="modal-body">
-                                <p class="mb-2">Need OS NG &amp; FTNG lead cut residue inspection @ 80X magnification.</p>
-                                <p class="small text-body-secondary mb-3">Lots missing OS NG or FT NG more than 7 days after first registration.</p>
+                                <p class="mb-1">
+                                    <i class="fa-solid fa-triangle-exclamation text-warning me-2"></i>
+                                    Overdue OS NG / FT NG lead cut residue inspection (80X magnification)
+                                </p>
+
+                                <p class="fst-italic text-body-secondary mb-3">
+                                    <i class="fa-solid fa-info-circle me-1"></i>
+                                    Pending more than 7 days since initial registration.
+                                </p>
                                 <div class="table-responsive">
                                     <table class="table table-sm align-middle mb-0">
                                         <thead class="table-light">

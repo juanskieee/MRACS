@@ -248,21 +248,28 @@ ORDER BY FirstRegistered, lotnumber;";
                 con.Open();
 
                 string query = @"
-        SELECT lotnumber, lot_type, deki_keepsampling, pkg, device, proceedby, 
-               deki_location AS dateupdated, deki_feedback_yn AS withfeedback, 
-               deki_ks_qty AS qty, deki_pn AS pn, deki_n AS n, deki_remarks AS remarks, 
-               dateadded
-        FROM [QC_DB].[dbo].[MRACS_data]
-        WHERE 
-        (@lotType = '' OR lot_type = @lotType)
-        AND (@package = '' OR pkg = @package)
-        AND (@device = '' OR device = @device)
-        AND (@qrSearch = '' OR lotnumber LIKE '%' + @qrSearch + '%')
-        AND (
-            (@startDate IS NULL OR dateadded >= @startDate) AND 
-            (@endDate IS NULL OR dateadded <= @endDate)
-        )
-        ORDER BY dateadded DESC";
+                DECLARE @Now datetime = GETDATE();
+
+                SELECT
+                    lotnumber,
+                    MIN(dateadded) AS FirstRegistered,
+                    DATEDIFF(DAY, MIN(dateadded), @Now) AS AgeDays,
+                    MAX(CASE WHEN deki_keepsampling = 'OS NG' THEN 1 ELSE 0 END) AS HasOsNg,
+                    MAX(CASE WHEN deki_keepsampling = 'FT NG' THEN 1 ELSE 0 END) AS HasFtNg
+                FROM QC_DB.dbo.MRACS_data
+                WHERE device = @Device
+                  AND lotnumber IS NOT NULL
+                  AND lotnumber <> ''
+                GROUP BY lotnumber
+                HAVING
+                    MIN(dateadded) < DATEADD(DAY, -7, @Now)
+                    AND MAX(CASE WHEN status = 'SHIPPING' THEN 1 ELSE 0 END) = 0
+                    AND (
+                        MAX(CASE WHEN deki_keepsampling = 'OS NG' THEN 1 ELSE 0 END) = 0
+                        OR
+                        MAX(CASE WHEN deki_keepsampling = 'FT NG' THEN 1 ELSE 0 END) = 0
+                    )
+                ORDER BY MIN(dateadded), lotnumber;";
 
                 SqlCommand cmd = new SqlCommand(query, con);
                 cmd.Parameters.Add("@lotType", SqlDbType.NVarChar, 50).Value = lotType ?? "";

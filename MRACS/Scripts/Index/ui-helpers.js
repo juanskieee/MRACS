@@ -489,7 +489,7 @@
                 $('#deki-overdue-view').toggleClass('d-none', lots.length === 0);
                 $('#deki-overdue-warning').toggleClass('d-none', lots.length === 0);
 
-                $('#deki-overdue-message').text(lots.length + (lots.length === 1 ? ' overdue lot' : ' overdue lots') + ' — BD450M2EFJ-H, missing OS NG or FT NG.');
+                $('#deki-overdue-message').text(lots.length + (lots.length === 1 ? ' overdue lot' : ' overdue lots | Device : BD450M2EFJ-H'));
 
                 lots.forEach(function (lot) {
                     const missing = [];
