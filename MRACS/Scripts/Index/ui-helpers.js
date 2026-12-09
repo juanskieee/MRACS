@@ -474,6 +474,9 @@
         if (dekiOverdueRequest) dekiOverdueRequest.abort();
 
         $('#deki-overdue-retry').prop('disabled', true);
+        $('#deki-overdue-rows').empty().append(
+            $('<tr>').append($('<td colspan="4">').addClass('text-center text-body-secondary py-3').text('Checking overdue lots...'))
+        );
         dekiOverdueRequest = $.ajax({
             url: '../Loads/loadalldata_normal.aspx/GetOverdueSpecialLots',
             type: 'POST',
@@ -489,7 +492,7 @@
                 const lots = response.d.lots;
                 const rows = $('#deki-overdue-rows').empty();
                 $('#deki-overdue-retry').addClass('d-none').prop('disabled', false);
-                $('#deki-overdue-view').removeClass('d-none').attr('aria-label', 'Overdue lots: ' + lots.length);
+                $('#deki-overdue-view').attr('aria-label', 'Overdue lots: ' + lots.length);
                 $('#deki-overdue-count').text(lots.length).toggleClass('d-none', lots.length === 0);
 
                 if (lots.length === 0) {
@@ -526,7 +529,7 @@
                 $('<td colspan="4">').addClass('text-center text-body-secondary py-3').text('Unable to check overdue special lots. Please retry.').appendTo(row);
                 rows.append(row);
                 $('#deki-overdue-count').addClass('d-none').text('0');
-                $('#deki-overdue-view').removeClass('d-none').attr('aria-label', 'Overdue lots: check failed');
+                $('#deki-overdue-view').attr('aria-label', 'Overdue lots: check failed');
                 $('#deki-overdue-retry').removeClass('d-none').prop('disabled', false);
                 console.error('Unable to check overdue DEKI lots.');
             },
