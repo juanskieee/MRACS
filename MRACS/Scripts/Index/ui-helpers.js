@@ -500,8 +500,14 @@
                     const row = $('<tr>');
                     $('<td>').addClass('text-start').text(lot.lotNumber).appendTo(row);
                     $('<td>').addClass('text-start').text(lot.firstRegistered).appendTo(row);
-                    $('<td>').addClass('text-center').text(lot.ageDays + ' days').appendTo(row);
-                    $('<td>').addClass('text-start').text(missing.join(', ')).appendTo(row);
+                    $('<td>').addClass('text-center fw-bold').text(lot.ageDays + ' days').appendTo(row);
+                    const missingCell = $('<td>').addClass('text-start').appendTo(row);
+                    missing.forEach(function (status, index) {
+                        if (index > 0) missingCell.append(', ');
+                        $('<span>').addClass('d-inline-block align-middle me-1').attr('aria-hidden', 'true')
+                            .css({ width: '0.65rem', height: '0.65rem', backgroundColor: colorMapping[status] }).appendTo(missingCell);
+                        missingCell.append(document.createTextNode(status));
+                    });
                     rows.append(row);
                 });
 

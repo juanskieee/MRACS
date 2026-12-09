@@ -1257,17 +1257,12 @@
                                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
                             <div class="modal-body">
-                                <p class="mb-1">
-                                    <i class="fa-solid fa-triangle-exclamation text-warning me-2"></i>
-                                    Overdue OS NG / FT NG lead cut residue inspection (80X magnification)
-                                </p>
-
-                                <p class="fst-italic text-body-secondary mb-3">
-                                    <i class="fa-solid fa-info-circle me-1"></i>
-                                    Pending more than 7 days since initial registration.
-                                </p>
+                                <div id="deki-overdue-note" class="border border-bottom-0 bg-body-tertiary px-3 py-2">
+                                    <p class="mb-1">Overdue OS NG / FT NG lead cut residue inspection (80X magnification)</p>
+                                    <p class="mb-0 small text-body-secondary">Pending more than 7 days since initial registration.</p>
+                                </div>
                                 <div class="table-responsive border" role="region" aria-labelledby="deki-overdue-title" tabindex="0">
-                                    <table class="table table-striped table-hover align-middle mb-0">
+                                    <table class="table table-striped table-hover align-middle mb-0" aria-describedby="deki-overdue-note">
                                         <thead style="--bs-table-bg:#26648E;--bs-table-color:#fff;--bs-table-border-color:#26648E;">
                                             <tr>
                                                 <th scope="col" class="text-start">Lot number</th>
@@ -1588,7 +1583,7 @@
         <div>&nbsp;</div>
     </footer>
     <script src="../../Scripts/Index/index.js?v=20261209d"></script>
-    <script src="../../Scripts/Index/ui-helpers.js?v=20261209f"></script>
+    <script src="../../Scripts/Index/ui-helpers.js?v=20261209g"></script>
     <script src="../../Scripts/Index/page-events.js?v=20261208a"></script>
     <script src="../../Scripts/Index/lot-details.js?v=20261208b"></script>
     <script src="../../Scripts/Index/lot-form-events.js?v=20261208b"></script>
