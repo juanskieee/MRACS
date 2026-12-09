@@ -6,7 +6,7 @@
 <head runat="server">
     <title>MRACS System</title> <!--Added By 13999 Title For Formalism-->
 
-    <link rel="icon" type="image/x-icon" href="../../Assets/Icons/mracs_icon.ico" />
+    <link rel="icon" type="image/x-icon" href="../../Assets/Icons/mracs_icon.ico?v=20261209" />
     <link href="../../Scripts/Vendors/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 
     <link href="../../Scripts/Vendors/datatables/datatables.min.css" rel="stylesheet" />
