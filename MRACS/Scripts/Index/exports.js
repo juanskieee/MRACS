@@ -16,6 +16,7 @@
             title: 'Select Export Date Range',
             html: `
                 <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;">
+                    <div class="small text-body-secondary text-start">Includes matching lots by Date Added.</div>
                     <label for="deki-export-start-date">Start Date</label>
                     <input id="deki-export-start-date" type="date" class="swal2-input" style="margin:0;width:100%;" />
                     <label for="deki-export-end-date">End Date</label>
@@ -61,7 +62,7 @@
             success: function (response) {
                 Swal.close();
                 if (!response.d) {
-                    Swal.fire({ icon: "warning", title: "Export Failed", text: "No file was generated." });
+                    Swal.fire({ icon: "info", title: "No Matching Records", text: "No records match the selected filters and date range." });
                     return;
                 }
 
@@ -97,9 +98,9 @@
 
         // Existing filter values from QAT page
         // Updated By 13999: Included in export filtering
-        const pkg = $('#package-filter1').val();
-        const device = $('#device-filter1').val();
-        const location = $('#location-filter1').val();
+        const pkg = $('#package-filter1').val() || '';
+        const device = $('#device-filter1').val() || '';
+        const location = $('#location-filter1').val() || '';
 
         // Updated By 13999
         // Prompt user to select a date range before exporting
@@ -115,6 +116,7 @@
                     gap:8px;
                     width:100%;
                 ">
+                    <div class="small text-body-secondary text-start">Includes matching MRANK records by Date Added.</div>
                     <label for="swal-start-date">
                         Start Date
                     </label>
@@ -145,9 +147,9 @@
                 const startDate = document.getElementById('swal-start-date').value;
                 const endDate = document.getElementById('swal-end-date').value;
 
-                if (!startDate || !endDate) {
+                if (!startDate || !endDate || startDate > endDate) {
                     Swal.showValidationMessage(
-                        'Please select Start Date and End Date'
+                        'Please select a valid Start Date and End Date.'
                     );
                     return false;
                 }
@@ -203,6 +205,10 @@
                 // Updated By 13999
                 // Export successfully generated
                 const fileUrl = response.d;
+                if (!response.d) {
+                    Swal.fire({ icon: "info", title: "No Matching Records", text: "No records match the selected filters and date range." });
+                    return;
+                }
 
                 Swal.fire({
                     icon: "success",
@@ -248,6 +254,7 @@
             title: 'Select Export Date Range',
             html: `
                 <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;">
+                    <div class="small text-body-secondary text-start">Includes XSD-encoded lots by their latest update date.</div>
                     <label for="qat-export-start-date">Start Date</label>
                     <input id="qat-export-start-date" type="date" class="swal2-input" style="margin:0;width:100%;" />
                     <label for="qat-export-end-date">End Date</label>
@@ -290,6 +297,10 @@
             dataType: "json",
             success: function (response) {
                 Swal.close();
+                if (!response.d) {
+                    Swal.fire({ icon: "info", title: "No Matching Records", text: "No records match the selected filters and date range." });
+                    return;
+                }
                 Swal.fire({
                     icon: "success",
                     title: "Export Complete",

@@ -396,7 +396,12 @@ namespace MRACS
                 }
             }
 
-            string outputFolder = context.Server.MapPath("~/Output/");
+            if (nextRows[0] == DataStartRow && nextRows[1] == DataStartRow)
+                return "";
+
+            // Isolate each download while preserving the original report filename.
+            string outputPath = "Output/" + Guid.NewGuid().ToString("N") + "/";
+            string outputFolder = context.Server.MapPath("~/" + outputPath);
             Directory.CreateDirectory(outputFolder);
 
             string fileName =
@@ -404,7 +409,7 @@ namespace MRACS
 
             workbook.Save(Path.Combine(outputFolder, fileName));
 
-            return "Output/" + fileName;
+            return outputPath + fileName;
         }
     }
 }
