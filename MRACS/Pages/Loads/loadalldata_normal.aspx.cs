@@ -115,6 +115,11 @@ namespace MRACS
                 !string.Equals(Convert.ToString(session["department"]), "DEKI", StringComparison.Ordinal))
                 return new { authorized = false };
 
+            string accountLocation = Convert.ToString(session["accountLocation"]).Trim();
+            if (string.IsNullOrWhiteSpace(accountLocation))
+                return new { authorized = true, locationError = "No account location is available. Log in again or contact your administrator." };
+
+            bool allLocations = string.Equals(accountLocation, "All", StringComparison.OrdinalIgnoreCase);
             var lots = new List<object>();
 
             // Check every record of the device's lot, not only the current table page.
@@ -150,12 +155,16 @@ OUTER APPLY
 WHERE S.FirstRegistered < DATEADD(DAY, -7, @Now)
   AND S.IsShipped = 0
   AND (S.HasOsNg = 0 OR S.HasFtNg = 0)
+  -- Filter the resolved location after evaluating the entire lot inspection history.
+  AND (@AllLocations = 1 OR L.Location = @AccountLocation)
 ORDER BY S.FirstRegistered, S.lotnumber;";
 
             using (SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring))
             using (SqlCommand cmd = new SqlCommand(query, con))
             {
                 cmd.Parameters.Add("@Device", SqlDbType.VarChar, 20).Value = "BD450M2EFJ-H";
+                cmd.Parameters.Add("@AccountLocation", SqlDbType.NVarChar, 50).Value = accountLocation;
+                cmd.Parameters.Add("@AllLocations", SqlDbType.Bit).Value = allLocations;
                 con.Open();
 
                 using (SqlDataReader reader = cmd.ExecuteReader())
