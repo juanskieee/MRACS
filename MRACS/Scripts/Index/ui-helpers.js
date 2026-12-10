@@ -489,9 +489,17 @@
                     return;
                 }
 
-                const lots = response.d.lots;
                 const rows = $('#deki-overdue-rows').empty();
                 $('#deki-overdue-retry').addClass('d-none').prop('disabled', false);
+                if (response.d.locationError) {
+                    $('#deki-overdue-count').addClass('d-none').text('0');
+                    $('#deki-overdue-view').attr('aria-label', 'Overdue lots: account location unavailable');
+                    $('<tr>').append($('<td colspan="5">').addClass('text-center text-body-secondary py-3')
+                        .text(response.d.locationError)).appendTo(rows);
+                    return;
+                }
+
+                const lots = response.d.lots;
                 $('#deki-overdue-view').attr('aria-label', 'Overdue lots: ' + lots.length);
                 $('#deki-overdue-count').text(lots.length).toggleClass('d-none', lots.length === 0);
 
