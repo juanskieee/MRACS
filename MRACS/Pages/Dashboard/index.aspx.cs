@@ -138,6 +138,7 @@ namespace MRACS
                     Session["lname"] = dt.Rows[0]["lname"];
                     Session["empno"] = dt.Rows[0]["empno"];
                     Session["department"] = dt.Rows[0]["department"];
+                    Session["accountLocation"] = Convert.ToString(dt.Rows[0]["Location"]).Trim();
                 }   
             }
             catch
