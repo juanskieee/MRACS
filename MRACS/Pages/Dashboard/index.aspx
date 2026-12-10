@@ -1268,12 +1268,13 @@
                                             <tr>
                                                 <th scope="col" class="text-start">Lot Number</th>
                                                 <th scope="col" class="text-start">First Registered</th>
+                                                <th scope="col" class="text-start">Location</th>
                                                 <th scope="col" class="text-center">Age</th>
                                                 <th scope="col" class="text-start">Missing Keep Sampling</th>
                                             </tr>
                                         </thead>
                                         <tbody id="deki-overdue-rows">
-                                            <tr><td colspan="4" class="text-center text-body-secondary py-3">Checking overdue lots...</td></tr>
+                                            <tr><td colspan="5" class="text-center text-body-secondary py-3">Checking overdue lots...</td></tr>
                                         </tbody>
                                     </table>
                                 </div>
@@ -1583,14 +1584,14 @@
         <div>&nbsp;</div>
     </footer>
     <script src="../../Scripts/Index/index.js?v=20261210b"></script>
-    <script src="../../Scripts/Index/ui-helpers.js?v=20261209i"></script>
+    <script src="../../Scripts/Index/ui-helpers.js?v=20261210c"></script>
     <script src="../../Scripts/Index/page-events.js?v=20261208a"></script>
     <script src="../../Scripts/Index/lot-details.js?v=20261208b"></script>
     <script src="../../Scripts/Index/lot-form-events.js?v=20261208b"></script>
     <script src="../../Scripts/Index/session.js?v=20261209g"></script>
     <script src="../../Scripts/Index/lot-actions.js?v=20261209d"></script>
     <script src="../../Scripts/Index/exports.js?v=20261210b"></script>
-    <script src="../../Scripts/Index/lot-tables.js?v=20261210b"></script>
+    <script src="../../Scripts/Index/lot-tables.js?v=20261210c"></script>
     <script src="../../Scripts/Index/status-tables.js?v=20261210b"></script>
     <script src="../../Scripts/Index/analysis-edit.js?v=20261208b"></script>
     <script src="../../Scripts/Index/analysis-save.js?v=20261207b"></script>
