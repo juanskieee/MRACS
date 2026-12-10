@@ -7,7 +7,6 @@ using System.Web.UI;
 using Newtonsoft.Json;
 using System.Web.Services;
 using System.Linq;
-using System.IO;
 using System.Globalization;
 using GemBox.Spreadsheet;
 
@@ -243,7 +242,8 @@ ORDER BY S.FirstRegistered, S.lotnumber;";
             var workbook = ExcelFile.Load(context.Server.MapPath("~/Templates/Excel/DEKI Data Template.xlsx"));
             var sheet = workbook.Worksheets["DEKI Data"];
 
-            sheet.Cells["C2"].Value = DateTime.Now;
+            DateTime generatedOn = DateTime.Now;
+            sheet.Cells["C2"].Value = generatedOn;
             sheet.Cells["C2"].Style.NumberFormat = "yyyy-mm-dd hh:mm:ss AM/PM";
             sheet.Cells["C3"].Value = startDt;
             sheet.Cells["C3"].Style.NumberFormat = "yyyy-mm-dd";
@@ -337,14 +337,7 @@ ORDER BY S.FirstRegistered, S.lotnumber;";
             if (currentRow == DataStartRow)
                 return "";
 
-            // Isolate each download while preserving the original report filename.
-            string outputPath = "Output/" + Guid.NewGuid().ToString("N") + "/";
-            string outputFolder = context.Server.MapPath("~/" + outputPath);
-            Directory.CreateDirectory(outputFolder);
-            string fileName = $"DEKI Data_{startDt:yyyy-MM-dd}_TO_{endDt:yyyy-MM-dd}.xlsx";
-            workbook.Save(Path.Combine(outputFolder, fileName));
-
-            return outputPath + fileName;
+            return ExcelExportFiles.Save(workbook, "DEKI Data", startDt, endDt, generatedOn);
         }
     }
 }
