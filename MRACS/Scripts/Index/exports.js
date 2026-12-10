@@ -24,10 +24,6 @@
             focusConfirm: false,
             showCancelButton: true,
             confirmButtonText: 'Export',
-            didOpen: () => {
-                document.getElementById('deki-export-start-date').value = ($('#start-date').val() || '').slice(0, 10);
-                document.getElementById('deki-export-end-date').value = ($('#end-date').val() || '').slice(0, 10);
-            },
             preConfirm: () => {
                 const startDate = document.getElementById('deki-export-start-date').value;
                 const endDate = document.getElementById('deki-export-end-date').value;
