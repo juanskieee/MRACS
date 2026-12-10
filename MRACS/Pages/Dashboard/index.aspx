@@ -1397,12 +1397,31 @@
             <%-- status --%>
             <div id="tab_statuslot">
                 <div class="status-filter-toolbar">
-                    <div class="d-flex flex-wrap align-items-center gap-3 bg-body-tertiary rounded px-3 py-2" role="group" aria-label="Flow status legend">
-                        <span class="fw-semibold">Legend:</span>
-                        <span class="d-inline-flex align-items-center gap-2 text-nowrap"><i class="fa fa-minus fa-fw" style="color: black;" aria-hidden="true"></i>Not required</span>
-                        <span class="d-inline-flex align-items-center gap-2 text-nowrap"><i class="fa-solid fa-circle-half-stroke fa-fw" style="color: rgb(237, 120, 6);" aria-hidden="true"></i>Pending</span>
-                        <span class="d-inline-flex align-items-center gap-2 text-nowrap"><i class="fa-solid fa-circle fa-fw" style="color: darkgreen;" aria-hidden="true"></i>Flow Done (PASS)</span>
-                        <span class="d-inline-flex align-items-center gap-2 text-nowrap"><i class="fa-solid fa-circle fa-fw" style="color: crimson;" aria-hidden="true"></i>Flow Done (FAIL)</span>
+                    <div class="d-flex flex-wrap align-items-center gap-2 bg-body-tertiary rounded px-3 py-2"
+                         role="group" aria-label="Flow status legend">
+                        <span class="fw-bold">LEGEND:</span>
+                        <span class="d-inline-flex align-items-center gap-2 text-nowrap">
+                            <i class="fa fa-minus fa-fw" style="color:black;"></i>
+                            <strong>Not Required</strong>
+                        </span>
+
+                        <span class="fw-bold">|</span>
+                        <span class="d-inline-flex align-items-center gap-2 text-nowrap">
+                            <i class="fa-solid fa-circle-half-stroke fa-fw" style="color:rgb(237,120,6);"></i>
+                            <strong>Pending</strong>
+                        </span>
+
+                        <span class="fw-bold">|</span>
+                        <span class="d-inline-flex align-items-center gap-2 text-nowrap">
+                            <i class="fa-solid fa-circle fa-fw" style="color:darkgreen;"></i>
+                            <strong>Flow Done (PASS)</strong>
+                        </span>
+
+                        <span class="fw-bold">|</span>
+                        <span class="d-inline-flex align-items-center gap-2 text-nowrap">
+                            <i class="fa-solid fa-circle fa-fw" style="color:crimson;"></i>
+                            <strong>Flow Done (FAIL)</strong>
+                        </span>
                     </div>
                     <div class="floor-filter-control">
                         <select class="form-select" id="qat-floor-filter" aria-label="Filter QAT WIP by floor">
@@ -1439,11 +1458,25 @@
             <%-- done lots --%>
             <div id="tab_donelots">
                 <div class="status-filter-toolbar">
-                    <div class="d-flex flex-wrap align-items-center gap-3 bg-body-tertiary rounded px-3 py-2" role="group" aria-label="Flow status legend">
-                        <span class="fw-semibold">Legend:</span>
-                        <span class="d-inline-flex align-items-center gap-2 text-nowrap"><i class="fa fa-minus fa-fw" style="color: black;" aria-hidden="true"></i>Not required</span>
-                        <span class="d-inline-flex align-items-center gap-2 text-nowrap"><i class="fa-solid fa-circle fa-fw" style="color: darkgreen;" aria-hidden="true"></i>Flow Done (PASS)</span>
-                        <span class="d-inline-flex align-items-center gap-2 text-nowrap"><i class="fa-solid fa-circle fa-fw" style="color: crimson;" aria-hidden="true"></i>Flow Done (FAIL)</span>
+                    <div class="d-flex flex-wrap align-items-center gap-2 bg-body-tertiary rounded px-3 py-2"
+                         role="group" aria-label="Flow status legend">
+                        <span class="fw-bold">LEGEND:</span>
+                        <span class="d-inline-flex align-items-center gap-2 text-nowrap">
+                            <i class="fa fa-minus fa-fw" style="color:black;"></i>
+                            <strong>Not Required</strong>
+                        </span>
+
+                        <span class="fw-bold">|</span>
+                        <span class="d-inline-flex align-items-center gap-2 text-nowrap">
+                            <i class="fa-solid fa-circle fa-fw" style="color:darkgreen;"></i>
+                            <strong>Flow Done (PASS)</strong>
+                        </span>
+
+                        <span class="fw-bold">|</span>
+                        <span class="d-inline-flex align-items-center gap-2 text-nowrap">
+                            <i class="fa-solid fa-circle fa-fw" style="color:crimson;"></i>
+                            <strong>Flow Done (FAIL)</strong>
+                        </span>
                     </div>
                     <div class="floor-filter-control">
                         <select class="form-select" id="done-floor-filter" aria-label="Filter done lots by floor">
