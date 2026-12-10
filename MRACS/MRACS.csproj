@@ -331,6 +331,7 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
+    <Compile Include="Shared\ExcelExportFiles.cs" />
     <Compile Include="Shared\StatusEvaluator.cs" />
     <Compile Include="Models\DashboardAnalysisModels.cs">
       <SubType>ASPXCodeBehind</SubType>

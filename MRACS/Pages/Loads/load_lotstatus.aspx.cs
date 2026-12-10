@@ -2,7 +2,6 @@
 using Newtonsoft.Json;
 using System;
 using System.Globalization;
-using System.IO;
 using System.Web;
 using System.Collections.Generic;
 using System.Data;
@@ -236,9 +235,10 @@ namespace MRACS
 
             var nextRows = new[] { DataStartRow, DataStartRow };
 
+            DateTime generatedOn = DateTime.Now;
             foreach (var sheet in worksheets)
             {
-                sheet.Cells["C2"].Value = DateTime.Now;
+                sheet.Cells["C2"].Value = generatedOn;
                 sheet.Cells["C2"].Style.NumberFormat = 
                     "yyyy-mm-dd hh:mm:ss AM/PM";
 
@@ -399,17 +399,7 @@ namespace MRACS
             if (nextRows[0] == DataStartRow && nextRows[1] == DataStartRow)
                 return "";
 
-            // Isolate each download while preserving the original report filename.
-            string outputPath = "Output/" + Guid.NewGuid().ToString("N") + "/";
-            string outputFolder = context.Server.MapPath("~/" + outputPath);
-            Directory.CreateDirectory(outputFolder);
-
-            string fileName =
-                $"QAT Encode Report_{startDt:yyyy-MM-dd}_TO_{endDt:yyyy-MM-dd}.xlsx";
-
-            workbook.Save(Path.Combine(outputFolder, fileName));
-
-            return outputPath + fileName;
+            return ExcelExportFiles.Save(workbook, "QAT Encode Report", startDt, endDt, generatedOn);
         }
     }
 }
