@@ -16,7 +16,6 @@
             title: 'Select Export Date Range',
             html: `
                 <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;">
-                    <div class="small text-body-secondary text-start">Includes matching lots by Date Added.</div>
                     <label for="deki-export-start-date">Start Date</label>
                     <input id="deki-export-start-date" type="date" class="swal2-input" style="margin:0;width:100%;" />
                     <label for="deki-export-end-date">End Date</label>
