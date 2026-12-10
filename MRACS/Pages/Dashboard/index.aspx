@@ -1397,16 +1397,12 @@
             <%-- status --%>
             <div id="tab_statuslot">
                 <div class="status-filter-toolbar">
-                    <div class="hstack shadow p-3 bg-body-tertiary rounded card d-inline-block">
-                        <div class="fs-5"><b>Legend:</b></div>
-                        <div class="hstack" style="font-size: 120%">
-                            <div><i class="fa fa-minus"></i><b>Not required</b></div>
-                            &nbsp;&nbsp;&nbsp;&nbsp;
-                         <div><i class="fa-solid fa-circle-half-stroke" style="color: rgb(237, 120, 6);"></i><b>Pending</b></div>
-                            &nbsp;&nbsp;&nbsp;&nbsp;
-                         <div><i class="fa-solid fa-circle" style="color: darkgreen;"></i><b>Flow Done(PASS)</b>&nbsp;&nbsp;&nbsp;&nbsp;</div>
-                            <div><i class="fa-solid fa-circle" style="color: crimson;"></i><b>Flow Done(FAIL)</b></div>
-                        </div>
+                    <div class="d-flex flex-wrap align-items-center gap-3 bg-body-tertiary rounded px-3 py-2" role="group" aria-label="Flow status legend">
+                        <span class="fw-semibold">Legend:</span>
+                        <span class="d-inline-flex align-items-center gap-2 text-nowrap"><i class="fa fa-minus fa-fw" style="color: black;" aria-hidden="true"></i>Not required</span>
+                        <span class="d-inline-flex align-items-center gap-2 text-nowrap"><i class="fa-solid fa-circle-half-stroke fa-fw" style="color: rgb(237, 120, 6);" aria-hidden="true"></i>Pending</span>
+                        <span class="d-inline-flex align-items-center gap-2 text-nowrap"><i class="fa-solid fa-circle fa-fw" style="color: darkgreen;" aria-hidden="true"></i>Flow Done (PASS)</span>
+                        <span class="d-inline-flex align-items-center gap-2 text-nowrap"><i class="fa-solid fa-circle fa-fw" style="color: crimson;" aria-hidden="true"></i>Flow Done (FAIL)</span>
                     </div>
                     <div class="floor-filter-control">
                         <select class="form-select" id="qat-floor-filter" aria-label="Filter QAT WIP by floor">
@@ -1443,15 +1439,11 @@
             <%-- done lots --%>
             <div id="tab_donelots">
                 <div class="status-filter-toolbar">
-                    <div class="hstack shadow p-3 bg-body-tertiary rounded card d-inline-block">
-                        <div class="fs-5"><b>Legend:</b></div>
-                        <div class="hstack" style="font-size: 120%">
-                            <div><i class="fa fa-minus"></i><b>Not required</b></div>
-                            &nbsp;&nbsp;&nbsp;&nbsp;
-                        <%-- <div><i class="fa-solid fa-circle-half-stroke" style="color: rgb(237, 120, 6);"></i><b> Pending</b></div>&nbsp;&nbsp;&nbsp;&nbsp;--%>
-                            <div><i class="fa-solid fa-circle" style="color: darkgreen;"></i><b>Flow Done(PASS)</b>&nbsp;&nbsp;&nbsp;&nbsp;</div>
-                            <div><i class="fa-solid fa-circle" style="color: crimson;"></i><b>Flow Done(FAIL)</b></div>
-                        </div>
+                    <div class="d-flex flex-wrap align-items-center gap-3 bg-body-tertiary rounded px-3 py-2" role="group" aria-label="Flow status legend">
+                        <span class="fw-semibold">Legend:</span>
+                        <span class="d-inline-flex align-items-center gap-2 text-nowrap"><i class="fa fa-minus fa-fw" style="color: black;" aria-hidden="true"></i>Not required</span>
+                        <span class="d-inline-flex align-items-center gap-2 text-nowrap"><i class="fa-solid fa-circle fa-fw" style="color: darkgreen;" aria-hidden="true"></i>Flow Done (PASS)</span>
+                        <span class="d-inline-flex align-items-center gap-2 text-nowrap"><i class="fa-solid fa-circle fa-fw" style="color: crimson;" aria-hidden="true"></i>Flow Done (FAIL)</span>
                     </div>
                     <div class="floor-filter-control">
                         <select class="form-select" id="done-floor-filter" aria-label="Filter done lots by floor">
