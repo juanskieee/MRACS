@@ -1397,27 +1397,27 @@
             <%-- status --%>
             <div id="tab_statuslot">
                 <div class="status-filter-toolbar">
-                    <div class="d-flex flex-wrap align-items-center gap-2 bg-body-tertiary rounded px-3 py-2"
+                    <div class="d-flex flex-wrap align-items-center gap-4 bg-body-tertiary rounded px-3 py-2"
                          role="group" aria-label="Flow status legend">
                         <span class="fw-bold">LEGEND:</span>
                         <span class="d-inline-flex align-items-center gap-2 text-nowrap">
-                            <i class="fa fa-minus fa-fw" style="color:black;"></i>
+                            <i class="fa fa-minus fa-lg" style="color:black;"></i>
                             <strong>Not Required</strong>
                         </span>
 
-                        <span class="fw-bold">|</span>
+                        <span class="text-secondary">|</span>
                         <span class="d-inline-flex align-items-center gap-2 text-nowrap">
                             <i class="fa-solid fa-circle-half-stroke fa-fw" style="color:rgb(237,120,6);"></i>
                             <strong>Pending</strong>
                         </span>
 
-                        <span class="fw-bold">|</span>
+                        <span class="text-secondary">|</span>
                         <span class="d-inline-flex align-items-center gap-2 text-nowrap">
                             <i class="fa-solid fa-circle fa-fw" style="color:darkgreen;"></i>
                             <strong>Flow Done (PASS)</strong>
                         </span>
 
-                        <span class="fw-bold">|</span>
+                        <span class="text-secondary">|</span>
                         <span class="d-inline-flex align-items-center gap-2 text-nowrap">
                             <i class="fa-solid fa-circle fa-fw" style="color:crimson;"></i>
                             <strong>Flow Done (FAIL)</strong>
@@ -1458,21 +1458,21 @@
             <%-- done lots --%>
             <div id="tab_donelots">
                 <div class="status-filter-toolbar">
-                    <div class="d-flex flex-wrap align-items-center gap-2 bg-body-tertiary rounded px-3 py-2"
+                    <div class="d-flex flex-wrap align-items-center gap-4 bg-body-tertiary rounded px-3 py-2"
                          role="group" aria-label="Flow status legend">
                         <span class="fw-bold">LEGEND:</span>
                         <span class="d-inline-flex align-items-center gap-2 text-nowrap">
-                            <i class="fa fa-minus fa-fw" style="color:black;"></i>
+                            <i class="fa fa-minus fa-lg" style="color:black;"></i>
                             <strong>Not Required</strong>
                         </span>
 
-                        <span class="fw-bold">|</span>
+                        <span class="text-secondary">|</span>
                         <span class="d-inline-flex align-items-center gap-2 text-nowrap">
                             <i class="fa-solid fa-circle fa-fw" style="color:darkgreen;"></i>
                             <strong>Flow Done (PASS)</strong>
                         </span>
 
-                        <span class="fw-bold">|</span>
+                        <span class="text-secondary">|</span>
                         <span class="d-inline-flex align-items-center gap-2 text-nowrap">
                             <i class="fa-solid fa-circle fa-fw" style="color:crimson;"></i>
                             <strong>Flow Done (FAIL)</strong>
