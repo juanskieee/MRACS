@@ -21,7 +21,8 @@ namespace MRACS
         private const string ExportDateFormat = "yyyy-MM-dd HH:mm:ss";
 
         [System.Web.Services.WebMethod]
-        public static string GetData(int start, int length, string search, string lotType, string package, string device, string qrSearch)
+        // Keep the legacy date arguments for compatibility with previously deployed dashboard scripts.
+        public static string GetData(int start, int length, string search, string lotType, string package, string device, string qrSearch, string startDate, string endDate)
         {
             List<databseloadclass> datas = new List<databseloadclass>();
             int totalRecords = 0;
@@ -134,14 +135,23 @@ WITH SpecialLots AS
       AND lotnumber IS NOT NULL AND lotnumber <> ''
     GROUP BY lotnumber
 )
-SELECT lotnumber, FirstRegistered,
-       DATEDIFF_BIG(SECOND, FirstRegistered, @Now) / 86400 AS AgeDays,
-       HasOsNg, HasFtNg
-FROM SpecialLots
-WHERE FirstRegistered < DATEADD(DAY, -7, @Now)
-  AND IsShipped = 0
-  AND (HasOsNg = 0 OR HasFtNg = 0)
-ORDER BY FirstRegistered, lotnumber;";
+SELECT S.lotnumber, S.FirstRegistered,
+       DATEDIFF_BIG(SECOND, S.FirstRegistered, @Now) / 86400 AS AgeDays,
+       S.HasOsNg, S.HasFtNg, L.Location
+FROM SpecialLots AS S
+OUTER APPLY
+(
+    -- Latest registered nonblank location for the same device and lot.
+    SELECT TOP (1) LTRIM(RTRIM(D.deki_location)) AS Location
+    FROM [QC_DB].[dbo].[MRACS_data] AS D
+    WHERE D.device = @Device AND D.lotnumber = S.lotnumber
+      AND NULLIF(LTRIM(RTRIM(D.deki_location)), '') IS NOT NULL
+    ORDER BY D.dateadded DESC, D.id DESC
+) AS L
+WHERE S.FirstRegistered < DATEADD(DAY, -7, @Now)
+  AND S.IsShipped = 0
+  AND (S.HasOsNg = 0 OR S.HasFtNg = 0)
+ORDER BY S.FirstRegistered, S.lotnumber;";
 
             using (SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring))
             using (SqlCommand cmd = new SqlCommand(query, con))
@@ -159,7 +169,8 @@ ORDER BY FirstRegistered, lotnumber;";
                             firstRegistered = reader.GetDateTime(1).ToString(ExportDateFormat),
                             ageDays = reader.GetInt64(2),
                             missingOsNg = reader.GetInt32(3) == 0,
-                            missingFtNg = reader.GetInt32(4) == 0
+                            missingFtNg = reader.GetInt32(4) == 0,
+                            location = reader.IsDBNull(5) ? "" : reader.GetString(5)
                         });
                     }
                 }
