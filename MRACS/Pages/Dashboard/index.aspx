@@ -1313,10 +1313,6 @@
                                     <label for="txt_lotslipqr_search1">LotSlip or Chigiri QR</label>
                                     <button type="button" id="clear-search2" class="btn btn-secondary position-absolute top-50 end-0 translate-middle-y" style="border: none; background: transparent; display: none; color: black"><i class="fa fa-xmark"></i></button>
                                 </div>
-                                &nbsp;&nbsp;
-                                <input type="datetime-local" class="form-control w-25" id="start-date" />
-                                &nbsp;&nbsp;
-                                <input type="datetime-local" class="form-control w-25" id="end-date" />
                                 <div>
                                     <button type="button" onclick="downloadNormalFilteredExcel()" class="btn btn-success">
                                         <i class="fa fa-download"></i>Export to Excel
@@ -1586,16 +1582,16 @@
         </div>
         <div>&nbsp;</div>
     </footer>
-    <script src="../../Scripts/Index/index.js?v=20261209d"></script>
+    <script src="../../Scripts/Index/index.js?v=20261210b"></script>
     <script src="../../Scripts/Index/ui-helpers.js?v=20261209i"></script>
     <script src="../../Scripts/Index/page-events.js?v=20261208a"></script>
     <script src="../../Scripts/Index/lot-details.js?v=20261208b"></script>
     <script src="../../Scripts/Index/lot-form-events.js?v=20261208b"></script>
     <script src="../../Scripts/Index/session.js?v=20261209g"></script>
     <script src="../../Scripts/Index/lot-actions.js?v=20261209d"></script>
-    <script src="../../Scripts/Index/exports.js?v=20261210a"></script>
-    <script src="../../Scripts/Index/lot-tables.js?v=20261208a"></script>
-    <script src="../../Scripts/Index/status-tables.js?v=20261206d"></script>
+    <script src="../../Scripts/Index/exports.js?v=20261210b"></script>
+    <script src="../../Scripts/Index/lot-tables.js?v=20261210b"></script>
+    <script src="../../Scripts/Index/status-tables.js?v=20261210b"></script>
     <script src="../../Scripts/Index/analysis-edit.js?v=20261208b"></script>
     <script src="../../Scripts/Index/analysis-save.js?v=20261207b"></script>
 </body>

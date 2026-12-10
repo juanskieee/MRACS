@@ -229,9 +229,7 @@
                         lotType: $('#lottype-filter').val(),
                         package: $('#package-filter').val(),
                         device: $('#device-filter').val(),
-                        qrSearch: $('#txt_lotslipqr_search1').val(),
-                        startDate: $('#start-date').val(),
-                        endDate: $('#end-date').val()
+                        qrSearch: $('#txt_lotslipqr_search1').val()
                     };
                     return JSON.stringify(payload);
                 },
@@ -342,7 +340,7 @@
             }
         });
 
-        $('#lottype-filter, #package-filter, #device-filter, #txt_lotslipqr_search1, #start-date, #end-date')
+        $('#lottype-filter, #package-filter, #device-filter, #txt_lotslipqr_search1')
             .on('change keyup', function () {
                 table.page(0).draw('page');
             })

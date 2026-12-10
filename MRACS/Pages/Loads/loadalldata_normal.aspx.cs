@@ -21,7 +21,7 @@ namespace MRACS
         private const string ExportDateFormat = "yyyy-MM-dd HH:mm:ss";
 
         [System.Web.Services.WebMethod]
-        public static string GetData(int start, int length, string search, string lotType, string package, string device, string qrSearch, string startDate, string endDate)
+        public static string GetData(int start, int length, string search, string lotType, string package, string device, string qrSearch)
         {
             List<databseloadclass> datas = new List<databseloadclass>();
             int totalRecords = 0;
@@ -42,19 +42,13 @@ namespace MRACS
                     AND (@lotType = '' OR lot_type = @lotType)
                     AND (@package = '' OR pkg = @package)
                     AND (@device = '' OR device = @device)
-                    AND (@qrSearch = '' OR lotnumber LIKE '%' + @qrSearch + '%')
-                    AND (
-                        (@startDate IS NULL OR dateadded >= @startDate) AND 
-                        (@endDate IS NULL OR dateadded <= @endDate)
-                    )";
+                    AND (@qrSearch = '' OR lotnumber LIKE '%' + @qrSearch + '%')";
                 SqlCommand filterCountCmd = new SqlCommand(filterCountQuery, con);
                 filterCountCmd.Parameters.Add("@search", SqlDbType.NVarChar, 255).Value = "%" + (search ?? string.Empty) + "%";
                 filterCountCmd.Parameters.Add("@lotType", SqlDbType.NVarChar, 50).Value = lotType ?? "";
                 filterCountCmd.Parameters.Add("@package", SqlDbType.NVarChar, 100).Value = package ?? "";
                 filterCountCmd.Parameters.Add("@device", SqlDbType.NVarChar, 100).Value = device ?? "";
                 filterCountCmd.Parameters.Add("@qrSearch", SqlDbType.NVarChar, 100).Value = qrSearch ?? "";
-                filterCountCmd.Parameters.Add("@startDate", SqlDbType.DateTime).Value = string.IsNullOrEmpty(startDate) ? (object)DBNull.Value : DateTime.Parse(startDate);
-                filterCountCmd.Parameters.Add("@endDate", SqlDbType.DateTime).Value = string.IsNullOrEmpty(endDate) ? (object)DBNull.Value : DateTime.Parse(endDate);
 
                 filteredRecords = (int)filterCountCmd.ExecuteScalar();
 
@@ -66,10 +60,6 @@ namespace MRACS
                         AND (@package = '' OR pkg = @package)
                         AND (@device = '' OR device = @device)
                         AND (@qrSearch = '' OR lotnumber LIKE '%' + @qrSearch + '%')
-                        AND (
-                            (@startDate IS NULL OR dateadded >= @startDate) AND 
-                            (@endDate IS NULL OR dateadded <= @endDate)
-                        )
                     ORDER BY dateadded DESC
                     OFFSET @start ROWS FETCH NEXT @length ROWS ONLY";
 
@@ -82,8 +72,6 @@ namespace MRACS
                 cmd.Parameters.Add("@device", SqlDbType.NVarChar, 100).Value = device ?? "";
                 cmd.Parameters.Add("@qrSearch", SqlDbType.NVarChar, 100).Value = qrSearch ?? "";
 
-                cmd.Parameters.Add("@startDate", SqlDbType.DateTime).Value = string.IsNullOrEmpty(startDate) ? (object)DBNull.Value : DateTime.Parse(startDate);
-                cmd.Parameters.Add("@endDate", SqlDbType.DateTime).Value = string.IsNullOrEmpty(endDate) ? (object)DBNull.Value : DateTime.Parse(endDate);
 
                 SqlDataAdapter sa = new SqlDataAdapter(cmd);
                 DataTable dt = new DataTable();
