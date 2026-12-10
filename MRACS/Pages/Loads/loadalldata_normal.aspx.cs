@@ -8,6 +8,8 @@ using Newtonsoft.Json;
 using System.Web.Services;
 using System.Linq;
 using System.IO;
+using System.Globalization;
+using GemBox.Spreadsheet;
 
 namespace MRACS
 {
@@ -17,20 +19,6 @@ namespace MRACS
 
 
         private const string ExportDateFormat = "yyyy-MM-dd HH:mm:ss";
-
-        private static string FormatCsvValue(object value)
-        {
-            if (value == null || value == DBNull.Value)
-            {
-                return "";
-            }
-
-            string text = value is DateTime dateValue
-                ? dateValue.ToString(ExportDateFormat)
-                : value.ToString();
-
-            return "\"" + text.Replace("\"", "\"\"") + "\"";
-        }
 
         [System.Web.Services.WebMethod]
         public static string GetData(int start, int length, string search, string lotType, string package, string device, string qrSearch, string startDate, string endDate)
@@ -237,71 +225,121 @@ ORDER BY FirstRegistered, lotnumber;";
         {
             // Optional: You can trigger GetData here if needed
         }
-        [System.Web.Services.WebMethod]
+        [WebMethod(EnableSession = true)]
         public static string ExportToExcel(string lotType, string package, string device, string qrSearch, string startDate, string endDate)
         {
-            string fileName = $"MRACS_Export_{DateTime.Now:yyyyMMddHHmmss}.csv";
-            string filePath = HttpContext.Current.Server.MapPath("~/Output/" + fileName);
+            var context = HttpContext.Current;
+            if (context.Session == null || context.Session["empno"] == null)
+                throw new InvalidOperationException("Please log in before exporting.");
 
-            using (SqlConnection con = new SqlConnection(Properties.Settings.Default.connectionstring))
+            DateTime startDt;
+            DateTime endDt;
+            if (!DateTime.TryParseExact(startDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out startDt)
+                || !DateTime.TryParseExact(endDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out endDt)
+                || startDt < new DateTime(1753, 1, 1)
+                || endDt < startDt || endDt >= DateTime.MaxValue.Date)
+                throw new ArgumentException("Please select a valid date range.");
+
+            SpreadsheetInfo.SetLicense("E5M9-UYGW-HF3O-VETZ");
+            var workbook = ExcelFile.Load(context.Server.MapPath("~/Templates/Excel/DEKI Data Template.xlsx"));
+            var sheet = workbook.Worksheets["DEKI Data"];
+
+            sheet.Cells["C2"].Value = DateTime.Now;
+            sheet.Cells["C2"].Style.NumberFormat = "yyyy-mm-dd hh:mm:ss AM/PM";
+            sheet.Cells["C3"].Value = startDt;
+            sheet.Cells["C3"].Style.NumberFormat = "yyyy-mm-dd";
+            sheet.Cells["C4"].Value = endDt;
+            sheet.Cells["C4"].Style.NumberFormat = "yyyy-mm-dd";
+            sheet.Cells["C5"].Value = string.IsNullOrEmpty(package) ? "ALL" : package;
+            sheet.Cells["C6"].Value = string.IsNullOrEmpty(device) ? "ALL" : device;
+            sheet.Cells["C7"].Value = string.IsNullOrEmpty(lotType) ? "ALL" : lotType;
+            sheet.Cells["C8"].Value = string.IsNullOrEmpty(qrSearch) ? "ALL" : qrSearch;
+
+            const int HeaderRow = 9;
+            const int DataStartRow = HeaderRow + 1;
+            string[] headers = {
+                "Lot Number", "Lot Type", "Keep Sampling", "Package", "Device", "Created By",
+                "Location", "With Feedback?", "Ks Qty", "Pn", "N", "Remarks", "Date Added"
+            };
+            int columnCount = headers.Length;
+            int currentRow = DataStartRow;
+
+            // Restore the original DEKI projection and filters, independent of overdue-lot detection.
+            const string query = @"
+                SELECT lotnumber, lot_type, deki_keepsampling, pkg, device, proceedby,
+                       deki_location, deki_feedback_yn, deki_ks_qty, deki_pn, deki_n, deki_remarks, dateadded
+                FROM [QC_DB].[dbo].[MRACS_data]
+                WHERE (@lotType = '' OR lot_type = @lotType)
+                  AND (@package = '' OR pkg = @package)
+                  AND (@device = '' OR device = @device)
+                  AND (@qrSearch = '' OR lotnumber LIKE '%' + @qrSearch + '%')
+                  AND dateadded >= @startDate AND dateadded < @endExclusive
+                ORDER BY dateadded DESC;";
+
+            // Confirm the fixed projection matches the template before exporting any rows.
+            for (int col = 0; col < columnCount; col++)
             {
-                con.Open();
+                if (!string.Equals(Convert.ToString(sheet.Cells[HeaderRow, col].Value), headers[col], StringComparison.Ordinal))
+                    throw new InvalidOperationException("DEKI export headers do not match the template.");
+            }
 
-                string query = @"
-                DECLARE @Now datetime = GETDATE();
-
-                SELECT
-                    lotnumber,
-                    MIN(dateadded) AS FirstRegistered,
-                    DATEDIFF(DAY, MIN(dateadded), @Now) AS AgeDays,
-                    MAX(CASE WHEN deki_keepsampling = 'OS NG' THEN 1 ELSE 0 END) AS HasOsNg,
-                    MAX(CASE WHEN deki_keepsampling = 'FT NG' THEN 1 ELSE 0 END) AS HasFtNg
-                FROM QC_DB.dbo.MRACS_data
-                WHERE device = @Device
-                  AND lotnumber IS NOT NULL
-                  AND lotnumber <> ''
-                GROUP BY lotnumber
-                HAVING
-                    MIN(dateadded) < DATEADD(DAY, -7, @Now)
-                    AND MAX(CASE WHEN status = 'SHIPPING' THEN 1 ELSE 0 END) = 0
-                    AND (
-                        MAX(CASE WHEN deki_keepsampling = 'OS NG' THEN 1 ELSE 0 END) = 0
-                        OR
-                        MAX(CASE WHEN deki_keepsampling = 'FT NG' THEN 1 ELSE 0 END) = 0
-                    )
-                ORDER BY MIN(dateadded), lotnumber;";
-
-                SqlCommand cmd = new SqlCommand(query, con);
+            using (var con = new SqlConnection(Properties.Settings.Default.connectionstring))
+            using (var cmd = new SqlCommand(query, con))
+            {
+                cmd.CommandTimeout = 120;
                 cmd.Parameters.Add("@lotType", SqlDbType.NVarChar, 50).Value = lotType ?? "";
                 cmd.Parameters.Add("@package", SqlDbType.NVarChar, 100).Value = package ?? "";
                 cmd.Parameters.Add("@device", SqlDbType.NVarChar, 100).Value = device ?? "";
                 cmd.Parameters.Add("@qrSearch", SqlDbType.NVarChar, 100).Value = qrSearch ?? "";
-                cmd.Parameters.Add("@startDate", SqlDbType.DateTime).Value = string.IsNullOrEmpty(startDate) ? (object)DBNull.Value : DateTime.Parse(startDate);
-                cmd.Parameters.Add("@endDate", SqlDbType.DateTime).Value = string.IsNullOrEmpty(endDate) ? (object)DBNull.Value : DateTime.Parse(endDate);
+                cmd.Parameters.Add("@startDate", SqlDbType.DateTime).Value = startDt;
+                cmd.Parameters.Add("@endExclusive", SqlDbType.DateTime).Value = endDt.AddDays(1);
 
-                using (SqlDataReader reader = cmd.ExecuteReader())
-                using (StreamWriter writer = new StreamWriter(filePath))
+                con.Open();
+                using (var reader = cmd.ExecuteReader())
                 {
-                    // Write header
-                    for (int i = 0; i < reader.FieldCount; i++)
-                    {
-                        writer.Write(reader.GetName(i));
-                        if (i < reader.FieldCount - 1) writer.Write(",");
-                    }
-                    writer.WriteLine();
+                    if (reader.FieldCount != columnCount)
+                        throw new InvalidOperationException("DEKI export column count does not match the template.");
 
-                    // Write rows
+                    // Format columns once; keep SQL dates and numbers as native Excel values.
+                    for (int col = 0; col < columnCount; col++)
+                    {
+                        if (reader.GetFieldType(col) == typeof(DateTime))
+                            sheet.Columns[col].Style.NumberFormat = "yyyy-mm-dd hh:mm:ss";
+                    }
+
+                    var values = new object[columnCount];
                     while (reader.Read())
                     {
-                        for (int i = 0; i < reader.FieldCount; i++)
+                        if (currentRow >= 1048576)
+                            throw new InvalidOperationException("The report exceeds the Excel row limit. Select a shorter date range.");
+
+                        reader.GetValues(values);
+                        var row = sheet.Rows[currentRow];
+                        for (int col = 0; col < columnCount; col++)
                         {
-                            writer.Write(FormatCsvValue(reader[i]));
-                            if (i < reader.FieldCount - 1) writer.Write(",");
+                            if (values[col] != DBNull.Value)
+                                row.Cells[col].Value = values[col];
                         }
-                        writer.WriteLine();
+                        currentRow++;
                     }
                 }
             }
+
+            int lastRow = Math.Max(DataStartRow, currentRow - 1);
+            sheet.Cells.GetSubrangeAbsolute(HeaderRow, 0, lastRow, columnCount - 1).Filter();
+
+            if (currentRow > DataStartRow)
+            {
+                var dataRange = sheet.Cells.GetSubrangeAbsolute(DataStartRow, 0, currentRow - 1, columnCount - 1);
+                sheet.ConditionalFormatting.AddFormula(dataRange.Name, "MOD(ROW(),2)=0")
+                    .Style.FillPattern.PatternBackgroundColor = SpreadsheetColor.FromArgb(242, 242, 242);
+            }
+
+            string outputFolder = context.Server.MapPath("~/Output/");
+            Directory.CreateDirectory(outputFolder);
+            // Unique filenames avoid overwriting another user's export for the same dates.
+            string fileName = $"DEKI Data_{startDt:yyyy-MM-dd}_TO_{endDt:yyyy-MM-dd}_{Guid.NewGuid():N}.xlsx";
+            workbook.Save(Path.Combine(outputFolder, fileName));
 
             return "Output/" + fileName;
         }
