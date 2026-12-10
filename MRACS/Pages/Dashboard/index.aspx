@@ -1593,7 +1593,7 @@
     <script src="../../Scripts/Index/lot-form-events.js?v=20261208b"></script>
     <script src="../../Scripts/Index/session.js?v=20261209g"></script>
     <script src="../../Scripts/Index/lot-actions.js?v=20261209d"></script>
-    <script src="../../Scripts/Index/exports.js?v=20261206d"></script>
+    <script src="../../Scripts/Index/exports.js?v=20261210a"></script>
     <script src="../../Scripts/Index/lot-tables.js?v=20261208a"></script>
     <script src="../../Scripts/Index/status-tables.js?v=20261206d"></script>
     <script src="../../Scripts/Index/analysis-edit.js?v=20261208b"></script>
