@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Globalization;
-using System.IO;
 using System.Diagnostics;
 using System.Linq;
 using System.Web;
@@ -247,12 +246,6 @@ namespace MRACS
                 || endDt < startDt || endDt >= DateTime.MaxValue.Date)
                 throw new ArgumentException("Please select a valid date range.");
 
-            string dateRange =
-                $"{startDt:yyyy-MM-dd} TO {endDt:yyyy-MM-dd}";
-
-            string fileName =
-                $"MRACS Data_{dateRange}.xlsx";
-
 
             // Added By 13999: Load Excel template
             string templatePath =
@@ -266,8 +259,8 @@ namespace MRACS
                 workbook.Worksheets["MRANK Data"];
 
             // Updated By 13999: Report details
-            worksheet.Cells["C2"].Value =
-                DateTime.Now;
+            DateTime generatedOn = DateTime.Now;
+            worksheet.Cells["C2"].Value = generatedOn;
             worksheet.Cells["C2"].Style.NumberFormat =
                 "yyyy-mm-dd hh:mm:ss AM/PM";
 
@@ -406,13 +399,7 @@ namespace MRACS
             if (currentRow == DataStartRow)
                 return "";
 
-            // Isolate each download while preserving the original report filename.
-            string outputPath = "Output/" + Guid.NewGuid().ToString("N") + "/";
-            string outputFolder = HttpContext.Current.Server.MapPath("~/" + outputPath);
-            Directory.CreateDirectory(outputFolder);
-            workbook.Save(Path.Combine(outputFolder, fileName));
-
-            return outputPath + fileName;
+            return ExcelExportFiles.Save(workbook, "MRACS Data", startDt, endDt, generatedOn);
         }
 
         protected void Page_Load(object sender, EventArgs e)
