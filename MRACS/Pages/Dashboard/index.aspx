@@ -1266,10 +1266,10 @@
                                     <table class="table table-striped table-hover align-middle mb-0" aria-describedby="deki-overdue-note">
                                         <thead style="--bs-table-bg:#26648E;--bs-table-color:#fff;--bs-table-border-color:#26648E;">
                                             <tr>
-                                                <th scope="col" class="text-start">Lot number</th>
-                                                <th scope="col" class="text-start">First registered</th>
+                                                <th scope="col" class="text-start">Lot Number</th>
+                                                <th scope="col" class="text-start">First Registered</th>
                                                 <th scope="col" class="text-center">Age</th>
-                                                <th scope="col" class="text-start">Missing keep sampling</th>
+                                                <th scope="col" class="text-start">Missing Keep Sampling</th>
                                             </tr>
                                         </thead>
                                         <tbody id="deki-overdue-rows">
