@@ -155,32 +155,6 @@ $(document).ready(function () {
         });
 
 
-        var table = $('#mytbl4_wrapper').DataTable();
-
-        // Custom filter function
-        $.fn.dataTable.ext.search.push(function (settings, data, dataIndex) {
-            var start = $('#start-date').val();
-            var end = $('#end-date').val();
-            var date = data[0]; // Assuming date is in the first column
-
-            if (!start && !end) return true;
-
-            var rowDate = new Date(date);
-            var startDate = start ? new Date(start) : null;
-            var endDate = end ? new Date(end) : null;
-
-            if ((startDate && rowDate < startDate) || (endDate && rowDate > endDate)) {
-                console.log("test");
-                return false;
-
-            }
-            return true;
-        });
-
-        // Trigger filter on input change
-        $('#start-date, #end-date').on('change', function () {
-            table.draw();
-        });
     });
 
 
