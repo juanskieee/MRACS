@@ -1,52 +1,83 @@
-    function downloadNormalFilteredExcel() {
-        //Added By 13999
-        //Added Login Verification
+    async function downloadNormalFilteredExcel() {
         if (!fname && !lname) {
             Swal.fire({
-            icon: "info",
-            title: "Uh-oh..",
-            text: "You need to login first to access this!"
-        });
+                icon: "info",
+                title: "Uh-oh..",
+                text: "You need to login first to access this!"
+            });
             return;
         }
 
         const lotType = $('#lottype-filter').val() || '';
-        const package = $('#package-filter').val() || '';
+        const pkg = $('#package-filter').val() || '';
         const device = $('#device-filter').val() || '';
         const qrSearch = $('#txt_lotslipqr_search1').val() || '';
-        const startDate = $('#start-date').val() || '';
-        const endDate = $('#end-date').val() || '';
+        const { value: dates } = await Swal.fire({
+            title: 'Select Export Date Range',
+            html: `
+                <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;">
+                    <label for="deki-export-start-date">Start Date</label>
+                    <input id="deki-export-start-date" type="date" class="swal2-input" style="margin:0;width:100%;" />
+                    <label for="deki-export-end-date">End Date</label>
+                    <input id="deki-export-end-date" type="date" class="swal2-input" style="margin:0;width:100%;" />
+                </div>`,
+            focusConfirm: false,
+            showCancelButton: true,
+            confirmButtonText: 'Export',
+            didOpen: () => {
+                document.getElementById('deki-export-start-date').value = ($('#start-date').val() || '').slice(0, 10);
+                document.getElementById('deki-export-end-date').value = ($('#end-date').val() || '').slice(0, 10);
+            },
+            preConfirm: () => {
+                const startDate = document.getElementById('deki-export-start-date').value;
+                const endDate = document.getElementById('deki-export-end-date').value;
+                if (!startDate || !endDate || startDate > endDate) {
+                    Swal.showValidationMessage('Please select a valid Start Date and End Date.');
+                    return false;
+                }
+                return { startDate, endDate };
+            }
+        });
+
+        if (!dates) return;
+
+        Swal.fire({
+            title: 'Generating',
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            showConfirmButton: false,
+            didOpen: () => Swal.showLoading()
+        });
 
         $.ajax({
             type: "POST",
             url: "../Loads/loadalldata_normal.aspx/ExportToExcel",
             data: JSON.stringify({
                 lotType: lotType,
-                package: package,
+                package: pkg,
                 device: device,
                 qrSearch: qrSearch,
-                startDate: startDate,
-                endDate: endDate
+                startDate: dates.startDate,
+                endDate: dates.endDate
             }),
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function (response) {
-                const filePath = response.d;
-                if (filePath) {
-                    window.location.href = new URL(filePath, baseurl).href;
-                } else {
-                    Swal.fire({
-                        icon: "warning",
-                        title: "Export Failed",
-                        text: "No file was generated."
-                    });
+                Swal.close();
+                if (!response.d) {
+                    Swal.fire({ icon: "warning", title: "Export Failed", text: "No file was generated." });
+                    return;
                 }
+
+                Swal.fire({ icon: "success", title: "Export Complete", text: "Your file is ready." });
+                window.location.href = new URL(response.d, baseurl).href;
             },
             error: function (xhr, status, error) {
+                Swal.close();
                 Swal.fire({
                     icon: "error",
-                    title: "Export Error",
-                    text: xhr.responseText || error
+                    title: "Download Failed",
+                    text: xhr.responseJSON?.Message || error || "Unable to generate the report."
                 });
             }
         });

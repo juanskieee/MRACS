@@ -384,6 +384,7 @@
     <Content Include="Templates\Pdf\osng_template.xls" />
     <Content Include="Templates\Pdf\ft_template.xls" />
     <Content Include="Templates\Excel\PNASHTEMPLATE.xls" />
+    <Content Include="Templates\Excel\DEKI Data Template.xlsx" />
     <Content Include="Templates\Excel\MRACS Data Template.xlsx" />
     <Content Include="Templates\Excel\QAT XSD Data Template.xlsx" />
     <None Include="Web.Debug.config">
