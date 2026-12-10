@@ -334,13 +334,17 @@ ORDER BY S.FirstRegistered, S.lotnumber;";
                     .Style.FillPattern.PatternBackgroundColor = SpreadsheetColor.FromArgb(242, 242, 242);
             }
 
-            string outputFolder = context.Server.MapPath("~/Output/");
+            if (currentRow == DataStartRow)
+                return "";
+
+            // Isolate each download while preserving the original report filename.
+            string outputPath = "Output/" + Guid.NewGuid().ToString("N") + "/";
+            string outputFolder = context.Server.MapPath("~/" + outputPath);
             Directory.CreateDirectory(outputFolder);
-            // Unique filenames avoid overwriting another user's export for the same dates.
             string fileName = $"DEKI Data_{startDt:yyyy-MM-dd}_TO_{endDt:yyyy-MM-dd}.xlsx";
             workbook.Save(Path.Combine(outputFolder, fileName));
 
-            return "Output/" + fileName;
+            return outputPath + fileName;
         }
     }
 }
