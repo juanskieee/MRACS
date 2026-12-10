@@ -475,7 +475,7 @@
 
         $('#deki-overdue-retry').prop('disabled', true);
         $('#deki-overdue-rows').empty().append(
-            $('<tr>').append($('<td colspan="4">').addClass('text-center text-body-secondary py-3').text('Checking overdue lots...'))
+            $('<tr>').append($('<td colspan="5">').addClass('text-center text-body-secondary py-3').text('Checking overdue lots...'))
         );
         dekiOverdueRequest = $.ajax({
             url: '../Loads/loadalldata_normal.aspx/GetOverdueSpecialLots',
@@ -497,7 +497,7 @@
 
                 if (lots.length === 0) {
                     const row = $('<tr>');
-                    $('<td colspan="4">').addClass('text-center text-body-secondary py-3').text('No overdue lots.').appendTo(row);
+                    $('<td colspan="5">').addClass('text-center text-body-secondary py-3').text('No overdue lots.').appendTo(row);
                     rows.append(row);
                 }
 
@@ -510,6 +510,7 @@
                     const row = $('<tr>');
                     $('<td>').addClass('text-start').text(lot.lotNumber).appendTo(row);
                     $('<td>').addClass('text-start').text(lot.firstRegistered).appendTo(row);
+                    $('<td>').addClass('text-start').text(lot.location || '—').appendTo(row);
                     $('<td>').addClass('text-center fw-bold').text(lot.ageDays + ' days').appendTo(row);
                     const missingCell = $('<td>').addClass('text-start').appendTo(row);
                     missing.forEach(function (status, index) {
@@ -526,7 +527,7 @@
                 if (status === 'abort' || department !== 'DEKI') return;
                 const rows = $('#deki-overdue-rows').empty();
                 const row = $('<tr>');
-                $('<td colspan="4">').addClass('text-center text-body-secondary py-3').text('Unable to check overdue special lots. Please retry.').appendTo(row);
+                $('<td colspan="5">').addClass('text-center text-body-secondary py-3').text('Unable to check overdue special lots. Please retry.').appendTo(row);
                 rows.append(row);
                 $('#deki-overdue-count').addClass('d-none').text('0');
                 $('#deki-overdue-view').attr('aria-label', 'Overdue lots: check failed');

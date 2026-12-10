@@ -229,7 +229,10 @@
                         lotType: $('#lottype-filter').val(),
                         package: $('#package-filter').val(),
                         device: $('#device-filter').val(),
-                        qrSearch: $('#txt_lotslipqr_search1').val()
+                        qrSearch: $('#txt_lotslipqr_search1').val() || '',
+                        // Keep the WebMethod contract without restoring the removed date inputs.
+                        startDate: '',
+                        endDate: ''
                     };
                     return JSON.stringify(payload);
                 },
