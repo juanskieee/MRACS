@@ -200,8 +200,8 @@
                         deviceFilter: $('#device-filter').val() || '',
                         pkgFilter: $('#package-filter').val() || '',
                         locationFilter: getFloorFilter('#done-floor-filter'),
-                        startDate: $('#start-date').val() || '',
-                        endDate: $('#end-date').val() || ''
+                        startDate: '',
+                        endDate: ''
                     });
                 },
                 dataSrc: function (json) {
@@ -407,8 +407,8 @@
                         deviceFilter: $('#device-filter').val() || '',
                         pkgFilter: $('#package-filter').val() || '',
                         locationFilter: getFloorFilter('#shipping-floor-filter'),
-                        startDate: $('#start-date').val() || '',
-                        endDate: $('#end-date').val() || ''
+                        startDate: '',
+                        endDate: ''
                     };
                     return JSON.stringify(payload);
                 },
