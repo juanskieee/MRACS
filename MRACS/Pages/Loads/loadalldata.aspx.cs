@@ -4,6 +4,8 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Globalization;
+using System.IO;
 using System.Diagnostics;
 using System.Linq;
 using System.Web;
@@ -239,13 +241,11 @@ namespace MRACS
             DateTime startDt;
             DateTime endDt;
 
-            startDt = DateTime.TryParse(startDate, out startDt)
-                ? startDt
-                : DateTime.MinValue;
-
-            endDt = DateTime.TryParse(endDate, out endDt)
-                ? endDt
-                : DateTime.MaxValue;
+            if (!DateTime.TryParseExact(startDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out startDt)
+                || !DateTime.TryParseExact(endDate, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out endDt)
+                || startDt < new DateTime(1753, 1, 1)
+                || endDt < startDt || endDt >= DateTime.MaxValue.Date)
+                throw new ArgumentException("Please select a valid date range.");
 
             string dateRange =
                 $"{startDt:yyyy-MM-dd} TO {endDt:yyyy-MM-dd}";
@@ -253,9 +253,6 @@ namespace MRACS
             string fileName =
                 $"MRACS Data_{dateRange}.xlsx";
 
-            string filePath =
-                HttpContext.Current.Server.MapPath(
-                    "~/Output/" + fileName);
 
             // Added By 13999: Load Excel template
             string templatePath =
@@ -315,31 +312,17 @@ namespace MRACS
             AND (@deviceFilter = '' OR device = @deviceFilter)
             AND (@locationFilter = '' OR deki_location = @locationFilter)
             AND dateadded >= @startDate
-            AND dateadded < DATEADD(DAY, 1, @endDate)
+            AND dateadded < @endExclusive
         ORDER BY dateadded DESC";
 
                 using (SqlCommand cmd =
                     new SqlCommand(query, con))
                 {
-                    cmd.Parameters.AddWithValue(
-                        "@pkgFilter",
-                        pkgFilter ?? "");
-
-                    cmd.Parameters.AddWithValue(
-                        "@deviceFilter",
-                        deviceFilter ?? "");
-
-                    cmd.Parameters.AddWithValue(
-                        "@locationFilter",
-                        locationFilter ?? "");
-
-                    cmd.Parameters.AddWithValue(
-                        "@startDate",
-                        startDt);
-
-                    cmd.Parameters.AddWithValue(
-                        "@endDate",
-                        endDt);
+                    cmd.Parameters.Add("@pkgFilter", SqlDbType.NVarChar, 100).Value = pkgFilter ?? "";
+                    cmd.Parameters.Add("@deviceFilter", SqlDbType.NVarChar, 100).Value = deviceFilter ?? "";
+                    cmd.Parameters.Add("@locationFilter", SqlDbType.NVarChar, 100).Value = locationFilter ?? "";
+                    cmd.Parameters.Add("@startDate", SqlDbType.DateTime).Value = startDt;
+                    cmd.Parameters.Add("@endExclusive", SqlDbType.DateTime).Value = endDt.AddDays(1);
 
                     using (SqlDataReader reader =
                         cmd.ExecuteReader())
@@ -370,6 +353,9 @@ namespace MRACS
                         // Read one row at a time without buffering the entire report.
                         while (reader.Read())
                         {
+                            if (currentRow >= 1048576)
+                                throw new InvalidOperationException("The report exceeds the Excel row limit. Select a shorter date range.");
+
                             reader.GetValues(values);
 
                             var row = worksheet.Rows[currentRow];
@@ -417,10 +403,16 @@ namespace MRACS
                 }
             }
 
-            // Added By 13999: Save generated file
-            workbook.Save(filePath);
+            if (currentRow == DataStartRow)
+                return "";
 
-            return "Output/" + fileName;
+            // Isolate each download while preserving the original report filename.
+            string outputPath = "Output/" + Guid.NewGuid().ToString("N") + "/";
+            string outputFolder = HttpContext.Current.Server.MapPath("~/" + outputPath);
+            Directory.CreateDirectory(outputFolder);
+            workbook.Save(Path.Combine(outputFolder, fileName));
+
+            return outputPath + fileName;
         }
 
         protected void Page_Load(object sender, EventArgs e)
