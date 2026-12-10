@@ -1587,7 +1587,7 @@
         <div>&nbsp;</div>
     </footer>
     <script src="../../Scripts/Index/index.js?v=20261210b"></script>
-    <script src="../../Scripts/Index/ui-helpers.js?v=20261210c"></script>
+    <script src="../../Scripts/Index/ui-helpers.js?v=20261210f"></script>
     <script src="../../Scripts/Index/page-events.js?v=20261208a"></script>
     <script src="../../Scripts/Index/lot-details.js?v=20261208b"></script>
     <script src="../../Scripts/Index/lot-form-events.js?v=20261208b"></script>
