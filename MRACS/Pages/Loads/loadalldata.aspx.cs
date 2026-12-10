@@ -272,7 +272,7 @@ namespace MRACS
             worksheet.Cells["C2"].Value =
                 DateTime.Now;
             worksheet.Cells["C2"].Style.NumberFormat =
-                "yyyy-MM-dd hh:mm:ss tt";
+                "yyyy-mm-dd hh:mm:ss AM/PM";
 
             worksheet.Cells["C3"].Value =
                 startDt;

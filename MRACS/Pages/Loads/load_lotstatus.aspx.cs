@@ -240,7 +240,7 @@ namespace MRACS
             {
                 sheet.Cells["C2"].Value = DateTime.Now;
                 sheet.Cells["C2"].Style.NumberFormat = 
-                    "yyyy-MM-dd hh:mm:ss tt";
+                    "yyyy-mm-dd hh:mm:ss AM/PM";
 
                 sheet.Cells["C3"].Value = startDt;
                 sheet.Cells["C3"].Style.NumberFormat = 
