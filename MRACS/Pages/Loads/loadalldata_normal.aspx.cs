@@ -326,7 +326,7 @@ ORDER BY FirstRegistered, lotnumber;";
             string outputFolder = context.Server.MapPath("~/Output/");
             Directory.CreateDirectory(outputFolder);
             // Unique filenames avoid overwriting another user's export for the same dates.
-            string fileName = $"DEKI Data_{startDt:yyyy-MM-dd}_TO_{endDt:yyyy-MM-dd}_{Guid.NewGuid():N}.xlsx";
+            string fileName = $"DEKI Data_{startDt:yyyy-MM-dd}_TO_{endDt:yyyy-MM-dd}.xlsx";
             workbook.Save(Path.Combine(outputFolder, fileName));
 
             return "Output/" + fileName;
