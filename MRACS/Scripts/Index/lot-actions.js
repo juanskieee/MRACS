@@ -264,6 +264,25 @@
     }
     // Added By 13999
     // Added Clear Filters For Easy UX With Login Verification
+    $('#btnClearDekiFilters').on('click', function () {
+        if (!fname && !lname) {
+            Swal.fire({
+                icon: "info",
+                title: "Uh-oh..",
+                text: "You need to login first to access this!"
+            });
+            return;
+        }
+
+        $('#lottype-filter, #package-filter, #device-filter, #txt_lotslipqr_search1').val('');
+        $('#clear-search2').hide();
+
+        // Reset all filters together and reload the first page only once.
+        if ($.fn.DataTable.isDataTable('#mytbl4')) {
+            $('#mytbl4').DataTable().search('').draw();
+        }
+    });
+
     $('#btnClearFilters').on('click', function () {
         if (!fname && !lname) {
             Swal.fire({
